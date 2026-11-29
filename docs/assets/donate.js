@@ -41,21 +41,22 @@
       pp_title: '해외에서 후원하기 — PayPal',
       pp_desc: 'PayPal.me 는 한국 밖에서 외화로 보낼 때 쓸 수 있습니다. 한국에서는 위 QR(네이버·카카오페이)을 이용해 주세요.',
       pp_btn: 'PayPal 로 후원하기 ↗',
-      code_title: '후원자 코드 안내',
-      code_p: '후원해 주신 뒤 아래 폼으로 알려 주시면 <b>스폰서 코드</b>를 보내드립니다. ' +
-        '이 코드로 해방툴 <b>프로그램 사전 다운로드</b> 및 <b>마이너 신규 베타 버전 다운로드</b>의 혜택을 제공하고 있습니다.',
-      code_btn: '베타 다운로드로 이동 →',
-      form_title: '✉ 후원 알리기 — 이메일을 남기시면 스폰서 코드를 보내드립니다',
-      again: '<span class="blink">🔔 하루가 지나도 코드 회신이 없는 경우, 한 번 더 요청하시거나 <a href="https://www.youtube.com/post/Ugkxq-IB5tlBAshK6D1Um1HhccYTfl_--G3T" target="_blank" rel="noopener">유튜브 게시물</a>에 댓글을 남겨 주세요.</span>',
+      code_title: '후원은 응원입니다 — 코드는 필요 없어요',
+      code_p: '해방툴은 이제 <b>누구나 최신 버전을 무료로</b> 받고, 앱 안에서 자동으로 업데이트됩니다. ' +
+        '그래서 후원에 따로 드리는 코드는 없습니다(예전 스폰서 코드도 더 이상 필요하지 않습니다). ' +
+        '외부 기기로 전환 · AI 연결 같은 기능이 더 필요하시면 <b>PRO 버전</b>으로 올리실 수 있습니다.',
+      code_btn: '해방툴 받기 · PRO 알아보기 →',
+      form_title: '✉ 후원 알리기 — 한마디 남겨 주시면 큰 힘이 됩니다 (선택)',
+      again: '바라는 기능이나 궁금한 점을 함께 적어 주셔도 좋습니다. 답이 필요한 내용은 이메일로 회신드립니다.',
       name_ph: '이름 (닉네임)', email_ph: '회신 받을 이메일',
-      msg_ph: '남길 내용 (선택) — 후원 수단·시각, 궁금한 점 등',
+      msg_ph: '남길 내용 (선택) — 응원 한마디, 바라는 기능, 궁금한 점 등',
       send: '보내기 ✉',
       need_fields: '이름과 이메일을 채워 주세요.', bad_email: '이메일 주소를 확인해 주세요.',
       need_captcha: '로봇이 아님을 확인해 주세요.', sending: '보내는 중…',
-      sent: '전달했습니다! 확인 후 스폰서 코드를 이메일로 보내드릴게요. 감사합니다 ♥',
+      sent: '전달했습니다! 보내 주신 마음 잘 쓰겠습니다. 감사합니다 ♥',
       fail: '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.',
       noserver: '서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.',
-      default_msg: '(내용 없음) 후원 알림입니다 — 스폰서 코드 부탁드립니다.'
+      default_msg: '(내용 없음) 후원 알림입니다.'
     },
     en: {
       btn: '♥ Donate', title: 'Support ♥', close: 'Close', dialog: 'Support',
@@ -71,21 +72,22 @@
       pp_title: 'From outside Korea — PayPal',
       pp_desc: 'Naver Pay and Kakao Pay only work inside Korea. From anywhere else, PayPal.me accepts donations in foreign currency.',
       pp_btn: 'Donate with PayPal ↗',
-      code_title: 'Sponsor code',
-      code_p: 'After donating, let me know with the form below and I will send you a <b>sponsor code</b>. ' +
-        'It unlocks <b>early program downloads</b> and <b>new minor beta builds</b> of HAE-BANG Tool.',
-      code_btn: 'Go to beta download →',
-      form_title: '✉ Tell me you donated — leave your email and I will send the sponsor code',
-      again: '<span class="blink">🔔 No code within a day? Send your request once more, or leave a comment on <a href="https://www.youtube.com/post/Ugkxq-IB5tlBAshK6D1Um1HhccYTfl_--G3T" target="_blank" rel="noopener">this YouTube post</a>.</span>',
+      code_title: 'A donation is simply support — no code needed',
+      code_p: 'HAE-BANG Tool is now <b>free for everyone in its latest version</b> and updates itself inside the app, ' +
+        'so there is no code to hand out for donating (old sponsor codes are no longer needed either). ' +
+        'If you want more - the device sheet, the AI link and so on - you can upgrade to the <b>PRO version</b>.',
+      code_btn: 'Get the Rom Tool · about PRO →',
+      form_title: '✉ Tell me you donated — a word from you means a lot (optional)',
+      again: 'Feel free to add a feature wish or a question. If it needs an answer, I will reply by email.',
       name_ph: 'Name (nickname)', email_ph: 'Email for the reply',
-      msg_ph: 'Message (optional) — payment method / time, questions…',
+      msg_ph: 'Message (optional) — a word of support, a feature wish, a question…',
       send: 'Send ✉',
       need_fields: 'Please fill in your name and email.', bad_email: 'Please check the email address.',
       need_captcha: 'Please confirm you are not a robot.', sending: 'Sending…',
-      sent: 'Sent! I will check and email your sponsor code. Thank you ♥',
+      sent: 'Sent! Your support will be put to good use. Thank you ♥',
       fail: 'Sending failed. Please try again shortly.',
       noserver: 'Could not reach the server. Please try again shortly.',
-      default_msg: '(no message) Donation notice — sponsor code please.'
+      default_msg: '(no message) Donation notice.'
     }
   };
   function lang() { return document.documentElement.lang === 'en' ? 'en' : 'ko'; }
@@ -364,11 +366,11 @@
     var PT = {
       ko: {
         title: 'PRO 업그레이드 ✦', close: '닫기', dialog: 'PRO 업그레이드',
-        desc: 'PRO 에디션은 해방툴을 오래 이어 갈 수 있게 힘을 보태 주시는 분들께 드리는 버전입니다.',
+        desc: 'PRO 버전은 무료 공개 버전에 고급 기능을 더한 버전입니다. 쓰시던 해방툴에 코드만 넣으면 되고, 다시 설치하지 않습니다.',
         doc_btn: 'PRO 기능 보기 (문서) →',
         how_title: 'PRO 업그레이드 방법',
         how_p: 'PRO 업그레이드는 <b>30,000원</b>(해외는 <b>US$23</b>) 후원으로 함께하실 수 있어요. 아래 QR(해외는 PayPal)로 보내 주신 뒤 하단의 PRO 업그레이드 요청 칸에 이름, 이메일, 내용을 적으시고 <b>요청하기</b> 버튼으로 보내 주시면, ' +
-          '확인하는 대로 <b>PRO 업그레이드 코드</b>와 함께 <b>후원 스폰서 코드</b>(사전·베타 다운로드)도 같이 보내드립니다.',
+          '확인하는 대로 <b>PRO 업그레이드 코드</b>를 이메일로 보내드립니다. 받은 코드는 해방툴 상단의 <b>PRO UPGRADE</b> 에 넣으시면 됩니다.',
         note: '코드 하나는 PC 한 대에 적용되고, 한번 PRO 가 되면 새 버전에서도 그대로 유지됩니다. 윈도우 재설치 및 서브 PC 등을 위하여 추가 요청 시 2~3회 정도 추가 발급해 드립니다.',
         naver: 'Naver Pay', kakao: 'Kakao Pay',
         scan: '카메라 또는 페이 앱으로 QR을 스캔해 보내실 수 있어요. (네이버·카카오페이는 한국 안에서만 됩니다)',
@@ -382,7 +384,7 @@
         send: '요청하기 ✉',
         need_fields: '이름과 이메일을 채워 주세요.', bad_email: '이메일 주소를 확인해 주세요.',
         need_captcha: '로봇이 아님을 확인해 주세요.', sending: '보내는 중…',
-        sent: '요청을 전달했습니다! 확인 후 PRO 업그레이드 코드와 스폰서 코드를 이메일로 보내드릴게요. 고맙습니다 ♥',
+        sent: '요청을 전달했습니다! 확인 후 PRO 업그레이드 코드를 이메일로 보내드릴게요. 고맙습니다 ♥',
         fail: '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.',
         noserver: '서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.',
         default_msg: '(내용 없음)',
@@ -390,11 +392,11 @@
       },
       en: {
         title: 'PRO upgrade ✦', close: 'Close', dialog: 'PRO upgrade',
-        desc: 'The PRO edition is for people who help keep HAE-BANG Tool going.',
+        desc: 'The PRO version adds advanced features to the free public version. You enter a code in the app you already use - no reinstall.',
         doc_btn: 'See PRO features (docs) →',
         how_title: 'How to upgrade',
         how_p: 'You can join PRO with a <b>US$23</b> (30,000 KRW in Korea) contribution. Send it with the QR codes below (PayPal from outside Korea), then fill in your name, email and message in the PRO upgrade request at the bottom and press <b>Request</b> - ' +
-          'I will send your <b>PRO upgrade code</b> together with a <b>sponsor code</b> (early and beta downloads) once I have checked.',
+          'I will email your <b>PRO upgrade code</b> once I have checked. Enter it under <b>PRO UPGRADE</b> at the top of the Rom Tool.',
         note: 'One code covers one PC, and PRO stays with later versions. For a Windows reinstall or a second PC, just ask - two or three extra codes can be issued.',
         naver: 'Naver Pay', kakao: 'Kakao Pay',
         scan: 'Scan a QR code with your camera or pay app. (Naver Pay and Kakao Pay work inside Korea only.)',
@@ -408,7 +410,7 @@
         send: 'Request ✉',
         need_fields: 'Please fill in your name and email.', bad_email: 'Please check the email address.',
         need_captcha: 'Please confirm you are not a robot.', sending: 'Sending…',
-        sent: 'Request sent! I will check and email your PRO upgrade code and sponsor code. Thank you ♥',
+        sent: 'Request sent! I will check and email your PRO upgrade code. Thank you ♥',
         fail: 'Sending failed. Please try again shortly.',
         noserver: 'Could not reach the server. Please try again shortly.',
         default_msg: '(no message)',
@@ -424,7 +426,7 @@
         how_title: '구매 방법',
         how_p: 'HB런처 APK 는 <b>13,000원</b>(해외는 <b>US$10</b>)입니다. 아래 QR(해외는 PayPal)로 보내 주신 뒤 하단의 구매 요청 칸에 이름, 이메일, 내용을 적으시고 <b>요청하기</b> 버튼으로 보내 주시면, ' +
           '확인하는 대로 <b>HB런처 APK 코드</b>를 이메일로 보내드립니다. 받은 코드는 HB런처 페이지의 <b>[코드로 APK 받기]</b> 창에 넣으시면 됩니다.',
-        note: 'APK 코드는 해방툴 PRO 코드 · 후원 스폰서 코드와는 따로 발급됩니다. Windows판은 코드 없이 받는 압축 파일로 따로 배포합니다.',
+        note: 'APK 코드는 해방툴 PRO 코드와는 따로 발급됩니다. 이 코드는 해방툴의 전자상가도 열어 줍니다(PRO 가 아니어도). Windows판은 코드 없이 받는 압축 파일로 따로 배포합니다.',
         naver: 'Naver Pay', kakao: 'Kakao Pay',
         scan: '카메라 또는 페이 앱으로 QR을 스캔해 보내실 수 있어요. (네이버·카카오페이는 한국 안에서만 됩니다)',
         pp_title: '해외에서 — PayPal',
@@ -451,7 +453,7 @@
         how_title: 'How to buy',
         how_p: 'The HB Launcher APK is <b>US$10</b> (13,000 KRW in Korea). Send it with the QR codes below (PayPal from outside Korea), then fill in your name, email and message in the purchase request at the bottom and press <b>Request</b> - ' +
           'I will email your <b>HB Launcher APK code</b> once I have checked. Enter the code in the <b>[Get the APK with your code]</b> window on the HB Launcher page.',
-        note: 'The APK code is issued separately from the Rom Tool PRO code and the sponsor code. The Windows edition ships separately as a zip you can download without a code.',
+        note: 'The APK code is issued separately from the Rom Tool PRO code. It also opens the Mall in the Rom Tool (without PRO). The Windows edition ships separately as a zip you can download without a code.',
         naver: 'Naver Pay', kakao: 'Kakao Pay',
         scan: 'Scan a QR code with your camera or pay app. (Naver Pay and Kakao Pay work inside Korea only.)',
         pp_title: 'From outside Korea — PayPal',

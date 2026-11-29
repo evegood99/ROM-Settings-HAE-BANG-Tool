@@ -327,7 +327,17 @@
   .shot .cap span{font-size:12px; color:var(--muted)}
   .shots-note{margin:14px 0 0; color:var(--faint); font-size:12px; text-align:center}
 
-  /* 공개/베타 두 갈래 안내 */
+  /* 공개 버전 · PRO 버전 · 후원 세 칸(v1.2 — 베타 없음) */
+  .tier .pro-cta{margin:10px 0 0}
+  .upg{margin:22px 0 0; padding:20px 20px 16px; border:1px solid var(--border2); border-radius:var(--radius); background:rgba(34,211,238,.04); text-align:left}
+  .upg h3{margin:0 0 12px; font-size:16.5px; font-weight:800; letter-spacing:-.01em}
+  .upg-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .upg-box{border:1px solid var(--border); border-radius:12px; padding:14px 15px; background:rgba(255,255,255,.02)}
+  .upg-box > b{display:block; font-size:14px; color:var(--cyan); margin-bottom:6px}
+  .cta .upg-box p{margin:0; max-width:none; font-size:13.5px; color:var(--muted); line-height:1.7}
+  .cta .upg-box p b{color:var(--text)}
+  .cta .upg-note{margin:12px 0 0; max-width:none; text-align:left; font-size:12.5px; color:var(--faint)}
+  @media (max-width:760px){ .upg-grid{grid-template-columns:1fr} }
   .tier-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:26px 0 0; text-align:left}
   .tier{border:1px solid var(--border); border-radius:var(--radius); padding:22px 20px; background:rgba(255,255,255,.02)}
   .tier.hot{border-color:transparent; background:linear-gradient(180deg,rgba(236,72,153,.10),rgba(236,72,153,.02)); box-shadow:0 0 0 1px rgba(236,72,153,.45) inset}
@@ -604,8 +614,9 @@
           </span>
         </div>
         <div class="badge-row">
-          <span class="badge"><span class="dot"></span><span data-ko="공개 v1.1 · 베타 v1.1.9 배포 중" data-en="Public v1.1 · Beta v1.1.9 out now">공개 v1.1 · 베타 v1.1.9 배포 중</span></span>
+          <span class="badge"><span class="dot"></span><span data-ko="v1.2 배포 중 · 무료" data-en="v1.2 out now · free">v1.2 배포 중 · 무료</span></span>
           <span class="badge" data-ko="Windows용" data-en="For Windows">Windows용</span>
+          <a class="badge" href="news.html#rt-v120" data-ko="v1.2 에서 달라진 것 →" data-en="What's new in v1.2 →">v1.2 에서 달라진 것 →</a>
         </div>
         <h1 class="hero-title">
           <span data-ko="세팅은 짧게." data-en="Less time setting up.">세팅은 짧게.</span><br />
@@ -746,7 +757,7 @@
         <article class="device-card reveal"><div class="device-top"><span class="device-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="10" width="20" height="9" rx="3.5"/><path d="M7 13v3M5.5 14.5h3"/><circle cx="15.5" cy="13.5" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="15.5" r=".9" fill="currentColor" stroke="none"/><path d="M8.5 6.5a5 5 0 0 1 7 0M10.6 4.2a8 8 0 0 1 2.8 0"/></svg></span><span class="method">WI-FI · SFTP</span></div><h3 data-ko="커스텀 Linux 게임기" data-en="Custom Linux handhelds">커스텀 Linux 게임기</h3><p data-ko="ArkOS·Batocera·JELOS·KNULLI·ROCKNIX·OnionOS·muOS 등에 무선으로 전송합니다." data-en="Transfer wirelessly to ArkOS, Batocera, JELOS, KNULLI, ROCKNIX, OnionOS, muOS and more.">ArkOS·Batocera·JELOS·KNULLI·ROCKNIX·OnionOS·muOS 등에 무선으로 전송합니다.</p></article>
       </div>
       <div class="launcher-note reveal">
-        <div><b data-ko="HB런처 사용자는 더 간단하게" data-en="Even simpler with HB Launcher">HB런처 사용자는 더 간단하게</b><span data-ko="원클릭 전송(유선·무선)은 공개 버전 v1.1(수정판 2부터)과 후원자 베타에서 바로 쓸 수 있고, 후원자 베타 v1.1.4 부터는 [HB런처] 단추로 PC 의 HB런처를 해방툴 라이브러리로 바로 띄웁니다." data-en="One-click wired/wireless sync works right away in public v1.1 (from fix release 2) and the sponsor beta — and from sponsor beta v1.1.4 the [HB Launcher] button opens HB Launcher on your PC with your Rom Tool library.">원클릭 전송(유선·무선)은 공개 버전 v1.1(수정판 2부터)과 후원자 베타에서 바로 쓸 수 있고, 후원자 베타 v1.1.4 부터는 [HB런처] 단추로 PC 의 HB런처를 해방툴 라이브러리로 바로 띄웁니다.</span></div>
+        <div><b data-ko="HB런처 사용자는 더 간단하게" data-en="Even simpler with HB Launcher">HB런처 사용자는 더 간단하게</b><span data-ko="[⬆ HB런처] 한 번으로 유선 · 무선 전송이 끝나고, [HB런처] 단추는 PC 의 HB런처를 지금 라이브러리 그대로 바로 띄웁니다." data-en="One press of [⬆ HB Launcher] sends everything over USB or Wi-Fi, and the [HB Launcher] button opens HB Launcher on your PC with your library as it is.">[⬆ HB런처] 한 번으로 유선 · 무선 전송이 끝나고, [HB런처] 단추는 PC 의 HB런처를 지금 라이브러리 그대로 바로 띄웁니다.</span></div>
         <a href="launcher.html" data-ko="HB런처 보기 →" data-en="Explore HB Launcher →">HB런처 보기 →</a>
       </div>
     </div>
@@ -761,12 +772,12 @@
         <p data-ko="처음에는 자동 정리만 사용하고, 익숙해지면 세부 도구를 하나씩 꺼내 쓰면 됩니다." data-en="Start with automatic organization, then reach for advanced tools one at a time as you need them.">처음에는 자동 정리만 사용하고, 익숙해지면 세부 도구를 하나씩 꺼내 쓰면 됩니다.</p>
       </div>
       <div class="advanced-grid">
-        <article class="advanced-card reveal"><div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9 14h6"/></svg></div><div><h3 data-ko="패치 · 디스크 정리" data-en="Patches · disc sets">패치 · 디스크 정리</h3><p data-ko="IPS·BPS·UPS·PPF·APS·Xdelta/DCP 패치와 다중 디스크 M3U 병합을 지원합니다. 후원자 베타 v1.1.4 부터는 한글패치가 있는 게임에 KR 표시를 붙이고, 내 롬이 패치의 원본인지 해시로 대조합니다(시범 기능 — 피드백을 기다립니다)." data-en="Apply IPS, BPS, UPS, PPF, APS, Xdelta/DCP patches and merge multi-disc sets into M3U. From sponsor beta v1.1.4, games with a Korean patch get a KR mark, and a hash check tells you whether your ROM is the original the patch needs (a trial feature — feedback welcome).">IPS·BPS·UPS·PPF·APS·Xdelta/DCP 패치와 다중 디스크 M3U 병합을 지원합니다. 후원자 베타 v1.1.4 부터는 한글패치가 있는 게임에 KR 표시를 붙이고, 내 롬이 패치의 원본인지 해시로 대조합니다(시범 기능 — 피드백을 기다립니다).</p></div></article>
+        <article class="advanced-card reveal"><div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9 14h6"/></svg></div><div><h3 data-ko="패치 · 디스크 정리" data-en="Patches · disc sets">패치 · 디스크 정리</h3><p data-ko="IPS·BPS·UPS·PPF·APS·Xdelta/DCP 패치와 다중 디스크 M3U 병합을 지원합니다. 한글패치가 있는 게임에는 KR 표시가 붙고, 내 롬이 그 패치의 원본인지 해시로 대조해 줍니다." data-en="Apply IPS, BPS, UPS, PPF, APS, Xdelta/DCP patches and merge multi-disc sets into M3U. Games with a Korean patch get a KR mark, and a hash check tells you whether your ROM is the original that patch needs.">IPS·BPS·UPS·PPF·APS·Xdelta/DCP 패치와 다중 디스크 M3U 병합을 지원합니다. 한글패치가 있는 게임에는 KR 표시가 붙고, 내 롬이 그 패치의 원본인지 해시로 대조해 줍니다.</p></div></article>
         <article class="advanced-card reveal"><div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="20" height="9" rx="4.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r=".9" fill="currentColor" stroke="none"/><circle cx="18.5" cy="13.5" r=".9" fill="currentColor" stroke="none"/></svg></div><div><h3 data-ko="코어 · 컨트롤러 설정" data-en="Core · controller setup">코어 · 컨트롤러 설정</h3><p data-ko="시스템·게임별 RetroArch 코어와 리맵, DOSBox-Pure, Dolphin 프로필을 함께 관리합니다." data-en="Manage per-system or per-game RetroArch cores and remaps, DOSBox-Pure and Dolphin profiles.">시스템·게임별 RetroArch 코어와 리맵, DOSBox-Pure, Dolphin 프로필을 함께 관리합니다.</p></div></article>
         <article class="advanced-card reveal"><div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M8 8l4-4 4 4M8 16l4 4 4-4"/></svg></div><div><h3 data-ko="가져오기 · 기기 탐색기" data-en="Import · device browser">가져오기 · 기기 탐색기</h3><p data-ko="기존 ES-DE·Pegasus 라이브러리를 가져오고 연결된 기기의 파일과 설정을 직접 살펴봅니다." data-en="Import existing ES-DE or Pegasus libraries and browse files and configs on a connected device.">기존 ES-DE·Pegasus 라이브러리를 가져오고 연결된 기기의 파일과 설정을 직접 살펴봅니다.</p></div></article>
-        <article class="advanced-card reveal"><div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><div><h3 data-ko="APK 보관함 · 설치" data-en="APK library · install">APK 보관함 · 설치</h3><p data-ko="에뮬레이터 APK의 이름·패키지·버전을 정리하고 Android 기기에 바로 설치합니다(후원자 베타)." data-en="Organize emulator APK names, packages and versions, then install directly to Android (sponsor beta).">에뮬레이터 APK의 이름·패키지·버전을 정리하고 Android 기기에 바로 설치합니다(후원자 베타).</p></div></article>
-        <article class="advanced-card reveal"><div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12l4 4v12H4z"/><path d="M8 4v5h6V4"/><path d="M7 20v-6h10v6"/></svg></div><div><h3 data-ko="세이브 가져오기·내보내기 · v1.0.5" data-en="Save import &amp; export · v1.0.5">세이브 가져오기·내보내기 · v1.0.5</h3><p data-ko="PC와 기기에 깔린 에뮬레이터의 세이브를 스캔해 어떤 게임의 저장인지 알아보고 보관함에 모은 뒤, 다른 기기의 알맞은 자리로 보냅니다. 게임기를 바꿔도 진행 상황 그대로." data-en="Scan the saves of emulators installed on your PC and devices, identify which game each belongs to, keep them in one place and send them to the right spot on another device. Your progress follows you when you switch devices.">PC와 기기에 깔린 에뮬레이터의 세이브를 스캔해 어떤 게임의 저장인지 알아보고 보관함에 모은 뒤, 다른 기기의 알맞은 자리로 보냅니다. 게임기를 바꿔도 진행 상황 그대로.</p></div></article>
-        <article class="advanced-card reveal"><div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 7v10l9 5 9-5V7"/><path d="M12 12v10"/></svg></div><div><h3 data-ko="HB런처 원클릭 전송 · 공개 버전에서도" data-en="One-click HB Launcher sync · in the public version too">HB런처 원클릭 전송 · 공개 버전에서도</h3><p data-ko="3D 케이스 런처 HB런처가 있는 기기라면 [⬆ HB런처] 한 번으로 ROM·미디어·한국어 정보를 유선(ADB)·무선(앱)으로 밀어 넣고, 기기 화면에서 진행을 봅니다. 공개 버전 v1.1(수정판 2부터)과 후원자 베타에서 쓸 수 있고, 후원자 베타 v1.1.4 부터는 <b>HB런처 바로실행</b> — [HB런처] 단추 하나로 PC 의 Windows HB런처를 지금 라이브러리로 바로 띄웁니다(롬 · 미디어 복사 없음)." data-en="On a device running HB Launcher, one press of [⬆ HB Launcher] pushes ROMs, media and Korean metadata over USB (ADB) or wirelessly (app), with progress shown on the device screen. Available in public v1.1 (from fix release 2) and the sponsor beta — and from sponsor beta v1.1.4, <b>HB Launcher direct run</b>: one [HB Launcher] button opens HB Launcher for Windows on your PC with your current library (no ROM or media copying).">3D 케이스 런처 HB런처가 있는 기기라면 [⬆ HB런처] 한 번으로 ROM·미디어·한국어 정보를 유선(ADB)·무선(앱)으로 밀어 넣고, 기기 화면에서 진행을 봅니다. 공개 버전 v1.1(수정판 2부터)과 후원자 베타에서 쓸 수 있고, 후원자 베타 v1.1.4 부터는 <b>HB런처 바로실행</b> — [HB런처] 단추 하나로 PC 의 Windows HB런처를 지금 라이브러리로 바로 띄웁니다(롬 · 미디어 복사 없음).</p></div></article>
+        <article class="advanced-card reveal"><div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><div><h3 data-ko="APK 보관함 · 설치" data-en="APK library · install">APK 보관함 · 설치</h3><p data-ko="에뮬레이터 APK를 모아 두고 Android 기기에 바로 설치합니다. HB런처 · HB레트로아크 · HB윈레이터는 늘 최신 버전으로 받아 깔아 줍니다." data-en="Keep your emulator APKs in one place and install them straight to Android. HB Launcher, HB RetroArch and HB Winlator are fetched in their latest version for you.">에뮬레이터 APK를 모아 두고 Android 기기에 바로 설치합니다. HB런처 · HB레트로아크 · HB윈레이터는 늘 최신 버전으로 받아 깔아 줍니다.</p></div></article>
+        <article class="advanced-card reveal"><div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12l4 4v12H4z"/><path d="M8 4v5h6V4"/><path d="M7 20v-6h10v6"/></svg></div><div><h3 data-ko="세이브 가져오기·내보내기" data-en="Save import &amp; export">세이브 가져오기·내보내기</h3><p data-ko="PC와 기기에 깔린 에뮬레이터의 세이브를 스캔해 어떤 게임의 저장인지 알아보고 보관함에 모은 뒤, 다른 기기의 알맞은 자리로 보냅니다. 게임기를 바꿔도 진행 상황 그대로." data-en="Scan the saves of emulators installed on your PC and devices, identify which game each belongs to, keep them in one place and send them to the right spot on another device. Your progress follows you when you switch devices.">PC와 기기에 깔린 에뮬레이터의 세이브를 스캔해 어떤 게임의 저장인지 알아보고 보관함에 모은 뒤, 다른 기기의 알맞은 자리로 보냅니다. 게임기를 바꿔도 진행 상황 그대로.</p></div></article>
+        <article class="advanced-card reveal"><div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 7v10l9 5 9-5V7"/><path d="M12 12v10"/></svg></div><div><h3 data-ko="HB런처 원클릭 전송" data-en="One-click HB Launcher sync">HB런처 원클릭 전송</h3><p data-ko="3D 케이스 런처 HB런처가 있는 기기라면 [⬆ HB런처] 한 번으로 ROM·미디어·한국어 정보를 유선(ADB)·무선(앱)으로 밀어 넣고, 기기 화면에서 진행을 봅니다. <b>HB런처 바로실행</b>도 있습니다 — [HB런처] 단추 하나로 PC 의 Windows HB런처를 지금 라이브러리로 바로 띄웁니다(롬 · 미디어 복사 없음)." data-en="On a device running HB Launcher, one press of [⬆ HB Launcher] pushes ROMs, media and Korean metadata over USB (ADB) or wirelessly (app), with progress shown on the device screen. There is also <b>HB Launcher direct run</b>: one [HB Launcher] button opens HB Launcher for Windows on your PC with your current library (no ROM or media copying).">3D 케이스 런처 HB런처가 있는 기기라면 [⬆ HB런처] 한 번으로 ROM·미디어·한국어 정보를 유선(ADB)·무선(앱)으로 밀어 넣고, 기기 화면에서 진행을 봅니다. <b>HB런처 바로실행</b>도 있습니다 — [HB런처] 단추 하나로 PC 의 Windows HB런처를 지금 라이브러리로 바로 띄웁니다(롬 · 미디어 복사 없음).</p></div></article>
       </div>
     </div>
   </section>
@@ -796,88 +807,88 @@
         <h2 data-ko="흩어진 ROM, 지금 한 번에 정리하세요" data-en="Bring order to your ROMs today">흩어진 ROM, 지금 한 번에 정리하세요</h2>
         <p data-ko="복잡한 설정도, 지루한 파일명 수정도, 언어의 압박도 없이. 오직 게임이 주는 즐거움에만 집중하세요." data-en="No tedious setup, no renaming, no language barrier. Just focus on the fun of the games.">복잡한 설정도, 지루한 파일명 수정도, 언어의 압박도 없이. 오직 게임이 주는 즐거움에만 집중하세요.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" id="dlBtn" href="https://media.evegoodretro.com/release/HaebangRoms_Setup_v1.1.0_fix3_Public.exe">
+          <a class="btn btn-primary" id="dlBtn" href="https://media.evegoodretro.com/release/HaebangRoms_Setup_v1.2.0.exe">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-            <span data-ko="Windows용 다운로드 (v1.1)" data-en="Download for Windows (v1.1)">Windows용 다운로드 (v1.1)</span>
+            <span data-ko="Windows용 다운로드 (v1.2 · 무료)" data-en="Download for Windows (v1.2 · free)">Windows용 다운로드 (v1.2 · 무료)</span>
           </a>
-          <button class="btn btn-ghost" id="sponBtn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10.5" rx="2.2"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></svg>
-            <span data-ko="♥ 후원 전용 베타 다운로드" data-en="♥ Sponsor Beta Download">♥ 후원 전용 베타 다운로드</span>
-          </button>
+          <a class="btn btn-ghost" href="news.html#rt-v120" data-ko="v1.2 새 소식 보기 →" data-en="See what's new in v1.2 →">v1.2 새 소식 보기 →</a>
         </div>
 
         <div class="tier-grid reveal">
           <div class="tier">
             <div class="tier-top">
-              <h4 data-ko="공개 버전" data-en="Public release">공개 버전</h4>
-              <span class="ver">v1.1</span>
+              <h4 data-ko="공개 버전" data-en="Public version">공개 버전</h4>
+              <span class="ver" data-ko="v1.2 · 무료" data-en="v1.2 · free">v1.2 · 무료</span>
             </div>
-            <p class="lead" data-ko="누구나 바로 받을 수 있습니다. 후원자 베타 v1.1.0 까지의 내용이 담겨 있습니다."
-               data-en="A direct download for everyone. Contains everything up to sponsor beta v1.1.0.">누구나 바로 받을 수 있습니다. 후원자 베타 v1.1.0 까지의 내용이 담겨 있습니다.</p>
+            <p class="lead" data-ko="누구나 최신 버전을 그대로 받습니다. 따로 받는 베타는 없습니다." data-en="Everyone gets the latest version. There is no separate beta any more.">누구나 최신 버전을 그대로 받습니다. 따로 받는 베타는 없습니다.</p>
             <ul>
-              <li data-ko="<b>10/18 수정판 3(v1.1.0 fix3)</b> — Pegasus 단독 에뮬레이터 실행 · 내보내기 · HB런처 전송 문제를 고쳤습니다"
-                  data-en="<b>Oct 18 fix release 3 (v1.1.0 fix3)</b> — Pegasus standalone emulator, export and HB Launcher transfer problems fixed"><b>10/18 수정판 3(v1.1.0 fix3)</b> — Pegasus 단독 에뮬레이터 실행 · 내보내기 · HB런처 전송 문제를 고쳤습니다</li>
-              <li data-ko="<b>10/14 수정판 2(v1.1.0 fix2)</b> — 공개 버전에서도 <b>HB런처 내보내기</b>를 쓸 수 있습니다"
-                  data-en="<b>Oct 14 fix release 2 (v1.1.0 fix2)</b> — <b>HB Launcher export</b> is now open in the public version"><b>10/14 수정판 2(v1.1.0 fix2)</b> — 공개 버전에서도 <b>HB런처 내보내기</b>를 쓸 수 있습니다</li>
-              <li data-ko="<b>10/13 수정판(v1.1.0 fix)</b> — Pegasus · ES-DE 내보내기와 기기별 폴더 문제를 고쳤습니다"
-                  data-en="<b>Oct 13 fix release (v1.1.0 fix)</b> — Pegasus and ES-DE export and device folder problems fixed"><b>10/13 수정판(v1.1.0 fix)</b> — Pegasus · ES-DE 내보내기와 기기별 폴더 문제를 고쳤습니다</li>
-              <li data-ko="다음 공개 버전은 <b>메이저 업데이트</b>로 나옵니다 — 1.2 · 1.3 …"
-                  data-en="The next public builds arrive as <b>major updates</b> — 1.2, 1.3 …">다음 공개 버전은 <b>메이저 업데이트</b>로 나옵니다 — 1.2 · 1.3 …</li>
-              <li data-ko="그 사이의 개선은 다음 메이저 버전에 모아서 반영됩니다."
-                  data-en="Improvements in between are rolled up into the next major version.">그 사이의 개선은 다음 메이저 버전에 모아서 반영됩니다.</li>
-              <li data-ko="일부 민감한 시스템이 빠져 있으며, <b>베타 버전 및 PRO 버전</b>에서만 전체 시스템을 사용할 수 있습니다."
-                  data-en="Some sensitive systems are left out; the full set is available only in the <b>beta and PRO editions</b>.">일부 민감한 시스템이 빠져 있으며, <b>베타 버전 및 PRO 버전</b>에서만 전체 시스템을 사용할 수 있습니다.</li>
-            </ul>
-          </div>
-          <div class="tier hot">
-            <div class="tier-top">
-              <h4 data-ko="후원자 베타" data-en="Sponsor beta">후원자 베타</h4>
-              <span class="ver" data-ko="v1.1.9 · 제공 중" data-en="v1.1.9 · available now">v1.1.9 · 제공 중</span>
-            </div>
-            <p class="lead" data-ko="후원 시 발급되는 스폰서 코드로 받습니다. 새 기능이 가장 먼저 도착하는 곳입니다."
-               data-en="Download with the sponsor code issued with your donation. This is where new features land first.">후원 시 발급되는 스폰서 코드로 받습니다. 새 기능이 가장 먼저 도착하는 곳입니다.</p>
-            <ul>
-              <li data-ko="<b>최신 v1.1.9 배포 중</b> — BIOS 관리 · 시스템 하위폴더 · 기기 탐색 창에서 PC ↔ 기기 파일 복사 · RetroPie 지원 · (PRO) 기기 시트 연결 끊김 자동 복귀 (v1.1.8: (PRO) 세이브 보관함 · APK 관리에서 HB런처 · HB레트로아크 바로 설치 · PS Vita 덤프 지원 확대)"
-                  data-en="<b>v1.1.9 available now</b> — BIOS manager, system subfolders, PC ↔ device file copy in the device browser, RetroPie, (PRO) device sheet returns to local when the link drops (v1.1.8: (PRO) Save vault, HB Launcher / HB RetroArch install from the APK manager, more PS Vita dump types)"><b>최신 v1.1.9 배포 중</b> — BIOS 관리 · 시스템 하위폴더 · 기기 탐색 창에서 PC ↔ 기기 파일 복사 · RetroPie 지원 · (PRO) 기기 시트 연결 끊김 자동 복귀 (v1.1.8: (PRO) 세이브 보관함 · APK 관리에서 HB런처 · HB레트로아크 바로 설치 · PS Vita 덤프 지원 확대)</li>
-              <li data-ko="<b>마이너 업데이트를 계속</b> 받습니다 —<span class='vflow'>v1.0.0 → … → v1.0.x(후원자 베타) → v1.1(공개)</span><span class='vflow'>v1.1.0 → … → v1.1.x(후원자 베타) → v1.2(공개)</span>"
-                  data-en="<b>Continuous minor updates</b> —<span class='vflow'>v1.0.0 → … → v1.0.x (sponsor beta) → v1.1 (public)</span><span class='vflow'>v1.1.0 → … → v1.1.x (sponsor beta) → v1.2 (public)</span>"><b>마이너 업데이트를 계속</b> 받습니다 —<span class="vflow">v1.0.0 → … → v1.0.x(후원자 베타) → v1.1(공개)</span><span class="vflow">v1.1.0 → … → v1.1.x(후원자 베타) → v1.2(공개)</span></li>
-              <li data-ko="<b>앱 안에서 자동 업데이트</b>(v1.1.3 부터) — 새 베타가 나오면 앱을 켤 때 알려 주고, [지금 업데이트]으로 바로 설치합니다."
-                  data-en="<b>Automatic in-app updates</b> (from v1.1.3) — when a new beta is out you are told as the app starts, and [Update now] installs it right away."><b>앱 안에서 자동 업데이트</b>(v1.1.3 부터) — 새 베타가 나오면 앱을 켤 때 알려 주고, [지금 업데이트]으로 바로 설치합니다.</li>
-              <li data-ko="메이저 업데이트도 <b>공개 버전보다 먼저</b> 도착합니다."
-                  data-en="Major updates also arrive <b>ahead of the public release</b>.">메이저 업데이트도 <b>공개 버전보다 먼저</b> 도착합니다.</li>
-              <li data-ko="<b>시스템 제외가 없습니다</b> — 지원하는 모든 기종을 그대로."
-                  data-en="<b>No systems are left out</b> — every supported platform, as-is."><b>시스템 제외가 없습니다</b> — 지원하는 모든 기종을 그대로.</li>
+              <li data-ko="<b>모든 시스템</b>을 쓸 수 있습니다 — 빠지거나 잠긴 기종이 없습니다."
+                  data-en="<b>Every system</b> is available — nothing is left out or locked."><b>모든 시스템</b>을 쓸 수 있습니다 — 빠지거나 잠긴 기종이 없습니다.</li>
+              <li data-ko="<b>앱 안에서 자동 업데이트</b> — 새 버전이 나오면 앱을 켤 때 알려 주고, [지금 업데이트] 한 번으로 설치합니다."
+                  data-en="<b>Updates itself</b> — when a new version is out you are told as the app starts, and [Update now] installs it."><b>앱 안에서 자동 업데이트</b> — 새 버전이 나오면 앱을 켤 때 알려 주고, [지금 업데이트] 한 번으로 설치합니다.</li>
+              <li data-ko="내보내기(ES-DE · Pegasus · 리눅스 게임기 · HB런처)와 <b>도구 전부</b>(APK · BIOS · 세이브 · 기기 점검 · RetroArch 설정 …)"
+                  data-en="Exports (ES-DE, Pegasus, Linux handhelds, HB Launcher) and <b>all the tools</b> (APK, BIOS, saves, device checkup, RetroArch settings …)">내보내기(ES-DE · Pegasus · 리눅스 게임기 · HB런처)와 <b>도구 전부</b>(APK · BIOS · 세이브 · 기기 점검 · RetroArch 설정 …)</li>
+              <li data-ko="<b>HB런처 기기 시트</b>(기기 속 목록을 바로 고치기)와, HB런처 코드가 있으면 <b>전자상가</b>도"
+                  data-en="The <b>HB Launcher device sheet</b> (edit the list on the device directly) and, with an HB Launcher code, the <b>Mall</b>"><b>HB런처 기기 시트</b>(기기 속 목록을 바로 고치기)와, HB런처 코드가 있으면 <b>전자상가</b>도</li>
             </ul>
           </div>
           <div class="tier pro">
             <div class="tier-top">
-              <h4 data-ko="PRO 에디션" data-en="PRO edition">PRO 에디션</h4>
-              <span class="ver" data-ko="제공 중 · 업그레이드 키" data-en="Available · upgrade key">제공 중 · 업그레이드 키</span>
+              <h4 data-ko="PRO 버전" data-en="PRO version">PRO 버전</h4>
+              <span class="ver" data-ko="업그레이드 키" data-en="upgrade key">업그레이드 키</span>
             </div>
-            <p class="lead" data-ko="한번 PRO 가 되면 새 버전에서도 그대로 유지됩니다." data-en="Once PRO, it stays PRO in later versions.">한번 PRO 가 되면 새 버전에서도 그대로 유지됩니다.</p>
+            <p class="lead" data-ko="쓰시던 공개 버전에 코드만 넣으면 됩니다. 한번 PRO 가 되면 새 버전에서도 그대로입니다." data-en="Enter a code in the public version you already use. Once PRO, it stays PRO in later versions.">쓰시던 공개 버전에 코드만 넣으면 됩니다. 한번 PRO 가 되면 새 버전에서도 그대로입니다.</p>
+            <ul>
+              <li data-ko="<b>외부 기기로 전환</b> — ES-DE · Pegasus · 리눅스 게임기 속 목록을 PC 로 가져오지 않고 바로 고칩니다."
+                  data-en="<b>Switch to device</b> — edit the list inside ES-DE, Pegasus or a Linux handheld without importing it to the PC."><b>외부 기기로 전환</b> — ES-DE · Pegasus · 리눅스 게임기 속 목록을 PC 로 가져오지 않고 바로 고칩니다.</li>
+              <li data-ko="<b>AI 연결</b> — Claude · Codex 에게 말로 시켜 라이브러리 정리부터 기기 세팅까지."
+                  data-en="<b>AI link</b> — tell Claude or Codex what you want, from tidying the library to setting up a device."><b>AI 연결</b> — Claude · Codex 에게 말로 시켜 라이브러리 정리부터 기기 세팅까지.</li>
+              <li data-ko="<b>게임 아카이브</b> · <b>HB파일</b>(라이브러리 통째로 저장 · 옮기기) · 전자상가 · 세이브 보관함"
+                  data-en="<b>Game archive</b>, <b>HB files</b> (save or move a whole library), the Mall and the save vault"><b>게임 아카이브</b> · <b>HB파일</b>(라이브러리 통째로 저장 · 옮기기) · 전자상가 · 세이브 보관함</li>
+            </ul>
             <p class="pro-cta"><a class="btn-pro-doc" href="guide.html#pro" data-ko="PRO 기능 보기 (문서) →" data-en="See PRO features (docs) →">PRO 기능 보기 (문서) →</a><button type="button" class="btn-pro" data-pro data-ko="PRO 업그레이드 요청하기 ✦" data-en="Request PRO upgrade ✦">PRO 업그레이드 요청하기 ✦</button></p>
+          </div>
+          <div class="tier hot">
+            <div class="tier-top">
+              <h4 data-ko="후원" data-en="Donate">후원</h4>
+              <span class="ver" data-ko="응원 · 선택" data-en="support · optional">응원 · 선택</span>
+            </div>
+            <p class="lead" data-ko="후원은 조건 없는 응원입니다. 해방툴 · HB런처 개발과 게임박물관 운영에 씁니다." data-en="A donation is simply support. It goes to developing the Rom Tool and HB Launcher and to running the Game Museum.">후원은 조건 없는 응원입니다. 해방툴 · HB런처 개발과 게임박물관 운영에 씁니다.</p>
+            <ul>
+              <li data-ko="후원하지 않아도 <b>공개 버전의 모든 기능과 업데이트</b>를 그대로 받습니다."
+                  data-en="You get <b>every feature and update of the public version</b> whether you donate or not.">후원하지 않아도 <b>공개 버전의 모든 기능과 업데이트</b>를 그대로 받습니다.</li>
+              <li data-ko="예전 <b>스폰서 코드는 더 이상 필요하지 않습니다</b> — 후원자 베타를 쓰시던 분은 앱이 알아서 v1.2 로 올라갑니다."
+                  data-en="Old <b>sponsor codes are no longer needed</b> — if you were on the sponsor beta, the app moves itself up to v1.2.">예전 <b>스폰서 코드는 더 이상 필요하지 않습니다</b> — 후원자 베타를 쓰시던 분은 앱이 알아서 v1.2 로 올라갑니다.</li>
+            </ul>
+            <p class="pro-cta"><button class="donate-btn" data-donate data-ko="♥ 후원하기" data-en="♥ Donate">♥ 후원하기</button></p>
           </div>
         </div>
 
-        <p class="tier-note reveal" data-ko="새 기능은 <b>후원자 베타에 먼저</b> 적용되고, 공개 버전에는 다음 메이저 업데이트에 모아 반영됩니다. 최신 베타 사용자는 공개 버전을 다시 받을 필요가 없습니다." data-en="New features arrive in the <b>sponsor beta first</b> and roll into the next major public update. Users already on the latest beta do not need the public build.">새 기능은 <b>후원자 베타에 먼저</b> 적용되고, 공개 버전에는 다음 메이저 업데이트에 모아 반영됩니다. 최신 베타 사용자는 공개 버전을 다시 받을 필요가 없습니다.</p>
+        <!-- 쓰던 버전에서 v1.2 로 — 예전 버전마다 올라오는 길이 다르다(후원자 베타 1.1.3+ = 앱 안 자동 업데이트, 그 밖 = 설치 파일을 위에 설치).
+             근거: 해방툴 services/update_service.py(옛 판은 spon_release 의 HaebangRoms_Setup_v<버전>.exe 를 받는다) · setup_n.iss(같은 AppId, 표식 정리) -->
+        <div class="upg reveal" id="upgrade">
+          <h3 data-ko="쓰던 버전에서 v1.2 로 올리기" data-en="Moving up to v1.2 from an older version">쓰던 버전에서 v1.2 로 올리기</h3>
+          <div class="upg-grid">
+            <div class="upg-box">
+              <b data-ko="앱에 [설정 › 업데이트]가 있다면" data-en="If your app has [Settings › Update]">앱에 [설정 › 업데이트]가 있다면</b>
+              <p data-ko="후원자 베타 v1.1.3 이후를 쓰시던 경우입니다. 앱을 켜면 새 버전 알림이 뜨니 <b>[지금 업데이트]</b>만 누르세요. 알림이 안 보이면 설정 › 업데이트 › <b>[지금 확인]</b>." data-en="That is the sponsor beta v1.1.3 or later. Start the app, and when the new-version notice appears press <b>[Update now]</b>. No notice? Settings › Update › <b>[Check now]</b>.">후원자 베타 v1.1.3 이후를 쓰시던 경우입니다. 앱을 켜면 새 버전 알림이 뜨니 <b>[지금 업데이트]</b>만 누르세요. 알림이 안 보이면 설정 › 업데이트 › <b>[지금 확인]</b>.</p>
+            </div>
+            <div class="upg-box">
+              <b data-ko="그 밖의 버전이라면 (공개 v1.1 등)" data-en="Any other version (public v1.1 and so on)">그 밖의 버전이라면 (공개 v1.1 등)</b>
+              <p data-ko="위의 다운로드로 설치 파일을 받아 <b>그대로 실행</b>하세요. 쓰던 것을 지우지 않고 위에 설치하면 됩니다. 한 번만 하면 다음부터는 앱이 알아서 업데이트합니다." data-en="Download the installer above and <b>just run it</b> — install over what you have, without uninstalling. Do it once; from then on the app updates itself.">위의 다운로드로 설치 파일을 받아 <b>그대로 실행</b>하세요. 쓰던 것을 지우지 않고 위에 설치하면 됩니다. 한 번만 하면 다음부터는 앱이 알아서 업데이트합니다.</p>
+            </div>
+          </div>
+          <p class="upg-note" data-ko="어느 쪽이든 라이브러리 · 설정 · 받아 둔 미디어 · PRO 는 그대로 남습니다." data-en="Either way your library, settings, downloaded media and PRO stay as they are.">어느 쪽이든 라이브러리 · 설정 · 받아 둔 미디어 · PRO 는 그대로 남습니다.</p>
+        </div>
 
         <details class="roadmap reveal">
-          <summary data-ko="v1.2까지의 예정 내용 보기" data-en="See what is planned before v1.2">v1.2까지의 예정 내용 보기</summary>
+          <summary data-ko="앞으로의 계획 보기" data-en="See what's planned next">앞으로의 계획 보기</summary>
           <ul>
-            <li data-ko="전체 시스템의 게임 메타 정보와 누락된 게임 정보 보완, 게임 평점 등 도입"
-                data-en="Filling game metadata and missing games across all systems, plus game ratings and more">전체 시스템의 게임 메타 정보와 누락된 게임 정보 보완, 게임 평점 등 도입</li>
-            <li data-ko="시스템 세부화(네오지오 · CPS1 · CPS2 · MSX1 · MSX2 등)와 새 시스템(윈도우 게임 등)"
-                data-en="Finer system split (Neo Geo, CPS1, CPS2, MSX1, MSX2 and more) and new systems (Windows games and others)">시스템 세부화(네오지오 · CPS1 · CPS2 · MSX1 · MSX2 등)와 새 시스템(윈도우 게임 등)</li>
-            <li data-ko="HB런처(해방런처) 전용 지원 — HB런처는 해방툴로만 세팅해 쓸 수 있도록 할 예정"
-                data-en="Dedicated HB Launcher support — HB Launcher will be set up through the Rom Tool only">HB런처(해방런처) 전용 지원 — HB런처는 해방툴로만 세팅해 쓸 수 있도록 할 예정</li>
-            <li data-ko="SteamOS 지원 · 외부 프론트엔드 추가(Cocoon · RetroHrai! 등) · 바로 넣기 어려운 프론트엔드(다이지쇼 등)도 쉽게 쓰도록 메타까지 적용"
-                data-en="SteamOS support, more external front-ends (Cocoon, RetroHrai! and others), and metadata for hard-to-reach front-ends (Daijisho and others)">SteamOS 지원 · 외부 프론트엔드 추가(Cocoon · RetroHrai! 등) · 바로 넣기 어려운 프론트엔드(다이지쇼 등)도 쉽게 쓰도록 메타까지 적용</li>
-            <li data-ko="리눅스 게임기 SD 카드 전용 기능 — 이미지 설치 · 미디어/데이터 압축·복사 · 게임 세팅"
-                data-en="An SD-card tool for Linux handhelds — image install, media/data compress and copy, game setup">리눅스 게임기 SD 카드 전용 기능 — 이미지 설치 · 미디어/데이터 압축·복사 · 게임 세팅</li>
-            <li data-ko="게임 압축 · 병합 처리 강화"
-                data-en="Stronger game compression and merging">게임 압축 · 병합 처리 강화</li>
-            <li data-ko="한글 패치 정보 수집으로 패치 편의성 확대"
-                data-en="Collecting Korean patch information to make patching easier">한글 패치 정보 수집으로 패치 편의성 확대</li>
+            <li data-ko="전체 시스템의 게임 정보 보완 · 누락된 게임 채우기 · 게임 평점" data-en="Fuller game metadata across all systems, missing games filled in, game ratings">전체 시스템의 게임 정보 보완 · 누락된 게임 채우기 · 게임 평점</li>
+            <li data-ko="시스템 세부화 더 하기(MSX1 · MSX2 등)" data-en="Finer system split (MSX1, MSX2 and more)">시스템 세부화 더 하기(MSX1 · MSX2 등)</li>
+            <li data-ko="SteamOS 지원 · 더 많은 프론트엔드" data-en="SteamOS support and more front-ends">SteamOS 지원 · 더 많은 프론트엔드</li>
+            <li data-ko="리눅스 게임기 SD 카드 전용 기능 — 이미지 설치 · 미디어 압축 · 게임 세팅" data-en="An SD-card tool for Linux handhelds — image install, media compression, game setup">리눅스 게임기 SD 카드 전용 기능 — 이미지 설치 · 미디어 압축 · 게임 세팅</li>
+            <li data-ko="계정 · 커뮤니티 기능" data-en="Accounts and community features">계정 · 커뮤니티 기능</li>
           </ul>
         </details>
       </div>
@@ -934,30 +945,7 @@
   <div class="lb-hint" data-ko="바깥을 클릭하면 닫힙니다" data-en="Click outside to close">바깥을 클릭하면 닫힙니다</div>
 </div>
 
-<!-- 후원 전용 베타 다운로드 모달 (스폰서 코드 입력 → Worker 가 검사 후 목록/링크 발급) -->
-<div class="dm" id="sponModal" aria-hidden="true">
-  <div class="dm-card">
-    <div class="dm-head">
-      <h3 data-ko="후원 전용 베타 다운로드" data-en="Sponsor Beta Download">후원 전용 베타 다운로드</h3>
-      <button class="dm-x" id="sponClose" aria-label="close">&times;</button>
-    </div>
-    <p class="dm-desc" data-ko="후원 시 발급된 스폰서 코드를 입력하세요. 후원자 베타 빌드(현재 v1.1.9)를 받을 수 있습니다."
-       data-en="Enter the sponsor code issued with your donation to download the sponsor beta build (currently v1.1.9).">후원 시 발급된 스폰서 코드를 입력하세요. 후원자 베타 빌드(현재 v1.1.9)를 받을 수 있습니다.</p>
-    <form class="sp-field" id="sponForm" autocomplete="off">
-      <input class="sp-input" id="sponCode" type="text" inputmode="latin" spellcheck="false"
-             maxlength="64" placeholder="SPONSOR-CODE" aria-label="Sponsor code" />
-      <button class="btn btn-primary sp-go" id="sponGo" type="submit" data-ko="확인" data-en="Verify">확인</button>
-    </form>
-    <!-- 코드를 아직 못 받았을 때 — 후원 · PRO · APK 요청 창과 같은 '한 번 더' 안내 -->
-    <p class="sp-again"><span class="blink"><span data-ko="🔔 하루가 지나도 코드 회신이 없는 경우, 한 번 더 요청하시거나 " data-en="🔔 No code within a day? Send your request once more, or leave a comment on ">🔔 하루가 지나도 코드 회신이 없는 경우, 한 번 더 요청하시거나 </span><a href="https://www.youtube.com/post/Ugkxq-IB5tlBAshK6D1Um1HhccYTfl_--G3T" target="_blank" rel="noopener" data-ko="유튜브 게시물" data-en="this YouTube post">유튜브 게시물</a><span data-ko="에 댓글을 남겨 주세요." data-en=".">에 댓글을 남겨 주세요.</span></span></p>
-    <p class="sp-msg" id="sponMsg" role="status" aria-live="polite"></p>
-    <div class="sp-files" id="sponFiles" hidden></div>
-    <p class="sp-hint" data-ko="코드가 없다면 먼저 후원해 주세요. 후원하기 창의 '후원 알리기' 폼으로 이메일을 남기시면 코드를 보내드립니다. 다운로드 링크는 발급 후 잠시 뒤 만료되며, 다시 확인하면 새로 발급됩니다."
-       data-en="No code yet? Please donate first and leave your email in the donate window — we'll send one. Download links expire shortly after issue; verify again to get fresh ones.">코드가 없다면 먼저 후원해 주세요. 후원하기 창의 '후원 알리기' 폼으로 이메일을 남기시면 코드를 보내드립니다. 다운로드 링크는 발급 후 잠시 뒤 만료되며, 다시 확인하면 새로 발급됩니다.</p>
-    <a class="dm-mail" href="#" data-donate data-ko="♥ 후원하고 코드 받기" data-en="♥ Donate &amp; get a code">♥ 후원하고 코드 받기</a>
-  </div>
-</div>
-
+<!-- (v1.2) 후원 전용 베타 다운로드 창은 없앴다 — 공개 버전 하나로 합쳤다. 아래 스크립트의 spon* 는 요소가 없으면 아무 일도 안 한다. -->
 <script>
   // year
   document.getElementById('yr').textContent = new Date().getFullYear();

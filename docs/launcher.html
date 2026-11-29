@@ -16,7 +16,7 @@
 })();
 </script>
 <title>HB런처 — 3D 케이스 게임 런처 | HAE-BANG RETRO</title>
-<meta name="description" content="게임 패키지를 손에 쥐던 아날로그 감성 그대로 — 케이스를 꺼내 열고, 매체를 본체에 꽂으면 게임이 시작되는 에뮬레이터 런처. 55개 기종 실물 케이스, RetroArch 호환, Windows·Android. 해방툴 필수. v0.7 출시." />
+<meta name="description" content="게임 패키지를 손에 쥐던 아날로그 감성 그대로 — 케이스를 꺼내 열고, 매체를 본체에 꽂으면 게임이 시작되는 에뮬레이터 런처. 61개 기종 실물 케이스, 테마 네 가지, RetroArch 호환, Windows·Android. 해방툴 필수." />
 <meta property="og:title" content="HB런처 — 3D 케이스 게임 런처" />
 <meta property="og:description" content="케이스를 열고, 꽂고, 플레이. HAE-BANG RETRO의 새 프로젝트." />
 <meta property="og:type" content="website" />
@@ -393,6 +393,17 @@
   .np-req{margin:14px 0 0; padding:11px 14px; border-radius:10px; border:1px solid rgba(251,191,36,.4); background:rgba(251,191,36,.08); color:#fde68a; font-size:14px; line-height:1.6}
   .np-req b{color:var(--gold)}
   .np-cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+  /* ---------- 테마 카드 넷(#themes) — .fgrid 의 4열 ---------- */
+  .fgrid.four{grid-template-columns:repeat(4,1fr)}
+  .fgrid.four .fcard{padding:22px 18px}
+  .fcard h3 .tg{display:inline-block; vertical-align:middle; margin:-2px 0 0 8px; font-size:11px; font-weight:800; letter-spacing:.04em;
+    padding:2px 8px; border-radius:999px; color:#86efac; background:rgba(74,222,128,.14); border:1px solid rgba(74,222,128,.35)}
+  @media (max-width:1020px){ .fgrid.four{grid-template-columns:1fr 1fr} }
+  @media (max-width:640px){ .fgrid.four{grid-template-columns:1fr} }
+  /* 듀얼 스크린 그림은 두 화면이 위아래로 붙은 세로 그림 — 4:3 으로 자르지 않는다 */
+  .frow .fimg.tall img{aspect-ratio:auto; object-fit:contain; width:auto; max-width:100%; max-height:540px; margin:0 auto}
+  /* 해방툴 필수 칸의 [해방툴 알아보기] */
+  .need .btn{margin-top:18px}
 </style>
 <link rel="stylesheet" href="assets/nav-dd.css" />
 </head>
@@ -467,13 +478,13 @@
         <span class="grad-text" data-ko="플레이." data-en="play.">플레이.</span>
       </h1>
       <p class="hero-tag"
-         data-ko="새 게임을 사 오던 날, 비닐을 뜯고 케이스를 열어 설명서를 넘기고 팩을 꽂던 그 손맛. HB런처는 그 아날로그 감성을 최대한 느낄 수 있도록 — 진열장에서 케이스를 꺼내 앞뒤를 살피고, 열어서 매체를 꺼내 본체에 꽂으면 게임이 시작되는 에뮬레이터 런처입니다."
-         data-en="Remember the day you brought a new game home — tearing the wrap, opening the case, flipping the manual, slotting the cartridge? HB Launcher is built to bring back that analog feel: take a case off the shelf, turn it over, open it, pull out the media and slot it into the console — and the game begins.">새 게임을 사 오던 날, 비닐을 뜯고 케이스를 열어 설명서를 넘기고 팩을 꽂던 그 손맛. HB런처는 그 아날로그 감성을 최대한 느낄 수 있도록 — 진열장에서 케이스를 꺼내 앞뒤를 살피고, 열어서 매체를 꺼내 본체에 꽂으면 게임이 시작되는 에뮬레이터 런처입니다.</p>
+         data-ko="새 게임을 사 온 날 기억하시나요? 비닐을 뜯고, 케이스를 열고, 설명서를 넘기다 팩을 꽂던 그 손맛. HB런처는 그 순서 그대로 게임을 시작하는 에뮬레이터 런처입니다."
+         data-en="Remember the day you brought a new game home? Peeling off the wrap, opening the case, leafing through the manual, pushing the cartridge in. HB Launcher is an emulator launcher that starts your games in exactly that order.">새 게임을 사 온 날 기억하시나요? 비닐을 뜯고, 케이스를 열고, 설명서를 넘기다 팩을 꽂던 그 손맛. HB런처는 그 순서 그대로 게임을 시작하는 에뮬레이터 런처입니다.</p>
       <div class="hero-badges">
-        <span class="badge"><span class="dot"></span><span data-ko="v0.9 출시" data-en="v0.9 out now">v0.9 출시</span></span>
-        <span class="badge">Windows · Android(APK)</span>
-        <span class="badge" data-ko="55개 기종 · 실물 케이스" data-en="55 systems · true-to-life cases">55개 기종 · 실물 케이스</span>
-        <span class="badge" data-ko="RetroArch 실행 검증 완료" data-en="RetroArch launch verified">RetroArch 실행 검증 완료</span>
+        <span class="badge"><span class="dot"></span><span data-ko="최신 버전 v0.9.3" data-en="Latest version v0.9.3">최신 버전 v0.9.3</span></span>
+        <span class="badge" data-ko="Windows 무료 · Android APK" data-en="Windows free · Android APK">Windows 무료 · Android APK</span>
+        <span class="badge" data-ko="61개 기종 · 실물 치수 케이스" data-en="61 systems · true-to-size cases">61개 기종 · 실물 치수 케이스</span>
+        <span class="badge" data-ko="테마 네 가지" data-en="Four themes">테마 네 가지</span>
         <span class="badge must" data-ko="해방툴 필수" data-en="Requires the Rom Tool">해방툴 필수</span>
       </div>
       <!-- 해방툴처럼 아래 다운로드 칸(#download)으로 옮겨 간다 — 받기 · 구매는 그 칸의 카드에서 -->
@@ -497,8 +508,8 @@
       <div class="sec-head reveal">
         <span class="eyebrow" data-ko="컨셉 · 아날로그 감성" data-en="Concept · the analog feel">컨셉 · 아날로그 감성</span>
         <h2 data-ko="패키지를 품에 안던 그 설렘, 그대로" data-en="That new-game-box feeling, kept intact">패키지를 품에 안던 그 설렘, 그대로</h2>
-        <p data-ko="파일 이름이 늘어선 목록 대신, 손에 잡히는 게임 패키지. 롬 파일을 다시 '내 물건'처럼 느끼게 하는 것이 HB런처의 전부입니다."
-           data-en="Not a list of file names — a game package you can almost hold. Making your ROMs feel like things you own again is what HB Launcher is all about.">파일 이름이 늘어선 목록 대신, 손에 잡히는 게임 패키지. 롬 파일을 다시 '내 물건'처럼 느끼게 하는 것이 HB런처의 전부입니다.</p>
+        <p data-ko="파일 이름이 줄줄이 늘어선 목록 대신, 손에 잡힐 듯한 게임 패키지. 롬 파일이 다시 '내 게임'이 되는 순간을 위해 만들었습니다."
+           data-en="Not a long list of file names, but game boxes you can almost pick up. We built it for the moment a ROM file turns back into your game.">파일 이름이 줄줄이 늘어선 목록 대신, 손에 잡힐 듯한 게임 패키지. 롬 파일이 다시 '내 게임'이 되는 순간을 위해 만들었습니다.</p>
       </div>
       <figure class="tn reveal">
         <img src="assets/hbl_art_then_now.webp" width="2400" height="1000" loading="lazy"
@@ -514,43 +525,73 @@
           <img src="assets/hbl_art_step_shelf.webp" width="960" height="720" loading="lazy" alt="진열장에서 게임 케이스를 꺼내는 아이" />
           <div class="sb"><span class="sn">1</span>
             <h4 data-ko="진열장에서 고르고" data-en="Pick from the shelf">진열장에서 고르고</h4>
-            <p data-ko="기종마다 쌓인 케이스 더미에서 오늘 할 게임을 꺼냅니다." data-en="Pull tonight's game from the stack of cases for each system.">기종마다 쌓인 케이스 더미에서 오늘 할 게임을 꺼냅니다.</p></div>
+            <p data-ko="기종마다 차곡차곡 쌓인 케이스에서 오늘 할 게임을 꺼냅니다." data-en="Pull today's game from the stack of cases for each system.">기종마다 차곡차곡 쌓인 케이스에서 오늘 할 게임을 꺼냅니다.</p></div>
         </div>
         <div class="step reveal">
           <img src="assets/hbl_art_step_look.webp" width="960" height="720" loading="lazy" alt="게임 케이스를 들어 뒷면을 살펴보는 아이" />
           <div class="sb"><span class="sn">2</span>
             <h4 data-ko="앞뒤로 살펴보고" data-en="Turn it over">앞뒤로 살펴보고</h4>
-            <p data-ko="앞표지·책등·뒷표지를 돌려 보며 한국어 제목과 발매연도를 확인합니다." data-en="Front cover, spine and back — with the Korean title and release year.">앞표지·책등·뒷표지를 돌려 보며 한국어 제목과 발매연도를 확인합니다.</p></div>
+            <p data-ko="앞표지 · 책등 · 뒷표지를 천천히 돌려 봅니다. 뒷면 읽는 재미, 기억나시죠?" data-en="Turn it slowly — front, spine, back. Remember reading the back of the box?">앞표지 · 책등 · 뒷표지를 천천히 돌려 봅니다. 뒷면 읽는 재미, 기억나시죠?</p></div>
         </div>
         <div class="step reveal">
           <img src="assets/hbl_art_step_open.webp" width="960" height="720" loading="lazy" alt="케이스를 열어 설명서와 카트리지를 보는 아이" />
           <div class="sb"><span class="sn">3</span>
             <h4 data-ko="케이스를 열면" data-en="Open the case">케이스를 열면</h4>
-            <p data-ko="클램셸·종이곽·쥬얼케이스 — 실물처럼 열리고 설명서와 매체가 나옵니다." data-en="Clamshell, cardboard box or jewel case — it opens like the real thing, manual and media inside.">클램셸·종이곽·쥬얼케이스 — 실물처럼 열리고 설명서와 매체가 나옵니다.</p></div>
+            <p data-ko="클램셸 · 종이곽 · 쥬얼케이스가 실물처럼 열리고, 설명서와 매체가 나옵니다." data-en="Clamshell, cardboard box or jewel case — it opens like the real thing, manual and game inside.">클램셸 · 종이곽 · 쥬얼케이스가 실물처럼 열리고, 설명서와 매체가 나옵니다.</p></div>
         </div>
         <div class="step reveal">
           <img src="assets/hbl_art_step_insert.webp" width="960" height="720" loading="lazy" alt="본체에 카트리지를 꽂자 브라운관 TV가 켜지는 장면" />
           <div class="sb"><span class="sn">4</span>
             <h4 data-ko="꽂으면 시작" data-en="Slot it in, play">꽂으면 시작</h4>
-            <p data-ko="카트리지·디스크·UMD·게임카드를 본체에 꽂으면 브라운관이 켜지며 게임이 시작됩니다." data-en="Slot the cartridge, disc, UMD or game card into the console — the CRT flickers on and the game begins.">카트리지·디스크·UMD·게임카드를 본체에 꽂으면 브라운관이 켜지며 게임이 시작됩니다.</p></div>
+            <p data-ko="카트리지 · 디스크 · UMD · 게임카드를 본체에 꽂으면 브라운관이 켜집니다. 팩을 후 불지 않아도 한 번에요." data-en="Slot the cartridge, disc, UMD or game card into the console and the CRT flickers on. First try — no blowing on the cartridge.">카트리지 · 디스크 · UMD · 게임카드를 본체에 꽂으면 브라운관이 켜집니다. 팩을 후 불지 않아도 한 번에요.</p></div>
         </div>
       </div>
-      <p class="analog-note reveal" data-ko="케이스와 매체는 기종마다 실물 치수(mm) 그대로 — 손에 쥐던 크기와 무게감까지 화면 위에 되살렸습니다."
-         data-en="Every case and medium is modelled at its real size in millimetres — down to the size and heft you remember in your hands.">케이스와 매체는 기종마다 실물 치수(mm) 그대로 — 손에 쥐던 크기와 무게감까지 화면 위에 되살렸습니다.</p>
+      <p class="analog-note reveal" data-ko="케이스와 매체는 기종마다 실물 치수(mm) 그대로 만들었습니다. 손에 쥐던 그 크기가 화면 위에 그대로 놓입니다."
+         data-en="Every case and medium is modelled at its real size in millimetres — the size you remember holding, right there on screen.">케이스와 매체는 기종마다 실물 치수(mm) 그대로 만들었습니다. 손에 쥐던 그 크기가 화면 위에 그대로 놓입니다.</p>
     </div>
   </section>
 
-  <!-- HB런처 화면 (v0.7.7 · 고사양 그래픽) — 왼쪽 Windows판(Godot Movie Maker 1080p60 녹화 → 720p, HB런처 저장소
+  <!-- HB런처 화면 · 테마 네 가지. 맨 위 카드 넷(#themes) = 옵션 › 화면 › 테마의 네 값.
+       첫 영상 쌍(3D 패키지 · 고사양 그래픽) — 왼쪽 Windows판(Godot Movie Maker 1080p60 녹화 → 720p, HB런처 저장소
        scripts/dev_record_homepage_high.gd), 오른쪽 안드로이드판(RG 476H 실기기 화면 녹화, 같은 라이브러리를 잠시 올려 찍음).
-       두 영상은 같은 라이브러리 · 같은 순서로 움직인다(2026-10-29). -->
+       두 영상은 같은 라이브러리 · 같은 순서로 움직인다(2026-10-29).
+       둘째 영상 쌍 — 새 소식의 라이트 어드밴스 소개 영상에서 테마 부분만(#t=5.6,43.2 — 그 뒤는 가게 주인 · 그 밖의 변경 안내) ·
+       애니풍 시연 영상. 둘 다 소리가 있어 자동 재생하지 않는다(누르면 재생). 16:9 + 4:3 이라 .demo-duo(4fr:3fr)에서 높이가 같다. -->
   <section id="preview">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow" data-ko="v0.7.7 · Windows · Android" data-en="v0.7.7 · Windows · Android">v0.7.7 · Windows · Android</span>
-        <h2 data-ko="HB런처 화면" data-en="HB Launcher, on screen">HB런처 화면</h2>
-        <p data-ko="받아서 켜면 이렇게 나옵니다 — v0.7.7 기본 화질인 고사양 그래픽(바닥 반사 · 기기 색 배경 · 광택). 왼쪽은 Windows판, 오른쪽은 안드로이드판(RG 476H 실기기) — 같은 순서로 따라가 보세요."
-           data-en="This is what you get when you launch it — v0.7.7's default High graphics (floor reflections, console-coloured backdrops, gloss). Windows on the left, Android on the right (an RG 476H handheld) — both follow the same route.">받아서 켜면 이렇게 나옵니다 — v0.7.7 기본 화질인 고사양 그래픽(바닥 반사 · 기기 색 배경 · 광택). 왼쪽은 Windows판, 오른쪽은 안드로이드판(RG 476H 실기기) — 같은 순서로 따라가 보세요.</p>
+        <span class="eyebrow" data-ko="화면 · 테마 네 가지" data-en="Screens · four themes">화면 · 테마 네 가지</span>
+        <h2 data-ko="같은 게임, 네 가지 분위기" data-en="Same games, four moods">같은 게임, 네 가지 분위기</h2>
+        <p data-ko="실물 같은 3D 패키지부터 가볍고 밝은 2D, 옛날 TV 만화 속 내 방까지. 옵션 › 화면 › 테마에서 골라 보세요."
+           data-en="From lifelike 3D packages to light, bright 2D and a kid's room out of an old TV cartoon — pick yours in Options › Display › Theme.">실물 같은 3D 패키지부터 가볍고 밝은 2D, 옛날 TV 만화 속 내 방까지. 옵션 › 화면 › 테마에서 골라 보세요.</p>
       </div>
+      <div class="fgrid four" id="themes">
+        <div class="fcard reveal">
+          <div class="ico">📦</div>
+          <h3><span data-ko="3D 패키지" data-en="3D Package">3D 패키지</span><span class="tg" data-ko="기본" data-en="Default">기본</span></h3>
+          <p data-ko="HB런처의 얼굴입니다. 진열장에서 케이스를 꺼내 열고 꽂습니다. 바닥 반사와 광택까지 살렸습니다."
+             data-en="The signature look. Take a case off the shelf, open it, slot it in — floor reflections and gloss included.">HB런처의 얼굴입니다. 진열장에서 케이스를 꺼내 열고 꽂습니다. 바닥 반사와 광택까지 살렸습니다.</p>
+        </div>
+        <div class="fcard reveal">
+          <div class="ico">⚡</div>
+          <h3><span data-ko="라이트" data-en="Lite">라이트</span></h3>
+          <p data-ko="가볍고 빠른 2D 화면입니다. 메모리를 3D 패키지의 3분의 1쯤만 써서 사양이 낮은 기기에서도 가뿐합니다."
+             data-en="Light, quick 2D. It uses about a third of the memory of 3D Package, so modest devices run it with ease.">가볍고 빠른 2D 화면입니다. 메모리를 3D 패키지의 3분의 1쯤만 써서 사양이 낮은 기기에서도 가뿐합니다.</p>
+        </div>
+        <div class="fcard reveal">
+          <div class="ico">💧</div>
+          <h3><span data-ko="라이트 어드밴스" data-en="Lite Advance">라이트 어드밴스</span></h3>
+          <p data-ko="하늘빛 바탕에 물방울이 떠오르는 밝고 둥근 화면. 넘길 때마다 마림바가 띠링, 잔잔한 배경 음악도 흐릅니다."
+             data-en="Bright and rounded, with bubbles rising on a sky-blue backdrop. A marimba note for every step, and gentle background music.">하늘빛 바탕에 물방울이 떠오르는 밝고 둥근 화면. 넘길 때마다 마림바가 띠링, 잔잔한 배경 음악도 흐릅니다.</p>
+        </div>
+        <div class="fcard reveal">
+          <div class="ico">📺</div>
+          <h3><span data-ko="애니풍" data-en="Anime Style">애니풍</span></h3>
+          <p data-ko="80~90년대 TV 만화 속 '내 방'입니다. 책장에서 게임을 뽑으면 브라운관에 영상이 나오고, 캐릭터가 말풍선으로 안내합니다."
+             data-en="A kid's room straight out of an '80s–'90s TV anime. Pull a game from the bookcase, watch it on the CRT, and let a character guide you in speech bubbles.">80~90년대 TV 만화 속 '내 방'입니다. 책장에서 게임을 뽑으면 브라운관에 영상이 나오고, 캐릭터가 말풍선으로 안내합니다.</p>
+        </div>
+      </div>
+      <h3 class="fmore-h reveal" data-ko="3D 패키지 — Windows와 안드로이드에서" data-en="3D Package — on Windows and Android">3D 패키지 — Windows와 안드로이드에서</h3>
       <div class="demo-duo reveal">
         <figure class="demo-video">
           <video autoplay loop muted playsinline preload="metadata" poster="assets/hbl_win_poster_v8.jpg"
@@ -573,7 +614,33 @@
           </figcaption>
         </figure>
       </div>
-      <p class="demo-flow reveal" data-ko="메가드라이브 진열대 → 소닉 2 앞·뒤표지 → 케이스를 열어 브라운관에 플레이 영상 → 한 칸씩 PS1까지(브랜드 이름 · 기기 색 배경이 함께 바뀝니다) → 환상수호전 II 쥬얼케이스 → 슈퍼패미컴 크로노 트리거 종이곽 → 옵션 › 화면 › 시스템 표시 › 기기(진열대에 본체가 섭니다) → 시스템 탐색 방식 › 브랜드별 탐색(SONY · SEGA · NINTENDO)" data-en="Mega Drive shelf → Sonic 2 front and back covers → open the case and play footage on the CRT → one step at a time to the PlayStation (the brand name and console-coloured backdrop change with it) → Suikoden II jewel case → Super Famicom Chrono Trigger cardboard box → Options › Display › System display › Consoles (the hardware stands on the shelf) → System navigation › Brand browser (SONY · SEGA · NINTENDO)">메가드라이브 진열대 → 소닉 2 앞·뒤표지 → 케이스를 열어 브라운관에 플레이 영상 → 한 칸씩 PS1까지(브랜드 이름 · 기기 색 배경이 함께 바뀝니다) → 환상수호전 II 쥬얼케이스 → 슈퍼패미컴 크로노 트리거 종이곽 → 옵션 › 화면 › 시스템 표시 › 기기(진열대에 본체가 섭니다) → 시스템 탐색 방식 › 브랜드별 탐색(SONY · SEGA · NINTENDO)</p>
+      <p class="demo-flow reveal" data-ko="왼쪽은 Windows, 오른쪽은 안드로이드 게임기(RG 476H)의 실제 화면입니다. 메가드라이브 진열대에서 소닉 2 케이스를 열어 브라운관에 플레이 영상을 틀고, PS1 쥬얼케이스와 슈퍼패미컴 종이곽을 지나, 진열대에 본체가 서는 '기기' 표시와 브랜드별 탐색까지 차례로 보여 줍니다."
+         data-en="Windows on the left, an Android handheld (RG 476H) on the right — both real screens. From the Mega Drive shelf we open Sonic 2 and play its footage on the CRT, pass a PlayStation jewel case and a Super Famicom cardboard box, then stand the consoles on the shelf and browse by brand.">왼쪽은 Windows, 오른쪽은 안드로이드 게임기(RG 476H)의 실제 화면입니다. 메가드라이브 진열대에서 소닉 2 케이스를 열어 브라운관에 플레이 영상을 틀고, PS1 쥬얼케이스와 슈퍼패미컴 종이곽을 지나, 진열대에 본체가 서는 '기기' 표시와 브랜드별 탐색까지 차례로 보여 줍니다.</p>
+      <h3 class="fmore-h reveal" data-ko="라이트 어드밴스 · 애니풍 — 소리를 켜고 보세요" data-en="Lite Advance · Anime Style — turn the sound on">라이트 어드밴스 · 애니풍 — 소리를 켜고 보세요</h3>
+      <div class="demo-duo reveal">
+        <figure class="demo-video">
+          <video controls playsinline preload="metadata" poster="assets/hbl_v091_poster2.jpg" width="1280" height="720"
+                 aria-label="HB런처 라이트 어드밴스 테마 영상">
+            <source src="assets/hbl_v091_intro2.mp4#t=5.6,43.2" type="video/mp4" />
+          </video>
+          <figcaption class="cap">
+            <b data-ko="라이트 어드밴스" data-en="Lite Advance">라이트 어드밴스</b>
+            <span data-ko="게임기 타일 · 표지 타일 · Y 버튼으로 배치 바꾸기" data-en="Console tiles, cover tiles, and Y to switch layouts">게임기 타일 · 표지 타일 · Y 버튼으로 배치 바꾸기</span>
+          </figcaption>
+        </figure>
+        <figure class="demo-video">
+          <video controls playsinline preload="metadata" poster="assets/hbl_v092_anime_poster.jpg" width="960" height="720"
+                 aria-label="HB런처 애니풍 테마 영상">
+            <source src="assets/hbl_v092_anime.mp4" type="video/mp4" />
+          </video>
+          <figcaption class="cap">
+            <b data-ko="애니풍" data-en="Anime Style">애니풍</b>
+            <span data-ko="게임기 상자 · 책장에서 뽑기 · 게임 시작 · 30초" data-en="Console boxes, off the bookcase, starting a game · 0:30">게임기 상자 · 책장에서 뽑기 · 게임 시작 · 30초</span>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="demo-flow reveal" data-ko="두 영상에서 들리는 효과음과 음악은 모두 런처에서 실제로 나는 소리입니다."
+         data-en="Every sound effect and note in these two clips is the launcher's own.">두 영상에서 들리는 효과음과 음악은 모두 런처에서 실제로 나는 소리입니다.</p>
     </div>
   </section>
 
@@ -585,13 +652,14 @@
         <div>
           <span class="must-tag" data-ko="해방툴 필수" data-en="Requires the Rom Tool">해방툴 필수</span>
           <h2 data-ko="진열장은 해방툴이 채웁니다" data-en="The Rom Tool fills your shelf">진열장은 해방툴이 채웁니다</h2>
-          <p data-ko="HB런처는 해방툴과 함께 씁니다. 표지·책등·뒷표지·설명서·영상이 담긴 라이브러리는 해방툴이 만들어 보내 줍니다."
-             data-en="HB Launcher works together with the Rom Tool — it builds and sends the library with covers, spines, back covers, manuals and videos.">HB런처는 해방툴과 함께 씁니다. 표지·책등·뒷표지·설명서·영상이 담긴 라이브러리는 해방툴이 만들어 보내 줍니다.</p>
+          <p data-ko="HB런처는 해방툴과 짝으로 씁니다. 표지 · 책등 · 뒷표지 · 설명서 · 영상까지, 케이스에 들어갈 것은 해방툴이 모두 챙겨서 보내 줍니다. 해방툴은 무료입니다."
+             data-en="HB Launcher works as a pair with the Rom Tool. Covers, spines, back covers, manuals and videos — everything a case needs is put together and sent by the Rom Tool, which is free.">HB런처는 해방툴과 짝으로 씁니다. 표지 · 책등 · 뒷표지 · 설명서 · 영상까지, 케이스에 들어갈 것은 해방툴이 모두 챙겨서 보내 줍니다. 해방툴은 무료입니다.</p>
           <ol>
-            <li><i>1</i><span data-ko="해방툴에서 롬을 추가하면 게임 정보와 미디어가 자동으로 맞춰집니다." data-en="Add your ROMs in the Rom Tool — game info and media are matched automatically.">해방툴에서 롬을 추가하면 게임 정보와 미디어가 자동으로 맞춰집니다.</span></li>
-            <li><i>2</i><span data-ko="[HB런처]로 내보내기 — 안드로이드 기기는 USB·무선으로, Windows는 내 컴퓨터로 바로 보냅니다." data-en="Export to HB Launcher — over USB or Wi-Fi to an Android device, or straight to this PC on Windows.">[HB런처]로 내보내기 — 안드로이드 기기는 USB·무선으로, Windows는 내 컴퓨터로 바로 보냅니다.</span></li>
-            <li><i>3</i><span data-ko="HB런처를 켜면 기종별 진열장이 완성되어 있습니다." data-en="Open HB Launcher and the shelves are ready, system by system.">HB런처를 켜면 기종별 진열장이 완성되어 있습니다.</span></li>
+            <li><i>1</i><span data-ko="해방툴에 롬을 넣으면 게임 정보와 그림 · 영상이 알아서 맞춰집니다." data-en="Add your ROMs to the Rom Tool — game info, art and videos are matched for you.">해방툴에 롬을 넣으면 게임 정보와 그림 · 영상이 알아서 맞춰집니다.</span></li>
+            <li><i>2</i><span data-ko="[HB런처 내보내기]를 누릅니다. 안드로이드 기기는 USB나 Wi-Fi로, Windows는 내 컴퓨터로 보냅니다." data-en="Export to HB Launcher — over USB or Wi-Fi to an Android device, or straight to this PC on Windows.">[HB런처 내보내기]를 누릅니다. 안드로이드 기기는 USB나 Wi-Fi로, Windows는 내 컴퓨터로 보냅니다.</span></li>
+            <li><i>3</i><span data-ko="HB런처를 켜면 기종별 진열장이 벌써 채워져 있습니다." data-en="Open HB Launcher and the shelves are already stocked, system by system.">HB런처를 켜면 기종별 진열장이 벌써 채워져 있습니다.</span></li>
           </ol>
+          <a class="btn btn-ghost" href="haebang.html" data-ko="해방툴 알아보기 →" data-en="Explore the Rom Tool →">해방툴 알아보기 →</a>
         </div>
       </div>
 
@@ -600,8 +668,8 @@
         <div class="wd-head">
           <span class="wd-tag" data-ko="무선 내보내기" data-en="Wireless export">무선 내보내기</span>
           <h3 data-ko="선 없이, IP 입력 없이 — 무선으로 보내기" data-en="No cable, no typing an IP — send it over Wi-Fi">선 없이, IP 입력 없이 — 무선으로 보내기</h3>
-          <p data-ko="게임기에서 SELECT 한 번, 해방툴에서 [자동 찾기] 한 번. 같은 Wi-Fi의 게임기를 찾아 IP까지 자동으로 연결하고 그대로 보냅니다."
-             data-en="Press SELECT on the handheld, click [Auto find] in the Rom Tool. It finds the handheld on your Wi-Fi, connects — IP and all — and sends.">게임기에서 SELECT 한 번, 해방툴에서 [자동 찾기] 한 번. 같은 Wi-Fi의 게임기를 찾아 IP까지 자동으로 연결하고 그대로 보냅니다.</p>
+          <p data-ko="게임기에서 SELECT 한 번, 해방툴에서 [자동 찾기] 한 번이면 됩니다. 같은 Wi-Fi에 있는 게임기를 알아서 찾아 연결하고 그대로 보냅니다."
+             data-en="One press of SELECT on the handheld, one click on [Auto find] in the Rom Tool. It finds the handheld on your Wi-Fi, connects by itself and sends.">게임기에서 SELECT 한 번, 해방툴에서 [자동 찾기] 한 번이면 됩니다. 같은 Wi-Fi에 있는 게임기를 알아서 찾아 연결하고 그대로 보냅니다.</p>
         </div>
         <div class="demo-video">
           <video id="wifiVid" autoplay loop muted playsinline preload="metadata" poster="assets/hbl_wifi_poster_ko.jpg"
@@ -620,73 +688,158 @@
     </div>
   </section>
 
-  <!-- 특징 — v0.8.0 기준 다시 짬(2026-11-14, 사용자 요청: 지금 해방런처의 특징을 고스란히). 큰 줄 여섯(그림 · 설명 · 사용법 문서로) + 그 밖의 카드.
-       그림은 assets/guide/hbl/ (실기기 RG 476H 녹화에서 뽑음 — 해방런처 문서와 같은 파일) -->
+  <!-- 특징 — 지금 HB런처에 있는 것을 큰 줄 일곱(그림 · 설명 · 사용법 문서로) + 그 밖의 카드 여섯으로. 버전 표시는 두지 않는다(받기 칸 · 맨 위 배지에만).
+       그림은 assets/guide/hbl/ (실기기 RG 476H 녹화에서 뽑음 — HB런처 문서와 같은 파일), 듀얼 스크린 줄만 새 소식의 두 화면 그림(세로 그림 — .fimg.tall) -->
   <section id="features">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow" data-ko="특징 · v0.8.0" data-en="Features · v0.8.0">특징 · v0.8.0</span>
-        <h2 data-ko="해방런처로 할 수 있는 것" data-en="What HB Launcher does">해방런처로 할 수 있는 것</h2>
-        <p data-ko="진열하고 고르는 재미부터 친구와 함께 하는 온라인 오락실, 기기를 옮겨 다니는 세이브까지 — 지금 해방런처에 들어 있는 것을 모두 모았습니다." data-en="From the joy of shelving and picking to the Online Arcade with friends and saves that follow you between devices — everything in HB Launcher today.">진열하고 고르는 재미부터 친구와 함께 하는 온라인 오락실, 기기를 옮겨 다니는 세이브까지 — 지금 해방런처에 들어 있는 것을 모두 모았습니다.</p>
+        <span class="eyebrow" data-ko="특징" data-en="Features">특징</span>
+        <h2 data-ko="HB런처로 할 수 있는 것" data-en="What HB Launcher can do">HB런처로 할 수 있는 것</h2>
+        <p data-ko="고르고 꽂는 재미는 기본입니다. 두 화면을 함께 쓰고, 멀리 있는 친구와 한 판 하고, 하던 곳에서 이어 하는 것까지 담았습니다."
+           data-en="Picking and slotting is just the start. Use two screens at once, play a round with a faraway friend, and pick up right where you left off.">고르고 꽂는 재미는 기본입니다. 두 화면을 함께 쓰고, 멀리 있는 친구와 한 판 하고, 하던 곳에서 이어 하는 것까지 담았습니다.</p>
       </div>
       <div class="feat">
         <div class="frow reveal">
-          <div class="fimg"><img src="assets/guide/hbl/case.webp" width="960" height="720" loading="lazy" alt="진열하고, 열고, 꽂는다" /></div>
+          <div class="fimg"><img src="assets/guide/hbl/case.webp" width="960" height="720" loading="lazy" alt="케이스를 열면 설명서와 카트리지가 보이는 HB런처 화면" /></div>
           <div class="ftxt">
-            <span class="ver">v0.7 ~</span>
-            <h3 data-ko="진열하고, 열고, 꽂는다" data-en="Shelve it, open it, slot it in">진열하고, 열고, 꽂는다</h3>
-            <p data-ko="파일 이름 목록 대신 손에 잡히는 패키지. 케이스를 골라 앞뒤를 살피고, 열어서 매체를 꺼내 본체에 꽂으면 게임이 시작됩니다." data-en="A package you can almost hold, not a list of file names. Pick a case, turn it over, open it and slot the media into the console to play.">파일 이름 목록 대신 손에 잡히는 패키지. 케이스를 골라 앞뒤를 살피고, 열어서 매체를 꺼내 본체에 꽂으면 게임이 시작됩니다.</p>
-            <ul><li data-ko="<b>55개 기종</b> — 클램셸 · 종이곽 · 쥬얼케이스 · 빅박스를 실물 치수 그대로" data-en="<b>55 systems</b> — clamshells, cardboard boxes, jewel cases and big boxes at real size"><b>55개 기종</b> — 클램셸 · 종이곽 · 쥬얼케이스 · 빅박스를 실물 치수 그대로</li><li data-ko="앞표지 · 뒷표지 · 책등을 ▲▼ 로 자세히, 케이스 안에서 게임 정보 · 영상" data-en="Front, back and spine up close with ▲▼; game info and video inside the case">앞표지 · 뒷표지 · 책등을 ▲▼ 로 자세히, 케이스 안에서 게임 정보 · 영상</li><li data-ko="꽂으면 <b>내장 브라운관</b>이 켜지며 플레이 영상, 보다가 바로 시작" data-en="Slot it in and the <b>built-in CRT</b> plays footage — start right from there">꽂으면 <b>내장 브라운관</b>이 켜지며 플레이 영상, 보다가 바로 시작</li><li data-ko="진열 방식 — 패키지 · 기기(본체가 섬) · 목록형, 브랜드별 탐색" data-en="Shelf styles — packages, consoles or a list, plus browsing by brand">진열 방식 — 패키지 · 기기(본체가 섬) · 목록형, 브랜드별 탐색</li></ul>
+            <span class="ver" data-ko="케이스" data-en="Cases">케이스</span>
+            <h3 data-ko="61개 기종, 그 시절 그대로의 케이스" data-en="61 systems, each in its original case">61개 기종, 그 시절 그대로의 케이스</h3>
+            <p data-ko="클램셸, 종이곽, 쥬얼케이스, 빅박스. 기종마다 패키지의 모양과 크기를 실물 치수 그대로 옮겼습니다."
+               data-en="Clamshells, cardboard boxes, jewel cases, big boxes — each system's packaging, rebuilt at its real size.">클램셸, 종이곽, 쥬얼케이스, 빅박스. 기종마다 패키지의 모양과 크기를 실물 치수 그대로 옮겼습니다.</p>
+            <ul>
+              <li data-ko="<b>앞 · 뒤 · 책등</b>을 ▲▼ 로 가까이, 케이스 안에서는 게임 정보와 영상"
+                  data-en="<b>Front, back and spine</b> up close with ▲▼; game info and video inside the case"><b>앞 · 뒤 · 책등</b>을 ▲▼ 로 가까이, 케이스 안에서는 게임 정보와 영상</li>
+              <li data-ko="꽂으면 <b>브라운관</b>이 켜지며 플레이 영상, 보다가 바로 시작"
+                  data-en="Slot it in and the <b>CRT</b> plays footage — start the game right from there">꽂으면 <b>브라운관</b>이 켜지며 플레이 영상, 보다가 바로 시작</li>
+              <li data-ko="진열 방식은 패키지 · 기기(본체가 섭니다) · 목록형, <b>브랜드별 탐색</b>도"
+                  data-en="Shelf styles: packages, consoles or a list — plus <b>browsing by brand</b>">진열 방식은 패키지 · 기기(본체가 섭니다) · 목록형, <b>브랜드별 탐색</b>도</li>
+            </ul>
             <a class="more" href="launcher-guide.html#controls" data-ko="사용법 보기 →" data-en="How to use it →">사용법 보기 →</a>
           </div>
         </div>
         <div class="frow reveal">
-          <div class="fimg"><img src="assets/guide/hbl/check.webp" width="960" height="720" loading="lazy" alt="수백 개 게임도 금방" /></div>
+          <div class="fimg"><img src="assets/guide/hbl/check.webp" width="960" height="720" loading="lazy" alt="체크 모드로 게임 여러 개를 고른 HB런처 화면" /></div>
           <div class="ftxt">
-            <span class="ver">v0.7.9</span>
-            <h3 data-ko="수백 개 게임도 금방" data-en="Hundreds of games, found fast">수백 개 게임도 금방</h3>
-            <p data-ko="게임이 많아져도 바로 찾고, 여러 개를 한 번에 정리합니다." data-en="Find any game in a big library and tidy several at once.">게임이 많아져도 바로 찾고, 여러 개를 한 번에 정리합니다.</p>
-            <ul><li data-ko="<b>게임 검색</b> — SELECT, 두 글자부터 이름순 첫 게임으로 바로" data-en="<b>Search</b> — SELECT; two letters jump straight to the first match"><b>게임 검색</b> — SELECT, 두 글자부터 이름순 첫 게임으로 바로</li><li data-ko="<b>체크 모드</b> — X 로 여러 개 골라 즐겨찾기 넣기 · 빼기 · 삭제를 한 번에" data-en="<b>Check mode</b> — tick several with X, then favourite, unfavourite or delete them together"><b>체크 모드</b> — X 로 여러 개 골라 즐겨찾기 넣기 · 빼기 · 삭제를 한 번에</li><li data-ko="<b>꾸러미 상자</b> — 해방툴의 하위 폴더(예: 한글패치)가 이름표 붙은 상자로" data-en="<b>Bundle boxes</b> — Rom Tool sub-folders (e.g. Korean patches) become labelled boxes"><b>꾸러미 상자</b> — 해방툴의 하위 폴더(예: 한글패치)가 이름표 붙은 상자로</li><li data-ko="<b>게임 삭제</b>는 롬 · 그림 · 영상 · 목록을 함께, <b>세이브는 남김</b> · 롬 없는 게임은 알아서 정리" data-en="<b>Delete</b> removes the ROM, art, video and entry but <b>keeps saves</b>; games without ROMs are tidied away"><b>게임 삭제</b>는 롬 · 그림 · 영상 · 목록을 함께, <b>세이브는 남김</b> · 롬 없는 게임은 알아서 정리</li></ul>
+            <span class="ver" data-ko="찾기 · 정리" data-en="Find &amp; tidy">찾기 · 정리</span>
+            <h3 data-ko="게임이 수백 개여도 금방" data-en="Hundreds of games, found in seconds">게임이 수백 개여도 금방</h3>
+            <p data-ko="모을수록 찾기는 더 쉬워야 하니까요."
+               data-en="The more you collect, the easier it should be to find things.">모을수록 찾기는 더 쉬워야 하니까요.</p>
+            <ul>
+              <li data-ko="<b>검색</b> — SELECT 를 누르고 두 글자만 넣으면 그 게임 앞으로"
+                  data-en="<b>Search</b> — press SELECT, type two letters and you are standing at the game"><b>검색</b> — SELECT 를 누르고 두 글자만 넣으면 그 게임 앞으로</li>
+              <li data-ko="<b>정렬 · 플레이 기록</b> — 최근에 한 게임, 많이 한 게임부터. 마지막으로 한 날과 플레이 시간도 남습니다"
+                  data-en="<b>Sorting and play history</b> — recently played or most played first, with last-played date and play time on record"><b>정렬 · 플레이 기록</b> — 최근에 한 게임, 많이 한 게임부터. 마지막으로 한 날과 플레이 시간도 남습니다</li>
+              <li data-ko="<b>숨기기</b> — 안 하는 게임과 시스템은 감춰 둡니다(파일은 그대로)"
+                  data-en="<b>Hide</b> — tuck away games and systems you never play (files stay put)"><b>숨기기</b> — 안 하는 게임과 시스템은 감춰 둡니다(파일은 그대로)</li>
+              <li data-ko="<b>체크 모드</b> — X 로 여러 개 골라 즐겨찾기 · 삭제를 한 번에(세이브는 남깁니다)"
+                  data-en="<b>Check mode</b> — tick several with X, then favourite or delete them in one go (saves are kept)"><b>체크 모드</b> — X 로 여러 개 골라 즐겨찾기 · 삭제를 한 번에(세이브는 남깁니다)</li>
+              <li data-ko="<b>꾸러미 상자</b> — 해방툴의 하위 폴더(예: 한글패치)가 이름표 붙은 상자로"
+                  data-en="<b>Bundle boxes</b> — Rom Tool sub-folders (say, Korean patches) become labelled boxes"><b>꾸러미 상자</b> — 해방툴의 하위 폴더(예: 한글패치)가 이름표 붙은 상자로</li>
+            </ul>
             <a class="more" href="launcher-guide.html#browse" data-ko="사용법 보기 →" data-en="How to use it →">사용법 보기 →</a>
           </div>
         </div>
-        <div class="frow reveal">
-          <div class="fimg"><img src="assets/guide/hbl/arcade_room.webp" width="960" height="720" loading="lazy" alt="멀리 있는 친구와 — 온라인 오락실" /></div>
+        <div class="frow reveal" id="dual">
+          <div class="fimg tall"><img src="assets/hbl093_dual_system.webp" width="1264" height="1329" loading="lazy" alt="듀얼 모드 — 아래 화면에서 메가드라이브를 고르면 위 화면에 그 게임기의 하드웨어 카드가 나옵니다" /></div>
           <div class="ftxt">
-            <span class="ver">v0.8.0</span>
-            <h3 data-ko="멀리 있는 친구와 — 온라인 오락실" data-en="Play with friends far away — Online Arcade">멀리 있는 친구와 — 온라인 오락실</h3>
-            <p data-ko="방장이 방을 만들고, 친구는 방 번호 여섯 자리만 넣으면 같은 게임을 함께 합니다. 누구나 무료로 씁니다." data-en="The host opens a room and a friend types its six-digit number — then you play the same game together. Free for everyone.">방장이 방을 만들고, 친구는 방 번호 여섯 자리만 넣으면 같은 게임을 함께 합니다. 누구나 무료로 씁니다.</p>
-            <ul><li data-ko="같은 롬 · 코어 · 버전을 런처가 <b>알아서 맞춤</b> — 코어 버전이 달라도 그 판에만 쓸 코어를 받아 옴" data-en="The launcher <b>matches the ROM, core and version</b> — even fetching a matching core just for that session">같은 롬 · 코어 · 버전을 런처가 <b>알아서 맞춤</b> — 코어 버전이 달라도 그 판에만 쓸 코어를 받아 옴</li><li data-ko="입력 지연도 연결 속도에 맞춰 자동, <b>Windows ↔ Android</b>끼리도" data-en="Input delay set from the connection speed, and <b>Windows ↔ Android</b> works too">입력 지연도 연결 속도에 맞춰 자동, <b>Windows ↔ Android</b>끼리도</li><li data-ko="아케이드 · 메가드라이브 · 슈퍼패미컴 · 패미컴 · PC엔진" data-en="Arcade, Mega Drive, Super Famicom, Famicom and PC Engine">아케이드 · 메가드라이브 · 슈퍼패미컴 · 패미컴 · PC엔진</li><li data-ko="Android 는 <a href='hbretroarch.html'>해방레트로아크</a> hb16 이상이 필요" data-en="Android needs <a href='hbretroarch.html'>HB RetroArch</a> hb16 or later">Android 는 <a href='hbretroarch.html'>해방레트로아크</a> hb16 이상이 필요</li></ul>
+            <span class="ver" data-ko="듀얼 스크린" data-en="Dual screen">듀얼 스크린</span>
+            <h3 data-ko="화면이 둘이면, 재미도 두 배" data-en="Two screens, twice the fun">화면이 둘이면, 재미도 두 배</h3>
+            <p data-ko="화면이 둘인 안드로이드 기기라면 한쪽에서 고르고, 다른 쪽에서 구경합니다."
+               data-en="On a two-screen Android device, browse on one screen and enjoy the view on the other.">화면이 둘인 안드로이드 기기라면 한쪽에서 고르고, 다른 쪽에서 구경합니다.</p>
+            <ul>
+              <li data-ko="<b>화면 배치 셋</b> — 복제 · 듀얼 모드 · 런처 + 안드로이드"
+                  data-en="<b>Three layouts</b> — Mirror, Dual mode, or Launcher + Android"><b>화면 배치 셋</b> — 복제 · 듀얼 모드 · 런처 + 안드로이드</li>
+              <li data-ko="<b>시스템 하드웨어 카드</b> — 기종을 고르면 그 게임기의 CPU · 영상 · 사운드 칩과 '알고 있나요?' 한 줄(61종)"
+                  data-en="<b>System hardware cards</b> — pick a system to see its CPU, video and sound chips plus a 'Did you know?' line (61 systems)"><b>시스템 하드웨어 카드</b> — 기종을 고르면 그 게임기의 CPU · 영상 · 사운드 칩과 '알고 있나요?' 한 줄(61종)</li>
+              <li data-ko="<b>게임 카드</b> — 게임을 고르면 표지 · 정보 · 설명이 다른 화면에"
+                  data-en="<b>Game cards</b> — pick a game and its cover, details and description fill the other screen"><b>게임 카드</b> — 게임을 고르면 표지 · 정보 · 설명이 다른 화면에</li>
+              <li data-ko="<b>'플레이 중' 화면</b> — 게임하는 동안 남은 화면에 표지 · 플레이 시간 · 시계"
+                  data-en="<b>'Now playing' screen</b> — cover, play time and a clock on the spare screen while you play"><b>'플레이 중' 화면</b> — 게임하는 동안 남은 화면에 표지 · 플레이 시간 · 시계</li>
+              <li data-ko="<b>DS · 3DS</b> — 다른 화면을 비워 줘서 에뮬레이터가 두 화면을 모두 씁니다"
+                  data-en="<b>DS and 3DS</b> — the other screen is left free, so the emulator can use both"><b>DS · 3DS</b> — 다른 화면을 비워 줘서 에뮬레이터가 두 화면을 모두 씁니다</li>
+              <li data-ko="안드로이드 10 이상, 둘째 화면이 붙은 기기에서 됩니다"
+                  data-en="For Android 10 or later on devices with a second screen">안드로이드 10 이상, 둘째 화면이 붙은 기기에서 됩니다</li>
+            </ul>
+            <a class="more" href="news.html#hbl-v093" data-ko="새로운 소식에서 자세히 →" data-en="More in the News →">새로운 소식에서 자세히 →</a>
+          </div>
+        </div>
+        <div class="frow reveal">
+          <div class="fimg"><img src="assets/guide/hbl/arcade_room.webp" width="960" height="720" loading="lazy" alt="온라인 오락실 — 방 번호가 보이는 방 화면" /></div>
+          <div class="ftxt">
+            <span class="ver" data-ko="함께 하기" data-en="Play together">함께 하기</span>
+            <h3 data-ko="멀리 있는 친구와 한 판 — 온라인 오락실" data-en="A round with a faraway friend — Online Arcade">멀리 있는 친구와 한 판 — 온라인 오락실</h3>
+            <p data-ko="방장이 방을 열고, 친구는 방 번호 여섯 자리만 넣으면 됩니다. 누구나 무료입니다."
+               data-en="The host opens a room; a friend types its six-digit number. Free for everyone.">방장이 방을 열고, 친구는 방 번호 여섯 자리만 넣으면 됩니다. 누구나 무료입니다.</p>
+            <ul>
+              <li data-ko="같은 롬 · 코어 · 버전은 런처가 <b>알아서 맞춥니다</b>"
+                  data-en="The launcher <b>matches the ROM, core and version</b> for you">같은 롬 · 코어 · 버전은 런처가 <b>알아서 맞춥니다</b></li>
+              <li data-ko="입력 지연도 연결 속도에 맞춰 자동으로, <b>Windows ↔ Android</b>끼리도"
+                  data-en="Input delay is set from your connection speed, and <b>Windows ↔ Android</b> works too">입력 지연도 연결 속도에 맞춰 자동으로, <b>Windows ↔ Android</b>끼리도</li>
+              <li data-ko="아케이드 · 메가드라이브 · 슈퍼패미컴 · 패미컴 · PC엔진 — <a href='#netplay'>호환표 보기</a>"
+                  data-en="Arcade, Mega Drive, Super Famicom, Famicom and PC Engine — <a href='#netplay'>see the table</a>">아케이드 · 메가드라이브 · 슈퍼패미컴 · 패미컴 · PC엔진 — <a href='#netplay'>호환표 보기</a></li>
+              <li data-ko="안드로이드는 최신 <a href='hbretroarch.html'>HB레트로아크</a>(무료)가 필요합니다"
+                  data-en="Android needs the latest <a href='hbretroarch.html'>HB RetroArch</a> (free)">안드로이드는 최신 <a href='hbretroarch.html'>HB레트로아크</a>(무료)가 필요합니다</li>
+            </ul>
             <a class="more" href="launcher-guide.html#arcade" data-ko="사용법 보기 →" data-en="How to use it →">사용법 보기 →</a>
           </div>
         </div>
         <div class="frow reveal">
-          <div class="fimg"><img src="assets/guide/hbl/save.webp" width="960" height="720" loading="lazy" alt="하던 곳에서 그대로 — 세이브" /></div>
+          <div class="fimg"><img src="assets/guide/hbl/save.webp" width="960" height="720" loading="lazy" alt="세이브 창 — 상태저장을 골라 이어 하는 화면" /></div>
           <div class="ftxt">
-            <span class="ver">v0.8.0</span>
+            <span class="ver" data-ko="이어 하기" data-en="Pick up again">이어 하기</span>
             <h3 data-ko="하던 곳에서 그대로 — 세이브" data-en="Right where you left off — saves">하던 곳에서 그대로 — 세이브</h3>
-            <p data-ko="세이브가 있는 게임은 케이스에 표시가 붙고, Y 한 번으로 세이브 창이 열립니다." data-en="Games with saves get a badge on the case, and Y opens the save window.">세이브가 있는 게임은 케이스에 표시가 붙고, Y 한 번으로 세이브 창이 열립니다.</p>
-            <ul><li data-ko="<b>세이브 창</b> — 자동 · 번호별 상태저장을 골라 그 장면부터 바로 시작" data-en="<b>Save window</b> — pick the auto or a numbered state and start from that moment"><b>세이브 창</b> — 자동 · 번호별 상태저장을 골라 그 장면부터 바로 시작</li><li data-ko="<b>나갈 때 자동 상태저장</b> — 홈 · 슬립 · 종료 때 저장해 두고 다음에 이어서" data-en="<b>Auto save-state on exit</b> — saved on home, sleep or quit, ready to resume"><b>나갈 때 자동 상태저장</b> — 홈 · 슬립 · 종료 때 저장해 두고 다음에 이어서</li><li data-ko="<b>세이브 맞추기</b> — PC 해방툴(PRO)의 세이브 보관함과 맞춰 다른 기기에서도 이어 하기" data-en="<b>Save sync</b> — sync with the PC Rom Tool's save vault (PRO) and carry on on another device"><b>세이브 맞추기</b> — PC 해방툴(PRO)의 세이브 보관함과 맞춰 다른 기기에서도 이어 하기</li><li data-ko="게임 중 잠갔다 깨우면 하던 곳에서 이어지는 <b>슬립 이어 하기</b>" data-en="<b>Sleep resume</b> — lock the device mid-game and pick up instantly">게임 중 잠갔다 깨우면 하던 곳에서 이어지는 <b>슬립 이어 하기</b></li></ul>
+            <p data-ko="세이브가 있는 게임은 케이스에 표시가 붙습니다. Y 한 번이면 세이브 창이 열립니다."
+               data-en="Games with saves carry a mark on the case. One press of Y opens the save panel.">세이브가 있는 게임은 케이스에 표시가 붙습니다. Y 한 번이면 세이브 창이 열립니다.</p>
+            <ul>
+              <li data-ko="<b>세이브 창</b> — 자동 · 번호별 상태저장을 골라 그 장면부터 시작"
+                  data-en="<b>Save panel</b> — pick the auto or a numbered save state and start from that very moment"><b>세이브 창</b> — 자동 · 번호별 상태저장을 골라 그 장면부터 시작</li>
+              <li data-ko="<b>나갈 때 자동 상태저장</b> — 홈 · 슬립 · 종료 때 저장해 두고 다음에 이어서"
+                  data-en="<b>Auto save-state on exit</b> — saved on home, sleep or quit, ready to resume"><b>나갈 때 자동 상태저장</b> — 홈 · 슬립 · 종료 때 저장해 두고 다음에 이어서</li>
+              <li data-ko="<b>슬립 이어 하기</b> — 게임 중에 잠갔다 깨워도 하던 그 장면에서"
+                  data-en="<b>Sleep resume</b> — lock the device mid-game and wake up in the same scene"><b>슬립 이어 하기</b> — 게임 중에 잠갔다 깨워도 하던 그 장면에서</li>
+              <li data-ko="<b>세이브 맞추기</b> — PC 해방툴의 세이브 보관함(PRO 또는 HB런처 APK 코드)과 맞춰 다른 기기에서도 이어서"
+                  data-en="<b>Save sync</b> — sync with the Rom Tool save vault on your PC (PRO or your HB Launcher APK code) and carry on on another device"><b>세이브 맞추기</b> — PC 해방툴의 세이브 보관함(PRO 또는 HB런처 APK 코드)과 맞춰 다른 기기에서도 이어서</li>
+            </ul>
             <a class="more" href="launcher-guide.html#saves" data-ko="사용법 보기 →" data-en="How to use it →">사용법 보기 →</a>
           </div>
         </div>
         <div class="frow reveal">
-          <div class="fimg"><img src="assets/guide/hbl/mall_front.webp" width="960" height="720" loading="lazy" alt="해방레트로 전자상가" /></div>
+          <div class="fimg"><img src="assets/guide/hbl/mall_front.webp" width="960" height="720" loading="lazy" alt="해방레트로 전자상가 — 가게 앞 화면" /></div>
           <div class="ftxt">
-            <span class="ver">v0.7.8 ~</span>
-            <h3 data-ko="해방레트로 전자상가" data-en="HAE-BANG Retro Mall">해방레트로 전자상가</h3>
-            <p data-ko="PC 해방툴이 연 가게에 들어가 평소 진열대 그대로 구경하고, 장바구니에 담아 한 번에 가져옵니다." data-en="Step into a shop opened by the Rom Tool on a PC, browse it like your own shelf, and take games home in one go.">PC 해방툴이 연 가게에 들어가 평소 진열대 그대로 구경하고, 장바구니에 담아 한 번에 가져옵니다.</p>
-            <ul><li data-ko="여러 시스템을 한 장바구니에 <b>200개까지</b>" data-en="Up to <b>200 games</b> across systems in one cart">여러 시스템을 한 장바구니에 <b>200개까지</b></li><li data-ko="영수증에서 게임 · 그림 · 영상 용량과 남은 공간을 먼저 확인" data-en="The receipt shows game, art and video sizes and your free space first">영수증에서 게임 · 그림 · 영상 용량과 남은 공간을 먼저 확인</li><li data-ko="포장 → 보내기 → 기기에 저장, 진행을 실제 용량으로" data-en="Packing → sending → saving, with real byte progress">포장 → 보내기 → 기기에 저장, 진행을 실제 용량으로</li><li data-ko="Android 10 이상 · Windows 손님(다른 PC)도 들어올 수 있음" data-en="Android 10+, and Windows guests (another PC) can visit too">Android 10 이상 · Windows 손님(다른 PC)도 들어올 수 있음</li></ul>
+            <span class="ver" data-ko="전자상가" data-en="Retro Mall">전자상가</span>
+            <h3 data-ko="내 PC가 게임 가게로 — 해방레트로 전자상가" data-en="Your PC becomes the game shop — HAE-BANG Retro Mall">내 PC가 게임 가게로 — 해방레트로 전자상가</h3>
+            <p data-ko="PC의 해방툴이 가게를 열면, 게임기로 들어가 구경하고 장바구니에 담아 한 번에 가져옵니다. 내 PC의 게임을 골라 옮기는, 조금 더 즐거운 방법입니다."
+               data-en="When the Rom Tool on your PC opens a shop, walk in from your handheld, browse, fill a cart and take everything home in one go. It is simply a more enjoyable way to move games from your own PC.">PC의 해방툴이 가게를 열면, 게임기로 들어가 구경하고 장바구니에 담아 한 번에 가져옵니다. 내 PC의 게임을 골라 옮기는, 조금 더 즐거운 방법입니다.</p>
+            <ul>
+              <li data-ko="계산대와 TV가 있는 가게 장면, <b>가게 주인</b>도 고릅니다(아저씨 사장님 · 여사장님 · 알바생)"
+                  data-en="A shop scene with a counter and a TV — and you <b>pick the shopkeeper</b> (the owner, the lady owner or the part-timer)">계산대와 TV가 있는 가게 장면, <b>가게 주인</b>도 고릅니다(아저씨 사장님 · 여사장님 · 알바생)</li>
+              <li data-ko="여러 시스템을 한 장바구니에 <b>200개까지</b>"
+                  data-en="Up to <b>200 games</b> across systems in one cart">여러 시스템을 한 장바구니에 <b>200개까지</b></li>
+              <li data-ko="영수증에서 받을 용량과 남은 공간을 먼저 확인"
+                  data-en="The receipt shows the download size and your free space first">영수증에서 받을 용량과 남은 공간을 먼저 확인</li>
+              <li data-ko="가게는 해방툴에서 <b>PRO 또는 HB런처 APK 코드</b>로 엽니다"
+                  data-en="The shop is opened in the Rom Tool with <b>PRO or your HB Launcher APK code</b>">가게는 해방툴에서 <b>PRO 또는 HB런처 APK 코드</b>로 엽니다</li>
+              <li data-ko="손님은 Android 10 이상의 HB런처, 다른 PC의 Windows판도 됩니다"
+                  data-en="Guests: HB Launcher on Android 10 or later, or the Windows build on another PC">손님은 Android 10 이상의 HB런처, 다른 PC의 Windows판도 됩니다</li>
+            </ul>
             <a class="more" href="launcher-guide.html#mall" data-ko="사용법 보기 →" data-en="How to use it →">사용법 보기 →</a>
           </div>
         </div>
         <div class="frow reveal">
-          <div class="fimg"><img src="assets/guide/hbl/apps.webp" width="960" height="720" loading="lazy" alt="앱 · 프로그램도 한 곳에서" /></div>
+          <div class="fimg"><img src="assets/guide/hbl/apps.webp" width="960" height="720" loading="lazy" alt="진열대 아래의 앱 줄" /></div>
           <div class="ftxt">
-            <span class="ver">v0.8.0</span>
+            <span class="ver" data-ko="앱 · 홈 런처" data-en="Apps &amp; home">앱 · 홈 런처</span>
             <h3 data-ko="앱 · 프로그램도 한 곳에서" data-en="Apps and programs in one place">앱 · 프로그램도 한 곳에서</h3>
-            <p data-ko="진열대 아래 줄에서 자주 쓰는 앱을 바로 켭니다. 게임기를 켜면 해방런처가 바로 뜨게 홈 앱으로도 씁니다." data-en="Launch your usual apps from the row below the shelf — and set it as the home app so the handheld boots straight into it.">진열대 아래 줄에서 자주 쓰는 앱을 바로 켭니다. 게임기를 켜면 해방런처가 바로 뜨게 홈 앱으로도 씁니다.</p>
-            <ul><li data-ko="<b>Android</b> — 깔린 앱에서 골라 넣고 A 로 실행" data-en="<b>Android</b> — add any installed app and launch it with A"><b>Android</b> — 깔린 앱에서 골라 넣고 A 로 실행</li><li data-ko="<b>Windows</b> — exe · 바로가기를 넣어 프로그램 실행" data-en="<b>Windows</b> — add exes or shortcuts and run them"><b>Windows</b> — exe · 바로가기를 넣어 프로그램 실행</li><li data-ko="홈 런처 · 안드로이드 TV(리모컨 ≡ 옵션) · 터치 조작까지" data-en="Home launcher, Android TV (remote ≡ for options) and touch controls">홈 런처 · 안드로이드 TV(리모컨 ≡ 옵션) · 터치 조작까지</li></ul>
+            <p data-ko="자주 쓰는 앱은 진열대 아래 줄에 두고 바로 켭니다. 홈 앱으로 정해 두면 게임기를 켜자마자 HB런처가 뜹니다."
+               data-en="Keep your usual apps on the row below the shelf. Make HB Launcher the home app and the handheld boots straight into it.">자주 쓰는 앱은 진열대 아래 줄에 두고 바로 켭니다. 홈 앱으로 정해 두면 게임기를 켜자마자 HB런처가 뜹니다.</p>
+            <ul>
+              <li data-ko="<b>Android</b> — 깔린 앱에서 골라 넣고 A 로 실행"
+                  data-en="<b>Android</b> — add any installed app and launch it with A"><b>Android</b> — 깔린 앱에서 골라 넣고 A 로 실행</li>
+              <li data-ko="<b>Windows</b> — exe · 바로가기를 넣어 프로그램 실행"
+                  data-en="<b>Windows</b> — add exes or shortcuts and run them"><b>Windows</b> — exe · 바로가기를 넣어 프로그램 실행</li>
+              <li data-ko="<b>안드로이드 TV</b>는 리모컨으로(≡ 가 옵션), 폰은 터치로"
+                  data-en="<b>Android TV</b> works with the remote (≡ opens options), phones with touch"><b>안드로이드 TV</b>는 리모컨으로(≡ 가 옵션), 폰은 터치로</li>
+            </ul>
             <a class="more" href="launcher-guide.html#apps" data-ko="사용법 보기 →" data-en="How to use it →">사용법 보기 →</a>
           </div>
         </div>
@@ -696,40 +849,47 @@
         <div class="fcard reveal">
           <div class="ico">🕹️</div>
           <h3 data-ko="RetroArch + 단독 에뮬레이터" data-en="RetroArch + standalone emulators">RetroArch + 단독 에뮬레이터</h3>
-          <p data-ko="시스템마다, 게임마다 실행기를 고릅니다. 런처에서 고른 값은 해방툴이 다시 보내도 지켜집니다." data-en="Pick the emulator per system or per game; choices made in the launcher survive new exports.">시스템마다, 게임마다 실행기를 고릅니다. 런처에서 고른 값은 해방툴이 다시 보내도 지켜집니다.</p>
+          <p data-ko="시스템마다, 게임마다 실행기를 고릅니다. HB레트로아크가 있으면 없는 코어도 알아서 받아 옵니다."
+             data-en="Choose the emulator per system or per game. With HB RetroArch, missing cores are fetched for you.">시스템마다, 게임마다 실행기를 고릅니다. HB레트로아크가 있으면 없는 코어도 알아서 받아 옵니다.</p>
         </div>
         <div class="fcard reveal">
-          <div class="ico">⚡</div>
-          <h3 data-ko="코어는 알아서" data-en="Cores handled for you">코어는 알아서</h3>
-          <p data-ko="해방레트로아크가 있으면 없는 코어를 받아 이어서 바로 시작합니다." data-en="With HB RetroArch, missing cores are fetched and the game just starts.">해방레트로아크가 있으면 없는 코어를 받아 이어서 바로 시작합니다.</p>
+          <div class="ico">🔍</div>
+          <h3 data-ko="바이오스 확인" data-en="BIOS check">바이오스 확인</h3>
+          <p data-ko="게임 옵션의 '바이오스' 줄에서 필요한 파일이 있는지, 어디에 두면 되는지 바로 봅니다."
+             data-en="The 'BIOS' row in a game's options shows whether each file is there and where it belongs.">게임 옵션의 '바이오스' 줄에서 필요한 파일이 있는지, 어디에 두면 되는지 바로 봅니다.</p>
         </div>
         <div class="fcard reveal">
-          <div class="ico">📶</div>
-          <h3 data-ko="무선 받기" data-en="Wireless receive">무선 받기</h3>
-          <p data-ko="SELECT 한 번이면 케이블 없이 해방툴에서 게임을 받습니다. IP 입력도 필요 없습니다." data-en="One press of SELECT and the Rom Tool sends games over Wi-Fi — no cable, no IP.">SELECT 한 번이면 케이블 없이 해방툴에서 게임을 받습니다. IP 입력도 필요 없습니다.</p>
+          <div class="ico">🖥️</div>
+          <h3 data-ko="PC 윈도우 게임도" data-en="PC games too">PC 윈도우 게임도</h3>
+          <p data-ko="네오지오 · CPS · ScummVM에 PC 윈도우 게임 진열대까지. PC 게임은 Windows에서는 바로, 안드로이드에서는 HB윈레이터로 켭니다."
+             data-en="Shelves for Neo Geo, CPS, ScummVM and PC (Windows) games. PC games start directly on Windows and through HB Winlator on Android.">네오지오 · CPS · ScummVM에 PC 윈도우 게임 진열대까지. PC 게임은 Windows에서는 바로, 안드로이드에서는 HB윈레이터로 켭니다.</p>
         </div>
         <div class="fcard reveal">
           <div class="ico">🎮</div>
-          <h3 data-ko="패드 · 키보드 · 터치" data-en="Pad, keyboard, touch">패드 · 키보드 · 터치</h3>
-          <p data-ko="패드 하나로 모든 조작. 패드 없는 폰은 터치로, Windows 는 키보드 · 마우스로." data-en="Everything from a pad; touch on phones, keyboard and mouse on Windows.">패드 하나로 모든 조작. 패드 없는 폰은 터치로, Windows 는 키보드 · 마우스로.</p>
-        </div>
-        <div class="fcard reveal">
-          <div class="ico">📺</div>
-          <h3 data-ko="Windows · Android · TV" data-en="Windows, Android, TV">Windows · Android · TV</h3>
-          <p data-ko="같은 진열대를 PC · 휴대용 게임기 · 안드로이드 TV 에서 씁니다." data-en="The same shelf on a PC, an Android handheld or an Android TV.">같은 진열대를 PC · 휴대용 게임기 · 안드로이드 TV 에서 씁니다.</p>
+          <h3 data-ko="PC · 게임기 · TV 어디서나" data-en="PC, handheld or TV">PC · 게임기 · TV 어디서나</h3>
+          <p data-ko="같은 진열장을 PC, 휴대용 게임기, 안드로이드 TV에서 씁니다. 패드 하나로 다 되고, PC는 키보드 · 마우스로도 씁니다."
+             data-en="The same shelf on a PC, a handheld or an Android TV. One pad does everything, and a PC takes keyboard and mouse too.">같은 진열장을 PC, 휴대용 게임기, 안드로이드 TV에서 씁니다. 패드 하나로 다 되고, PC는 키보드 · 마우스로도 씁니다.</p>
         </div>
         <div class="fcard reveal">
           <div class="ico">🎨</div>
-          <h3 data-ko="그래픽 · 배터리 · 회전" data-en="Graphics, battery, rotation">그래픽 · 배터리 · 회전</h3>
-          <p data-ko="고사양(바닥 반사 · 광택) 기본, 배터리 표시, 화면 회전, UI 크기를 기기에 맞게." data-en="High graphics by default (reflections, gloss), battery display, rotation and UI size to suit the device.">고사양(바닥 반사 · 광택) 기본, 배터리 표시, 화면 회전, UI 크기를 기기에 맞게.</p>
+          <h3 data-ko="내 기기에 맞게" data-en="Tuned to your device">내 기기에 맞게</h3>
+          <p data-ko="그래픽 품질, UI 크기, 화면 회전, 배터리 표시, 글씨체(일반 · 픽셀)를 기기에 맞춰 고릅니다."
+             data-en="Graphics quality, UI size, screen rotation, battery display and font (regular or pixel) — set them to suit your device.">그래픽 품질, UI 크기, 화면 회전, 배터리 표시, 글씨체(일반 · 픽셀)를 기기에 맞춰 고릅니다.</p>
+        </div>
+        <div class="fcard reveal">
+          <div class="ico">💾</div>
+          <h3 data-ko="다시 깔아도 그대로" data-en="Reinstall without worry">다시 깔아도 그대로</h3>
+          <p data-ko="앱을 다시 깔거나 앱 데이터를 지워도 즐겨찾기 · 설정 · 플레이 기록이 돌아옵니다."
+             data-en="Favourites, settings and play history come back after a reinstall or clearing the app's data.">앱을 다시 깔거나 앱 데이터를 지워도 즐겨찾기 · 설정 · 플레이 기록이 돌아옵니다.</p>
         </div>
       </div>
       <div class="doc-cta reveal">
         <div>
-          <b data-ko="처음이라면 해방런처 문서부터" data-en="New here? Start with the guide">처음이라면 해방런처 문서부터</b>
-          <span data-ko="설치 · 게임 채우기 · 조작법 · 전자상가 · 온라인 오락실 · 문제 해결을 실제 화면과 함께 정리했습니다." data-en="Install, filling the shelf, controls, the Retro Mall, the Online Arcade and troubleshooting — with real screens.">설치 · 게임 채우기 · 조작법 · 전자상가 · 온라인 오락실 · 문제 해결을 실제 화면과 함께 정리했습니다.</span>
+          <b data-ko="처음이라면 HB런처 문서부터" data-en="New here? Start with the guide">처음이라면 HB런처 문서부터</b>
+          <span data-ko="설치, 게임 채우기, 조작법, 전자상가, 온라인 오락실, 문제 해결까지 실제 화면과 함께 정리했습니다."
+                data-en="Installing, filling the shelf, controls, the Retro Mall, the Online Arcade and troubleshooting — all with real screens.">설치, 게임 채우기, 조작법, 전자상가, 온라인 오락실, 문제 해결까지 실제 화면과 함께 정리했습니다.</span>
         </div>
-        <a class="btn btn-primary" href="launcher-guide.html" data-ko="해방런처 문서 보기 →" data-en="Open the guide →">해방런처 문서 보기 →</a>
+        <a class="btn btn-primary" href="launcher-guide.html" data-ko="HB런처 문서 보기 →" data-en="Open the guide →">HB런처 문서 보기 →</a>
       </div>
     </div>
   </section>
@@ -739,8 +899,8 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow" data-ko="온라인 오락실" data-en="Online Arcade">온라인 오락실</span>
-        <h2 data-ko="넷플레이 시스템 호환표" data-en="Netplay system compatibility">넷플레이 시스템 호환표</h2>
-        <p data-ko="v0.8 부터 멀리 있는 친구와 같은 게임을 인터넷으로 같이 합니다. 방장이 방을 만들고 친구는 방 번호 6자리만 넣으면 됩니다. 지금 되는 시스템과 조합입니다." data-en="From v0.8 you can play the same game with a friend far away over the internet — the host opens a room and the friend types its 6-digit number. These are the systems and pairings that work today.">v0.8 부터 멀리 있는 친구와 같은 게임을 인터넷으로 같이 합니다. 방장이 방을 만들고 친구는 방 번호 6자리만 넣으면 됩니다. 지금 되는 시스템과 조합입니다.</p>
+        <h2 data-ko="온라인 오락실 호환표" data-en="Online Arcade compatibility">온라인 오락실 호환표</h2>
+        <p data-ko="지금 함께 할 수 있는 시스템과 조합입니다. 실제 기기로 이어 본 것만 실었습니다." data-en="The systems and pairings that work today — only the ones we have actually connected on real devices.">지금 함께 할 수 있는 시스템과 조합입니다. 실제 기기로 이어 본 것만 실었습니다.</p>
       </div>
       <div class="np-box reveal">
         <div class="np-wrap">
@@ -762,16 +922,16 @@
           </table>
         </div>
         <ul class="np-notes">
-          <li data-ko="<b>같은 롬</b> — 두 사람 모두 같은 롬 파일이 있어야 합니다. 들어갈 때 런처가 견줍니다." data-en="<b>Same ROM</b> — both players need the same ROM file. The launcher checks it when you join."><b>같은 롬</b> — 두 사람 모두 같은 롬 파일이 있어야 합니다. 들어갈 때 런처가 견줍니다.</li>
+          <li data-ko="<b>같은 롬</b> — 두 사람 모두 같은 롬 파일이 있어야 합니다. 들어갈 때 런처가 확인합니다." data-en="<b>Same ROM</b> — both players need the same ROM file. The launcher checks it when you join."><b>같은 롬</b> — 두 사람 모두 같은 롬 파일이 있어야 합니다. 들어갈 때 런처가 확인합니다.</li>
           <li data-ko="<b>아케이드</b> — 그 롬을 평소에 켜는 코어로 방이 열립니다. MAME 2003-Plus · MAME 2010 처럼 넷플레이가 안 되는 코어로 켜는 롬은 방장 화면에 나오지 않습니다." data-en="<b>Arcade</b> — a room opens with the core that ROM normally runs on. ROMs set to a core without netplay (MAME 2003-Plus, MAME 2010 …) do not appear on the host screen."><b>아케이드</b> — 그 롬을 평소에 켜는 코어로 방이 열립니다. MAME 2003-Plus · MAME 2010 처럼 넷플레이가 안 되는 코어로 켜는 롬은 방장 화면에 나오지 않습니다.</li>
           <li data-ko="<b>메가드라이브</b> — 윈도우와 안드로이드가 만나면 PicoDrive 로 열립니다(Genesis Plus GX 는 같은 종류끼리만 됩니다)." data-en="<b>Mega Drive</b> — when Windows meets Android the room uses PicoDrive (Genesis Plus GX only works between devices of the same kind)."><b>메가드라이브</b> — 윈도우와 안드로이드가 만나면 PicoDrive 로 열립니다(Genesis Plus GX 는 같은 종류끼리만 됩니다).</li>
-          <li data-ko="<b>코어 준비</b> — 안드로이드는 HB레트로아크가 필요한 코어를 알아서 받아 옵니다. 윈도우는 RetroArch 1.22(64비트)에 그 코어를 미리 깔아 두세요. 두 기기의 코어 버전이 달라도 그 판에만 쓸 최신 코어를 받아 맞춥니다." data-en="<b>Getting cores</b> — on Android HB RetroArch downloads the core it needs. On Windows install that core in RetroArch 1.22 (64-bit) beforehand. If the two devices have different core builds, a latest copy is fetched for that session."><b>코어 준비</b> — 안드로이드는 HB레트로아크가 필요한 코어를 알아서 받아 옵니다. 윈도우는 RetroArch 1.22(64비트)에 그 코어를 미리 깔아 두세요. 두 기기의 코어 버전이 달라도 그 판에만 쓸 최신 코어를 받아 맞춥니다.</li>
-          <li data-ko="<b>표에 없는 시스템</b> — 아직 지원하지 않습니다(메가 CD · PC엔진 CD · MSX · 게임보이 등). 실제 기기로 이어 본 것만 넣고 있고, 확인되는 대로 늘립니다. RetroArch 코어만 되고 단독 에뮬레이터는 지원하지 않습니다." data-en="<b>Systems not listed</b> — not supported yet (Mega CD, PC Engine CD, MSX, Game Boy and others). Only combinations verified on real devices are listed, and more are added as they are confirmed. RetroArch cores only — standalone emulators are not supported."><b>표에 없는 시스템</b> — 아직 지원하지 않습니다(메가 CD · PC엔진 CD · MSX · 게임보이 등). 실제 기기로 이어 본 것만 넣고 있고, 확인되는 대로 늘립니다. RetroArch 코어만 되고 단독 에뮬레이터는 지원하지 않습니다.</li>
+          <li data-ko="<b>코어 준비</b> — 안드로이드는 HB레트로아크가 필요한 코어를 알아서 받아 옵니다. 윈도우는 RetroArch 1.22(64비트)에 그 코어를 미리 깔아 두세요. 두 기기의 코어 버전이 달라도 그 한 판에만 쓸 최신 코어를 받아 맞춥니다." data-en="<b>Getting cores</b> — on Android, HB RetroArch downloads the core it needs. On Windows, install that core in RetroArch 1.22 (64-bit) beforehand. If the two devices have different core builds, a fresh copy is fetched just for that session."><b>코어 준비</b> — 안드로이드는 HB레트로아크가 필요한 코어를 알아서 받아 옵니다. 윈도우는 RetroArch 1.22(64비트)에 그 코어를 미리 깔아 두세요. 두 기기의 코어 버전이 달라도 그 한 판에만 쓸 최신 코어를 받아 맞춥니다.</li>
+          <li data-ko="<b>표에 없는 시스템</b> — 아직 지원하지 않습니다(메가 CD · PC엔진 CD · MSX · 게임보이 등). 확인되는 대로 늘립니다. RetroArch 코어만 되고 단독 에뮬레이터는 지원하지 않습니다." data-en="<b>Systems not listed</b> — not supported yet (Mega CD, PC Engine CD, MSX, Game Boy and others). More are added as they are confirmed. RetroArch cores only — standalone emulators are not supported."><b>표에 없는 시스템</b> — 아직 지원하지 않습니다(메가 CD · PC엔진 CD · MSX · 게임보이 등). 확인되는 대로 늘립니다. RetroArch 코어만 되고 단독 에뮬레이터는 지원하지 않습니다.</li>
         </ul>
-        <p class="np-req" data-ko="<b>필요한 것</b> — 함께 하는 사람 모두 HB런처 0.8.0 이상. 안드로이드는 HB레트로아크 1.22.2-hb16 이상(무료)도 필요하고, 끊김과 화면이 튀는 문제를 고친 hb18 과 HB런처 0.8.2 를 권장합니다. 실제 기기(안드로이드 휴대기 두 대 · 윈도우 PC)로 확인한 조합만 실었습니다." data-en="<b>What you need</b> — HB Launcher 0.8.0 or later for every player; on Android also HB RetroArch 1.22.2-hb16 or later (free) — hb18 with HB Launcher 0.8.2 is recommended (no drops on a pause, no snapping back). Only pairings checked on real devices (two Android handhelds and a Windows PC) are listed."><b>필요한 것</b> — 함께 하는 사람 모두 HB런처 0.8.0 이상. 안드로이드는 HB레트로아크 1.22.2-hb16 이상(무료)도 필요하고, 끊김과 화면이 튀는 문제를 고친 hb18 과 HB런처 0.8.2 를 권장합니다. 실제 기기(안드로이드 휴대기 두 대 · 윈도우 PC)로 확인한 조합만 실었습니다.</p>
+        <p class="np-req" data-ko="<b>필요한 것</b> — 함께 하는 사람 모두 최신 HB런처를 쓰세요. 안드로이드는 최신 HB레트로아크(무료)도 필요합니다." data-en="<b>What you need</b> — the latest HB Launcher for every player, plus the latest HB RetroArch (free) on Android."><b>필요한 것</b> — 함께 하는 사람 모두 최신 HB런처를 쓰세요. 안드로이드는 최신 HB레트로아크(무료)도 필요합니다.</p>
         <div class="np-cta">
           <a class="btn btn-ghost" href="hbretroarch.html" data-ko="HB레트로아크 받기 →" data-en="Get HB RetroArch →">HB레트로아크 받기 →</a>
-          <a class="btn btn-ghost" href="news.html#hbl-v082" data-ko="v0.8 소식 자세히 →" data-en="What’s new in v0.8 →">v0.8 소식 자세히 →</a>
+          <a class="btn btn-ghost" href="launcher-guide.html#arcade" data-ko="사용법 보기 →" data-en="How to use it →">사용법 보기 →</a>
         </div>
       </div>
     </div>
@@ -783,7 +943,7 @@
       <div class="sec-head reveal">
         <span class="eyebrow" data-ko="다운로드" data-en="Download">다운로드</span>
         <h2 data-ko="HB런처 받기" data-en="Get HB Launcher">HB런처 받기</h2>
-        <p data-ko="PC에서는 Windows판을, 안드로이드 게임기에서는 APK를 받으세요." data-en="Windows build for your PC, APK for your Android handheld.">PC에서는 Windows판을, 안드로이드 게임기에서는 APK를 받으세요.</p>
+        <p data-ko="PC는 Windows판(무료), 안드로이드 게임기는 APK를 받으세요. 어느 쪽이든 게임은 해방툴이 채워 줍니다." data-en="The Windows build (free) for your PC, the APK for your Android handheld. Either way, the Rom Tool stocks the shelf.">PC는 Windows판(무료), 안드로이드 게임기는 APK를 받으세요. 어느 쪽이든 게임은 해방툴이 채워 줍니다.</p>
       </div>
       <!-- HB런처 사용법 영상(유튜브, 2026-10-16 10:15 공개) — 받기 바로 아래에서 바로 보게(사용자 요청). 공개 전에는 유튜브 플레이어가 '공개 예정'을 보여 준다 -->
       <figure class="demo-video dl-howto reveal">
@@ -794,8 +954,8 @@
         </div>
         <figcaption class="cap">
           <b data-ko="▶ HB런처 사용법" data-en="▶ How to use HB Launcher">▶ HB런처 사용법</b>
-          <span data-ko="설치하고 쓰는 방법을 영상으로 정리했습니다. 처음이라면 이 영상부터 보세요."
-                data-en="A video walkthrough of installing and using it — start here if you're new.">설치하고 쓰는 방법을 영상으로 정리했습니다. 처음이라면 이 영상부터 보세요.</span>
+          <span data-ko="설치부터 사용법까지 영상 하나로 정리했습니다. 처음이라면 여기부터 보세요."
+                data-en="Installing and using it, all in one video — start here if you're new.">설치부터 사용법까지 영상 하나로 정리했습니다. 처음이라면 여기부터 보세요.</span>
           <a class="yt-link" href="https://youtu.be/gS49FPfEqwo" target="_blank" rel="noopener" data-ko="유튜브에서 보기 ↗" data-en="Watch on YouTube ↗">유튜브에서 보기 ↗</a>
         </figcaption>
       </figure>
@@ -806,7 +966,7 @@
             <h3 data-ko="Windows" data-en="Windows">Windows</h3>
             <span class="st on" data-ko="무료" data-en="Free">무료</span>
           </div>
-          <p data-ko="Windows용 압축 파일(zip)로 받습니다. 압축을 풀고 바로 실행하세요." data-en="Comes as a Windows zip archive — unzip and run.">Windows용 압축 파일(zip)로 받습니다. 압축을 풀고 바로 실행하세요.</p>
+          <p data-ko="압축 파일(zip)을 받아 풀고 바로 실행하세요. 설치 과정은 없습니다. RetroArch 같은 에뮬레이터는 따로 준비해 주세요." data-en="Download the zip, unpack it and run — there is nothing to install. Emulators such as RetroArch are set up separately.">압축 파일(zip)을 받아 풀고 바로 실행하세요. 설치 과정은 없습니다. RetroArch 같은 에뮬레이터는 따로 준비해 주세요.</p>
           <button type="button" class="btn btn-primary" data-hbl-dl="win">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
             <span data-ko="Windows용 다운로드 (v0.9.3&nbsp;·&nbsp;zip&nbsp;·&nbsp;355MB)" data-en="Download for Windows (v0.9.3&nbsp;·&nbsp;zip&nbsp;·&nbsp;355MB)">Windows용 다운로드 (v0.9.3&nbsp;·&nbsp;zip&nbsp;·&nbsp;355MB)</span>
@@ -819,11 +979,12 @@
             <span class="st on" data-ko="판매 중" data-en="On sale">판매 중</span>
           </div>
           <div class="dlc-price"><span data-ko="13,000원" data-en="US$10">13,000원</span><small data-ko="해외 US$10 · 유료" data-en="13,000 KRW in Korea · paid">해외 US$10 · 유료</small></div>
-          <p data-ko="HB런처 안드로이드(APK)판은 유료입니다. 구매하시면 HB런처 APK 코드를 보내 드리고, 그 코드로 APK 를 받습니다. 안드로이드 게임기에 설치하고, 해방툴의 [HB런처] 내보내기로 라이브러리를 채우세요." data-en="The Android (APK) edition is paid. Buy it and you'll get an HB Launcher APK code to download the APK with. Install it on your Android handheld and fill the library with the Rom Tool's HB Launcher export.">HB런처 안드로이드(APK)판은 유료입니다. 구매하시면 HB런처 APK 코드를 보내 드리고, 그 코드로 APK 를 받습니다. 안드로이드 게임기에 설치하고, 해방툴의 [HB런처] 내보내기로 라이브러리를 채우세요.</p>
+          <p data-ko="구매하시면 HB런처 APK 코드를 보내 드립니다. 그 코드로 APK를 받아 안드로이드 게임기에 설치하세요." data-en="Buy it and we'll send you an HB Launcher APK code. Use the code to download the APK and install it on your Android handheld.">구매하시면 HB런처 APK 코드를 보내 드립니다. 그 코드로 APK를 받아 안드로이드 게임기에 설치하세요.</p>
           <!-- 한 번 구매로 새 버전 · 여러 대(사용자 요청 2026-10-18) — 구매 창(donate.js #am)에도 같은 말 -->
           <ul class="dlc-perks">
-            <li data-ko="한 번 구매하신 코드로 새로운 버전의 APK 를 계속 받을 수 있습니다" data-en="Buy once — the same code keeps getting every new version">한 번 구매하신 코드로 새로운 버전의 APK 를 계속 받을 수 있습니다</li>
-            <li data-ko="몇 대라도 설치할 수 있습니다" data-en="Install on as many devices as you like">몇 대라도 설치할 수 있습니다</li>
+            <li data-ko="한 번 구매한 코드로 새 버전도 계속 받습니다" data-en="Buy once — the same code gets every new version">한 번 구매한 코드로 새 버전도 계속 받습니다</li>
+            <li data-ko="몇 대에든 설치할 수 있습니다" data-en="Install on as many devices as you like">몇 대에든 설치할 수 있습니다</li>
+            <li data-ko="같은 코드로 해방툴 v1.2의 전자상가도 열립니다" data-en="The same code also opens the Retro Mall in Rom Tool v1.2">같은 코드로 해방툴 v1.2의 전자상가도 열립니다</li>
           </ul>
           <div class="dlc-btns">
             <button type="button" class="btn btn-buy" data-hbl-buy><span data-ko="✦ APK 구매하기" data-en="✦ Buy the APK">✦ APK 구매하기</span></button>
@@ -834,7 +995,7 @@
           </div>
         </div>
       </div>
-      <p class="dl-note" data-ko="Windows판은 무료로 바로 받습니다. 안드로이드(APK)판은 구매하신 뒤 받은 HB런처 APK 코드로 받습니다. 새 버전은 새로운 소식 페이지에서 알려 드립니다." data-en="The Windows build is a free direct download. The Android (APK) build downloads with the HB Launcher APK code you get after purchase. New versions are announced on the News page.">Windows판은 무료로 바로 받습니다. 안드로이드(APK)판은 구매하신 뒤 받은 HB런처 APK 코드로 받습니다. 새 버전은 새로운 소식 페이지에서 알려 드립니다.</p>
+      <p class="dl-note" data-ko="새 버전이 나오면 같은 방법으로 받아, 지금 쓰는 것 위에 덮어 설치하세요(Windows는 압축을 덮어 풀기). 라이브러리와 설정은 그대로 남습니다. 새 버전 소식은 새로운 소식 페이지에서 알려 드립니다." data-en="When a new version is out, get it the same way and install over what you have (on Windows, unzip over the old files). Your library and settings stay. Releases are announced on the News page.">새 버전이 나오면 같은 방법으로 받아, 지금 쓰는 것 위에 덮어 설치하세요(Windows는 압축을 덮어 풀기). 라이브러리와 설정은 그대로 남습니다. 새 버전 소식은 새로운 소식 페이지에서 알려 드립니다.</p>
     </div>
   </section>
 
@@ -843,11 +1004,11 @@
     <div class="wrap">
       <div class="cta reveal">
         <h2 data-ko="해방툴로 채우고, HB런처로 꺼내세요" data-en="Fill it with the Rom Tool, play it in HB Launcher">해방툴로 채우고, HB런처로 꺼내세요</h2>
-        <p data-ko="HB런처 v0.9 Windows판과 안드로이드(APK)판이 나왔습니다. 해방툴(공개 버전 포함)로 라이브러리를 세팅하고 [HB런처] 내보내기로 보내면 런처를 켜자마자 이어집니다."
-           data-en="HB Launcher v0.9 is out for Windows and Android (APK). Set up your library with the Rom Tool (public version included) and send it with [HB Launcher] export — it's there the moment you start the launcher.">HB런처 v0.9 Windows판과 안드로이드(APK)판이 나왔습니다. 해방툴(공개 버전 포함)로 라이브러리를 세팅하고 [HB런처] 내보내기로 보내면 런처를 켜자마자 이어집니다.</p>
+        <p data-ko="해방툴에서 라이브러리를 만들어 [HB런처 내보내기]로 보내면 준비 끝입니다. 이제 오늘 할 게임만 고르세요."
+           data-en="Build your library in the Rom Tool, send it with Export to HB Launcher, and you're set. All that's left is choosing what to play today.">해방툴에서 라이브러리를 만들어 [HB런처 내보내기]로 보내면 준비 끝입니다. 이제 오늘 할 게임만 고르세요.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="haebang.html" data-ko="해방툴 알아보기" data-en="Explore the Rom Tool">해방툴 알아보기</a>
-          <a class="btn btn-ghost" href="launcher-guide.html" data-ko="해방런처 문서" data-en="HB Launcher guide">해방런처 문서</a>
+          <a class="btn btn-ghost" href="launcher-guide.html" data-ko="HB런처 문서" data-en="HB Launcher guide">HB런처 문서</a>
           <a class="btn btn-ghost" href="news.html" data-ko="새로운 소식" data-en="News">새로운 소식</a>
         </div>
       </div>
