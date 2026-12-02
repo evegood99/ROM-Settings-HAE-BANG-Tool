@@ -519,6 +519,66 @@
           </div>
         </article>
 
+        <!-- 2026-12-02 : 해방툴 v1.2.1 — 전자상가 문의 수정 · 롬 폴더 다시 잇기. main e3dc1ee 빌드(+ 작업 폴더의 작은 수정 넷), 커밋 대조로 쓴 내역(85b82cd..e3dc1ee) -->
+        <article class="tl-item hl reveal" data-cat="tool" id="rt-v121">
+          <div class="tl-dot"><i></i></div>
+          <div class="tl-date">2026.12.02</div>
+          <h3 class="tl-title" data-ko="해방툴 v1.2.1 — 전자상가에서 롬이 안 오던 문제 · 한글 하위폴더 · 롬 폴더 다시 잇기" data-en="Rom Tool v1.2.1 — Mall imports without ROMs, Korean subfolders, relink ROM folders">해방툴 v1.2.1 — 전자상가에서 롬이 안 오던 문제 · 한글 하위폴더 · 롬 폴더 다시 잇기</h3>
+          <div class="tags">
+            <span class="tag fix" data-ko="수정" data-en="Fixed">수정</span>
+            <span class="tag new" data-ko="신규" data-en="New">신규</span>
+          </div>
+          <div class="tl-body">
+            <p data-ko="전자상가 문의로 들어온 문제를 고친 수정 버전입니다. 한글 이름 하위폴더에서 게임이 4개만 보이던 문제와, 가져오면 그림만 오고 롬이 오지 않던 문제를 고쳤습니다. 롬 파일의 자리를 잃은 라이브러리를 한 번에 되살리는 [롬 폴더 다시 잇기]가 새로 들어왔습니다." data-en="A fix release for problems reported with the Mall: only 4 games showing in subfolders with Korean names, and imports that brought artwork but no ROM. New: [Relink ROM folders] brings back a library that lost track of its ROM files in one go.">전자상가 문의로 들어온 문제를 고친 수정 버전입니다. 한글 이름 하위폴더에서 게임이 4개만 보이던 문제와, 가져오면 그림만 오고 롬이 오지 않던 문제를 고쳤습니다. 롬 파일의 자리를 잃은 라이브러리를 한 번에 되살리는 [롬 폴더 다시 잇기]가 새로 들어왔습니다.</p>
+            <p class="tl-grp" data-ko="전자상가" data-en="The Mall">전자상가</p>
+            <ul>
+              <li data-ko="<b>한글 이름 하위폴더의 게임이 4개만 보이던 문제</b> — 전자상가에서 한글 · 악센트 이름의 하위폴더에 들어가면 게임이 일부만 보였습니다. 이제 모두 보입니다(HB런처는 그대로 쓰면 됩니다)."
+                  data-en="<b>Only 4 games shown in subfolders with Korean names</b> — in the Mall, a subfolder with a Korean or accented name showed only some of its games. They all show now (no HB Launcher update needed)."><b>한글 이름 하위폴더의 게임이 4개만 보이던 문제</b> — 전자상가에서 한글 · 악센트 이름의 하위폴더에 들어가면 게임이 일부만 보였습니다. 이제 모두 보입니다(HB런처는 그대로 쓰면 됩니다).</li>
+              <li data-ko="<b>가져오면 그림만 오고 롬이 안 오던 문제</b> — PC 에서 롬 파일을 찾지 못하는 게임까지 가게에 나와, 가져오면 그림 · 목록만 가고 '완료'로 끝났습니다. 이제 그런 게임은 가게에 내놓지 않고, 전자상가 창의 [열어 둘 시스템]에 '롬 없음 N'으로 알려 줍니다."
+                  data-en="<b>Artwork arrived but no ROM</b> — games whose ROM file the PC could not find were still on the shelves, so an import sent artwork and the list only and said 'done'. Those games are now kept off the shelves, and [Systems to open] in the Mall window shows 'N without ROM'."><b>가져오면 그림만 오고 롬이 안 오던 문제</b> — PC 에서 롬 파일을 찾지 못하는 게임까지 가게에 나와, 가져오면 그림 · 목록만 가고 '완료'로 끝났습니다. 이제 그런 게임은 가게에 내놓지 않고, 전자상가 창의 [열어 둘 시스템]에 '롬 없음 N'으로 알려 줍니다.</li>
+              <li data-ko="<b>HB런처에 롬 폴더를 직접 지정한 기기</b> — 처음 받는 시스템의 가져오기가 오류로 끝나던 것을, 런처에 지정한 폴더로 보내도록 고쳤습니다."
+                  data-en="<b>Devices with a ROM folder set in HB Launcher</b> — importing a system for the first time failed with an error; it now goes to the folder set in the launcher."><b>HB런처에 롬 폴더를 직접 지정한 기기</b> — 처음 받는 시스템의 가져오기가 오류로 끝나던 것을, 런처에 지정한 폴더로 보내도록 고쳤습니다.</li>
+              <li data-ko="<b>받는 기기의 실행기 설정을 바꾸지 않습니다</b> — 게임 하나만 가져가도 그 기기의 기본 실행기 · RetroArch 앱 선택이 가게 PC 의 설정으로 바뀌던 것을 고쳤습니다."
+                  data-en="<b>The guest device keeps its emulator choices</b> — importing even one game used to overwrite that device's default emulator and RetroArch app with the shop PC's settings."><b>받는 기기의 실행기 설정을 바꾸지 않습니다</b> — 게임 하나만 가져가도 그 기기의 기본 실행기 · RetroArch 앱 선택이 가게 PC 의 설정으로 바뀌던 것을 고쳤습니다.</li>
+              <li data-ko="<b>폴더 속 게임 하나만</b> — 게임이 여럿 든 폴더(장르 폴더 등)에서 한 게임만 골라도 폴더의 롬이 전부 가던 것을, 고른 게임만 가도록 고쳤습니다."
+                  data-en="<b>Just the game you picked</b> — picking one game from a folder that holds several (a genre folder, say) sent every ROM in it; now only the picked game goes."><b>폴더 속 게임 하나만</b> — 게임이 여럿 든 폴더(장르 폴더 등)에서 한 게임만 골라도 폴더의 롬이 전부 가던 것을, 고른 게임만 가도록 고쳤습니다.</li>
+              <li data-ko="그 밖에 — 무선으로 보낼 수 없는 PC 윈도우 게임은 진열하지 않고, 내보내기 창에서 고른 미디어 저장 위치를 가져오기에도 씁니다."
+                  data-en="Also — PC Windows games, which cannot be sent wirelessly, are no longer on the shelves, and imports follow the media storage you chose in the export window.">그 밖에 — 무선으로 보낼 수 없는 PC 윈도우 게임은 진열하지 않고, 내보내기 창에서 고른 미디어 저장 위치를 가져오기에도 씁니다.</li>
+            </ul>
+            <p class="tl-grp" data-ko="롬 자리 — 가져오기 · 롬 없음" data-en="ROM locations — import · no ROM">롬 자리 — 가져오기 · 롬 없음</p>
+            <ul>
+              <li data-ko="<b>롬 폴더 다시 잇기</b> (신규) — 롬 파일을 찾지 못하는 게임(롬 없음)의 롬 자리를 다시 찾아 줍니다. 외장 디스크의 드라이브 글자만 바뀐 경우는 스스로 찾고, 아니면 롬이 든 폴더를 한 번 고르면 시스템마다 찾아 잇습니다. 게임 정보 · 그림은 그대로입니다. 시스템 우클릭 메뉴와 전자상가 창에 있습니다."
+                  data-en="<b>Relink ROM folders</b> (new) — finds the ROM location again for games marked 'no ROM'. A changed drive letter on an external disk is found automatically; otherwise pick the folder that holds the ROMs once and every system is matched under it. Game info and artwork stay. In the system right-click menu and the Mall window."><b>롬 폴더 다시 잇기</b> (신규) — 롬 파일을 찾지 못하는 게임(롬 없음)의 롬 자리를 다시 찾아 줍니다. 외장 디스크의 드라이브 글자만 바뀐 경우는 스스로 찾고, 아니면 롬이 든 폴더를 한 번 고르면 시스템마다 찾아 잇습니다. 게임 정보 · 그림은 그대로입니다. 시스템 우클릭 메뉴와 전자상가 창에 있습니다.</li>
+              <li data-ko="<b>ES-DE 가져오기 — 롬 폴더를 못 찾으면 가져오지 않습니다</b> — 예전에는 목록과 그림만 들어와, 나중에 내보내기 · 전자상가에서 롬이 빠졌습니다. 이제 까닭을 알려 주고 그 시스템은 가져오지 않습니다. 롬을 ES-DE 폴더 안의 roms 에 둔 배치도 스스로 찾습니다."
+                  data-en="<b>ES-DE import — nothing is imported without the ROM folder</b> — it used to bring in the list and artwork only, and ROMs were then missing from exports and the Mall. It now tells you why and skips that system. ROMs kept in a roms folder inside the ES-DE folder are found automatically."><b>ES-DE 가져오기 — 롬 폴더를 못 찾으면 가져오지 않습니다</b> — 예전에는 목록과 그림만 들어와, 나중에 내보내기 · 전자상가에서 롬이 빠졌습니다. 이제 까닭을 알려 주고 그 시스템은 가져오지 않습니다. 롬을 ES-DE 폴더 안의 roms 에 둔 배치도 스스로 찾습니다.</li>
+              <li data-ko="<b>'롬 없음' 표시</b> — 롬 자리 없이 들어와 있던 예전 목록의 게임도 내 라이브러리에 '롬 없음'으로 보입니다. [롬 폴더 다시 잇기]로 이어 주세요."
+                  data-en="<b>'No ROM' label</b> — games from older imports that have no ROM location are now marked 'no ROM' in your library too. Use [Relink ROM folders] to link them."><b>'롬 없음' 표시</b> — 롬 자리 없이 들어와 있던 예전 목록의 게임도 내 라이브러리에 '롬 없음'으로 보입니다. [롬 폴더 다시 잇기]로 이어 주세요.</li>
+            </ul>
+            <p class="tl-grp" data-ko="그 밖의 수정" data-en="Other fixes">그 밖의 수정</p>
+            <ul>
+              <li data-ko="<b>폴더 속 폴더의 디스크 게임</b> — '분류/게임/게임.cue'처럼 폴더가 두 단 이상인 게임의 롬이 내보내기 · 전자상가에서 빠지던 문제를 고쳤습니다."
+                  data-en="<b>Disc games two folders deep</b> — ROMs of games like 'Category/Game/Game.cue' were left out of exports and the Mall."><b>폴더 속 폴더의 디스크 게임</b> — '분류/게임/게임.cue'처럼 폴더가 두 단 이상인 게임의 롬이 내보내기 · 전자상가에서 빠지던 문제를 고쳤습니다.</li>
+              <li data-ko="<b>한글 이름 CD 게임</b> — 메모장으로 저장한 한글 이름 .cue 의 .bin 파일, 일부 .m3u 의 첫 디스크가 내보내기에서 빠지던 문제를 고쳤습니다."
+                  data-en="<b>CD games with Korean names</b> — the .bin of a Korean-named .cue saved in Notepad, and the first disc of some .m3u files, were left out of exports."><b>한글 이름 CD 게임</b> — 메모장으로 저장한 한글 이름 .cue 의 .bin 파일, 일부 .m3u 의 첫 디스크가 내보내기에서 빠지던 문제를 고쳤습니다.</li>
+              <li data-ko="<b>안드로이드 10 기기</b> — USB 로 HB런처에 내보낼 때 '쓰기 금지'로 막히던 문제를 고쳤습니다(AYN 오딘 등)."
+                  data-en="<b>Android 10 devices</b> — exporting to HB Launcher over USB was blocked as 'write-protected' (AYN Odin and others)."><b>안드로이드 10 기기</b> — USB 로 HB런처에 내보낼 때 '쓰기 금지'로 막히던 문제를 고쳤습니다(AYN 오딘 등).</li>
+              <li data-ko="<b>재스캔</b> — 게임 하나를 재스캔한 뒤 시스템을 골라 재스캔하면 그 게임 하나만 다시 돌던 문제를 고쳤습니다."
+                  data-en="<b>Rescan</b> — after rescanning a single game, rescanning selected systems re-ran only that one game."><b>재스캔</b> — 게임 하나를 재스캔한 뒤 시스템을 골라 재스캔하면 그 게임 하나만 다시 돌던 문제를 고쳤습니다.</li>
+              <li data-ko="<b>매뉴얼 AI 번역</b> — 기본 모델에서 번역이 늘 실패로 끝나던 문제를 고쳤습니다."
+                  data-en="<b>Manual AI translation</b> — it always ended in failure with the default model."><b>매뉴얼 AI 번역</b> — 기본 모델에서 번역이 늘 실패로 끝나던 문제를 고쳤습니다.</li>
+              <li data-ko="<b>롬 정리(CHD)</b> — 한글 이름 폴더에 든 게임을 변환하지 못하던 문제를 고쳤습니다."
+                  data-en="<b>ROM tidy (CHD)</b> — games inside a folder with a Korean name could not be converted."><b>롬 정리(CHD)</b> — 한글 이름 폴더에 든 게임을 변환하지 못하던 문제를 고쳤습니다.</li>
+              <li data-ko="<b>미디어 편집</b> — 한글 경로의 그림으로 바꿀 때 미리보기가 뜨지 않던 문제를 고쳤습니다. HB런처의 3DS 실행기에 SKULL 을 더했습니다."
+                  data-en="<b>Media editing</b> — the preview did not show when replacing artwork from a path with Korean letters. SKULL was added to HB Launcher's 3DS emulators."><b>미디어 편집</b> — 한글 경로의 그림으로 바꿀 때 미리보기가 뜨지 않던 문제를 고쳤습니다. HB런처의 3DS 실행기에 SKULL 을 더했습니다.</li>
+            </ul>
+            <p class="tl-note" data-ko="앱을 켜면 새 버전 알림이 뜹니다 — 설정 &gt; 업데이트의 [지금 확인]으로도 받을 수 있습니다. 전자상가 수정은 가게를 여는 PC 의 해방툴만 올리면 되고, HB런처는 그대로 쓰면 됩니다. 예전에 ES-DE 가져오기로 넣은 라이브러리에서 롬이 오지 않았다면, 업데이트한 뒤 전자상가 창의 [롬 폴더 다시 잇기]로 롬이 든 폴더를 한 번 알려 주세요."
+               data-en="You get a new-version notice when the app starts — or use [Check now] in Settings &gt; Update. The Mall fixes only need the Rom Tool on the shop PC to be updated; HB Launcher stays as it is. If ROMs did not arrive from a library you once brought in with the ES-DE import, update and then point [Relink ROM folders] in the Mall window at the folder that holds the ROMs.">앱을 켜면 새 버전 알림이 뜹니다 — 설정 &gt; 업데이트의 [지금 확인]으로도 받을 수 있습니다. 전자상가 수정은 가게를 여는 PC 의 해방툴만 올리면 되고, HB런처는 그대로 쓰면 됩니다. 예전에 ES-DE 가져오기로 넣은 라이브러리에서 롬이 오지 않았다면, 업데이트한 뒤 전자상가 창의 [롬 폴더 다시 잇기]로 롬이 든 폴더를 한 번 알려 주세요.</p>
+            <div class="tl-cta">
+              <a class="btn btn-primary" href="haebang.html#download" data-ko="다운로드로 이동 →" data-en="Go to download →">다운로드로 이동 →</a>
+            </div>
+          </div>
+        </article>
+
         <!-- 2026-11-29 : 해방툴 v1.2.0 — 공개 버전 하나로(예전 후원자 베타가 공개 버전). main 85b82cd 빌드. 커밋 대조로 쓴 내역(a6508a4..85b82cd).
              v1.1.9 글에 이미 실린 것(무선 끊김 감지 · 폴더 선택 전용 탐색)은 뺐다. 전자상가의 해방런처 코드는 워커 · 허브 배포(11/28) 뒤라 적었다 -->
         <article class="tl-item hl reveal" data-cat="tool" id="rt-v120">
