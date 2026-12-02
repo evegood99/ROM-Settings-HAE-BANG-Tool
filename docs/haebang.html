@@ -542,6 +542,23 @@
   .ytline .ic{flex:none; width:44px; height:44px; border-radius:11px; background:#e0261c; color:#fff; display:flex; align-items:center; justify-content:center}
   .ytline b{display:block; font-size:15px; font-weight:800; letter-spacing:-.01em}
   .ytline small{display:block; font-size:12.5px; color:var(--muted); margin-top:2px}
+  /* ── 왕초보 강의 구역(#lecture) · 강의 단추 ── */
+  .btn-lec{background:#ff0033; color:#fff}
+  .btn-lec:hover{transform:translateY(-2px); filter:brightness(1.08)}
+  .lecbox{border:1px solid var(--border2); border-radius:18px; background:var(--surface); padding:18px}
+  .lecrow{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px}
+  .lecc{display:flex; flex-direction:column; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--bg2, #0a0c14); transition:.18s}
+  .lecc:hover{border-color:#ff0033; transform:translateY(-3px)}
+  .lecc .th{position:relative; display:block; aspect-ratio:16/9; background:#000}
+  .lecc .th img{width:100%; height:100%; object-fit:cover; display:block}
+  .lecc .len{position:absolute; right:6px; bottom:6px; font-size:11px; font-weight:700; color:#fff; background:rgba(0,0,0,.78); border-radius:5px; padding:1px 6px; line-height:1.5}
+  .lecc .tx{display:block; padding:9px 11px 12px}
+  .lecc i{display:block; font-style:normal; font-size:11.5px; font-weight:800; color:#ff5c7c; line-height:1.5}
+  .lecc b{display:block; font-size:13.5px; font-weight:700; line-height:1.45}
+  .lecbtns{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:16px}
+  .lecinfo{font-size:13px; color:var(--muted)}
+  @media (max-width:980px){ .lecrow{grid-template-columns:repeat(3,minmax(0,1fr))} .lecrow .lecc:nth-child(n+4){display:none} }
+  @media (max-width:620px){ .lecrow{grid-template-columns:repeat(2,minmax(0,1fr))} .lecrow .lecc:nth-child(n+3){display:none} }
 </style>
 <link rel="stylesheet" href="assets/nav-dd.css" />
 </head>
@@ -594,6 +611,7 @@
   <div class="wrap">
     <a href="#how" data-ko="작동 방식" data-en="How it works">작동 방식</a>
     <a href="#targets" data-ko="지원 대상" data-en="Supported">지원 대상</a>
+    <a href="lecture.html" data-ko="왕초보 강의" data-en="Lectures">왕초보 강의</a>
     <a href="start.html" data-ko="시작해보기" data-en="Get started">시작해보기</a>
     <a href="guide.html" data-ko="문서" data-en="Docs">문서</a>
     <div class="sb-right"></div>
@@ -628,6 +646,7 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
             <span data-ko="Windows용 다운로드" data-en="Download for Windows">Windows용 다운로드</span>
           </a>
+          <a class="btn btn-lec" href="lecture.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-ko="왕초보 강의 34강" data-en="34 beginner lectures">왕초보 강의 34강</span></a>
           <a class="btn btn-ghost" href="#why" data-ko="해방툴 이해하기" data-en="Understand HAE-BANG">해방툴 이해하기</a>
         </div>
         <div class="hero-note">
@@ -641,6 +660,32 @@
         <img src="assets/haebang-beginner-overview.png" alt="흩어진 게임 파일을 해방툴이 정리하여 여러 휴대용 게임기로 보내는 과정" loading="eager" />
         <figcaption data-ko="해방툴은 레트로 게임기용 아이튠즈" data-en="HAE-BANG is iTunes for retro handhelds">해방툴은 레트로 게임기용 아이튠즈</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <!-- 왕초보 강의(2026-12-02 사용자 요청) — 유튜브 재생목록 PLJy2abyJmEzQ(34강)를 해방툴의 주요 영상 링크로. 전체 목록은 lecture.html -->
+  <section id="lecture">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow" data-ko="왕초보 강의" data-en="Beginner lectures">왕초보 강의</span>
+        <h2 data-ko="처음이라면, 영상으로 차근차근" data-en="New here? Learn it step by step on video">처음이라면, 영상으로 차근차근</h2>
+        <p data-ko="설치부터 롬 매칭, 게임기로 보내기, 게임이 안 켜질 때까지 — 34강을 0강부터 순서대로 만들었습니다. 한 강에 2~5분, 실제 화면을 따라가며 설명합니다."
+           data-en="From installing to ROM matching, sending to a handheld and fixing a game that will not start — 34 lectures in order from lecture 0. Two to five minutes each, following the real screen (narration in Korean).">설치부터 롬 매칭, 게임기로 보내기, 게임이 안 켜질 때까지 — 34강을 0강부터 순서대로 만들었습니다. 한 강에 2~5분, 실제 화면을 따라가며 설명합니다.</p>
+      </div>
+      <div class="lecbox reveal">
+        <div class="lecrow">
+          <a class="lecc" href="https://www.youtube.com/watch?v=mGWi-9-BOTE&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener"><span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/mGWi-9-BOTE/mqdefault.jpg" alt="" /><span class="len">1:51</span></span><span class="tx"><i data-ko="0강" data-en="Lecture 0">0강</i><b data-ko="해방툴로 무엇을 만들 수 있나요?" data-en="What can you make with the Rom Tool?">해방툴로 무엇을 만들 수 있나요?</b></span></a>
+          <a class="lecc" href="https://www.youtube.com/watch?v=RM8qqNq9YlU&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener"><span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/RM8qqNq9YlU/mqdefault.jpg" alt="" /><span class="len">5:29</span></span><span class="tx"><i data-ko="6강" data-en="Lecture 6">6강</i><b data-ko="첫 시스템 추가 — 자동 매칭" data-en="Add your first system — automatic matching">첫 시스템 추가 — 자동 매칭</b></span></a>
+          <a class="lecc" href="https://www.youtube.com/watch?v=o7JsmJ16Qm8&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener"><span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/o7JsmJ16Qm8/mqdefault.jpg" alt="" /><span class="len">5:43</span></span><span class="tx"><i data-ko="11강" data-en="Lecture 11">11강</i><b data-ko="내보내기 창 읽는 법" data-en="Reading the export window">내보내기 창 읽는 법</b></span></a>
+          <a class="lecc" href="https://www.youtube.com/watch?v=Fh8BJIwokNA&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener"><span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/Fh8BJIwokNA/mqdefault.jpg" alt="" /><span class="len">2:58</span></span><span class="tx"><i data-ko="14강" data-en="Lecture 14">14강</i><b data-ko="해방런처로 보내기" data-en="Export to HB Launcher">해방런처로 보내기</b></span></a>
+          <a class="lecc" href="https://www.youtube.com/watch?v=EBJoON6CkVo&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener"><span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/EBJoON6CkVo/mqdefault.jpg" alt="" /><span class="len">3:05</span></span><span class="tx"><i data-ko="17강" data-en="Lecture 17">17강</i><b data-ko="게임이 안 켜질 때 — 점검 순서" data-en="When a game won't start — what to check, in order">게임이 안 켜질 때 — 점검 순서</b></span></a>
+        </div>
+        <div class="lecbtns">
+          <a class="btn btn-lec" href="lecture.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-ko="강의 34강 모두 보기" data-en="See all 34 lectures">강의 34강 모두 보기</span></a>
+          <a class="btn btn-ghost" href="https://www.youtube.com/playlist?list=PLJy2abyJmEzQ" target="_blank" rel="noopener" data-ko="유튜브 재생목록 열기 →" data-en="Open the YouTube playlist →">유튜브 재생목록 열기 →</a>
+          <span class="lecinfo" data-ko="모두 합쳐 1시간 37분 · 내 게임기에 맞는 강만 골라 볼 수 있습니다" data-en="1 h 37 min in total · pick only the ones for your device">모두 합쳐 1시간 37분 · 내 게임기에 맞는 강만 골라 볼 수 있습니다</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -802,6 +847,7 @@
   <!-- DOWNLOAD CTA -->
   <section id="download">
     <div class="wrap">
+      <a class="ytline reveal" href="lecture.html"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span><b data-ko="차근차근 배우기 — 해방툴 왕초보 강의 34강" data-en="Learn it step by step — 34 beginner lectures">차근차근 배우기 — 해방툴 왕초보 강의 34강</b><small data-ko="0강부터 차례대로 · 한 강에 2~5분 · 유튜브" data-en="In order from lecture 0 · 2–5 minutes each · YouTube">0강부터 차례대로 · 한 강에 2~5분 · 유튜브</small></span></a>
       <a class="ytline reveal" href="https://youtu.be/PaoM01Gg0XI" target="_blank" rel="noopener"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span><b data-ko="처음이라면 — 해방툴 5분 입문 영상" data-en="New here? Watch the 5-minute intro">처음이라면 — 해방툴 5분 입문 영상</b><small data-ko="롬 폴더 하나로 끝내는 레트로 게임기 세팅 · 유튜브" data-en="Retro handheld setup from one ROM folder · YouTube">롬 폴더 하나로 끝내는 레트로 게임기 세팅 · 유튜브</small></span></a>
       <div class="cta reveal">
         <h2 data-ko="흩어진 ROM, 지금 한 번에 정리하세요" data-en="Bring order to your ROMs today">흩어진 ROM, 지금 한 번에 정리하세요</h2>
@@ -918,6 +964,7 @@
       <div class="foot-col">
         <h5 data-ko="해방툴" data-en="Rom Tool">해방툴</h5>
         <a href="#features" data-ko="기능" data-en="Features">기능</a>
+        <a href="lecture.html" data-ko="왕초보 강의" data-en="Lectures">왕초보 강의</a>
         <a href="start.html" data-ko="시작해보기" data-en="Get started">시작해보기</a>
         <a href="guide.html" data-ko="문서" data-en="Docs">문서</a>
         <a href="#download" data-ko="다운로드" data-en="Download">다운로드</a>

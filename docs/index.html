@@ -505,6 +505,15 @@ document.documentElement.className += ' js';   // 첫 화면 배너 등장 효�
   .yt-item .sh{position:absolute; left:5px; bottom:5px; font-size:9.5px; font-weight:900; color:#fff; background:#e0261c; padding:1px 5px; border-radius:4px}
   html[lang="en"] .lang-ko, html:not([lang="en"]) .lang-en{display:none !important}
   @media (max-width:880px){ .yt-panel{grid-template-columns:1fr} }
+  /* 영상 구역 위 — 왕초보 강의로 가는 줄(lecture.html) */
+  .lec-callout{display:flex; align-items:center; gap:14px; margin:0 0 16px; padding:14px 18px; border:1px solid rgba(255,0,51,.45); border-radius:14px;
+    background:linear-gradient(90deg, rgba(255,0,51,.12), var(--surface) 62%); transition:.18s}
+  .lec-callout:hover{border-color:#ff0033; transform:translateY(-2px)}
+  .lec-callout .ic{flex:0 0 38px; height:38px; border-radius:50%; background:#ff0033; color:#fff; display:grid; place-items:center}
+  .lec-callout b{display:block; font-size:16px; line-height:1.4}
+  .lec-callout small{display:block; font-size:13px; color:var(--muted); line-height:1.5}
+  .lec-callout .go{margin-left:auto; font-weight:800; font-size:13.5px; color:var(--muted); white-space:nowrap}
+  @media (max-width:620px){ .lec-callout .go{display:none} }
 </style>
 <link rel="stylesheet" href="assets/nav-dd.css" />
 </head>
@@ -627,16 +636,16 @@ document.documentElement.className += ' js';   // 첫 화면 배너 등장 효�
           <p data-ko="3DS 실행기에 SKULL 을 더했습니다. 안드로이드 10 기기(AYN 오딘 등)에서 무선 받기 · 전자상가 가져오기가 '접근 금지'로 막히던 문제와, 전자상가 목록을 다시 묻느라 연결이 느려지던 문제를 고쳤습니다." data-en="SKULL joins the 3DS emulators. Wireless receive and Mall imports work again on Android 10 devices (AYN Odin and others), and the Mall no longer slows the link by asking for a list over and over.">3DS 실행기에 SKULL 을 더했습니다. 안드로이드 10 기기(AYN 오딘 등)에서 무선 받기 · 전자상가 가져오기가 '접근 금지'로 막히던 문제와, 전자상가 목록을 다시 묻느라 연결이 느려지던 문제를 고쳤습니다.</p>
           <span class="n-more" data-ko="자세히 보기 →" data-en="Read more →">자세히 보기 →</span>
         </a>
+        <a class="ncard reveal" href="lecture.html">
+          <div class="n-top"><span class="n-date">2026.12.02</span><span class="n-tag tool" data-ko="해방툴" data-en="Rom Tool">해방툴</span></div>
+          <h3 data-ko="해방툴 왕초보 강의 34강 — 0강부터 차례대로" data-en="Rom Tool beginner lectures — 34 videos, in order">해방툴 왕초보 강의 34강 — 0강부터 차례대로</h3>
+          <p data-ko="해방툴을 처음 쓰는 분을 위한 강의를 유튜브에 올렸습니다. 설치부터 롬 매칭, 게임기로 보내기, 게임이 안 켜질 때, 꾸미기까지 한 강에 2~5분. 내 게임기에 맞는 강만 골라 볼 수 있게 정리했습니다." data-en="Lectures for first-time users of the Rom Tool are on YouTube: installing, ROM matching, sending to a handheld, fixing games that will not start, and more — 2 to 5 minutes each, with a route for your device.">해방툴을 처음 쓰는 분을 위한 강의를 유튜브에 올렸습니다. 설치부터 롬 매칭, 게임기로 보내기, 게임이 안 켜질 때, 꾸미기까지 한 강에 2~5분. 내 게임기에 맞는 강만 골라 볼 수 있게 정리했습니다.</p>
+          <span class="n-more" data-ko="강의 보러 가기 →" data-en="Go to the lectures →">강의 보러 가기 →</span>
+        </a>
         <a class="ncard reveal" href="news.html#rt-v121">
           <div class="n-top"><span class="n-date">2026.12.02</span><span class="n-tag tool" data-ko="해방툴" data-en="Rom Tool">해방툴</span></div>
           <h3 data-ko="해방툴 v1.2.1 — 전자상가 수정 · 롬 폴더 다시 잇기" data-en="Rom Tool v1.2.1 — Mall fixes, relink ROM folders">해방툴 v1.2.1 — 전자상가 수정 · 롬 폴더 다시 잇기</h3>
           <p data-ko="전자상가에서 한글 하위폴더의 게임이 4개만 보이던 문제와, 가져오면 그림만 오고 롬이 오지 않던 문제를 고쳤습니다. 롬 파일의 자리를 잃은 라이브러리를 되살리는 [롬 폴더 다시 잇기]가 새로 들어왔습니다. 앱을 켜면 알아서 업데이트를 알려 줍니다." data-en="Fixes the Mall showing only 4 games in subfolders with Korean names and imports that brought artwork but no ROM. New: [Relink ROM folders] for libraries that lost track of their ROM files. The app announces the update when it starts.">전자상가에서 한글 하위폴더의 게임이 4개만 보이던 문제와, 가져오면 그림만 오고 롬이 오지 않던 문제를 고쳤습니다. 롬 파일의 자리를 잃은 라이브러리를 되살리는 [롬 폴더 다시 잇기]가 새로 들어왔습니다. 앱을 켜면 알아서 업데이트를 알려 줍니다.</p>
-          <span class="n-more" data-ko="자세히 보기 →" data-en="Read more →">자세히 보기 →</span>
-        </a>
-        <a class="ncard reveal" href="news.html#hbwin-hb2">
-          <div class="n-top"><span class="n-date">2026.11.28</span><span class="n-tag site" data-ko="HB윈레이터" data-en="HB Winlator">HB윈레이터</span></div>
-          <h3 data-ko="HB윈레이터 공개 — 컨테이너까지 알아서 준비되는 Winlator" data-en="HB Winlator is out — a Winlator that sets itself up">HB윈레이터 공개 — 컨테이너까지 알아서 준비되는 Winlator</h3>
-          <p data-ko="안드로이드에서 윈도우 게임을 돌리는 Winlator 에 준비 브릿지를 더한 새 앱입니다. 해방툴이 첫 준비를 대신 하고, 작은 전체 화면 게임을 화면에 맞춰 키우며, 처음 켤 때 검은 화면이던 문제를 고쳤습니다. 무료 · GitHub 에서 받습니다." data-en="A new app: Winlator for Windows games on Android, with a setup bridge. The Rom Tool does the first-time setup, small fullscreen games are scaled to fit, and a black screen on first launch is fixed. Free, on GitHub.">안드로이드에서 윈도우 게임을 돌리는 Winlator 에 준비 브릿지를 더한 새 앱입니다. 해방툴이 첫 준비를 대신 하고, 작은 전체 화면 게임을 화면에 맞춰 키우며, 처음 켤 때 검은 화면이던 문제를 고쳤습니다. 무료 · GitHub 에서 받습니다.</p>
           <span class="n-more" data-ko="자세히 보기 →" data-en="Read more →">자세히 보기 →</span>
         </a>
       </div>
@@ -745,6 +754,7 @@ document.documentElement.className += ' js';   // 첫 화면 배너 등장 효�
             </ul>
             <div class="cta">
               <a class="btn btn-primary" href="haebang.html" data-ko="해방툴 알아보기 →" data-en="Explore the Rom Tool →">해방툴 알아보기 →</a>
+              <a class="btn btn-ghost" href="lecture.html" data-ko="왕초보 강의" data-en="Lectures">왕초보 강의</a>
               <a class="btn btn-ghost" href="guide.html" data-ko="문서" data-en="Docs">문서</a>
               <a class="btn btn-ghost" href="haebang.html#download" data-ko="다운로드" data-en="Download">다운로드</a>
             </div>
@@ -813,6 +823,7 @@ document.documentElement.className += ' js';   // 첫 화면 배너 등장 효�
         <p data-ko="해방툴과 해방런처, 유튜브 재생목록에서 골라 보세요."
            data-en="Pick a video from the Rom Tool and HB Launcher playlists.">해방툴과 해방런처, 유튜브 재생목록에서 골라 보세요.</p>
       </div>
+      <a class="lec-callout reveal" href="lecture.html"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span><b data-ko="해방툴 왕초보 강의 34강 — 0강부터 차례대로" data-en="Rom Tool beginner lectures — 34 videos, in order">해방툴 왕초보 강의 34강 — 0강부터 차례대로</b><small data-ko="처음이라면 여기부터 · 한 강에 2~5분 · 내 게임기에 맞는 강만 골라 보기" data-en="New here? Start with these · 2–5 minutes each · pick the ones for your device">처음이라면 여기부터 · 한 강에 2~5분 · 내 게임기에 맞는 강만 골라 보기</small></span><span class="go" data-ko="강의 목록 →" data-en="Lecture list →">강의 목록 →</span></a>
       <div class="yt reveal">
         <div class="yt-bar">
           <div class="yt-tabs" role="tablist" aria-label="YouTube playlists">

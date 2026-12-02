@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- 이 저장소는 GitHub Pages 와 Cloudflare Pages 두 곳에 배포된다.
+     깃허브 쪽에는 Functions(/api/*)가 없어 아카이브·패치가 동작하지 않으므로,
+     그쪽으로 들어온 방문자는 같은 경로 그대로 정식 도메인으로 보낸다.
+     <head> 위쪽에 두어 화면이 그려지기 전에 옮겨지게 한다. -->
+<link rel="canonical" href="https://evegoodretro.com/lecture.html" />
+<script>
+(function () {
+  if (location.hostname.indexOf('github.io') < 0) return;   // 정식 도메인에서는 아무 일 없음
+  var p = location.pathname.replace(/^\/ROM-Settings-HAE-BANG-Tool/, '') || '/';
+  location.replace('https://evegoodretro.com' + p + location.search + location.hash);
+})();
+</script>
+<title>왕초보 강의 · HAE-BANG Rom Setting Tools</title>
+<meta name="description" content="해방툴 왕초보 강의 34강 — 설치부터 롬 매칭, 게임기로 보내기, 게임이 안 켜질 때, 꾸미기까지 2~5분짜리 영상으로 차례대로 배웁니다. 유튜브 재생목록 &quot;해방툴 / 해방런처를 이용한 게임 세팅 완전 정복 가이드&quot;." />
+<link rel="icon" href="assets/favicon_v2.ico" />
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" />
+<style>
+  :root{
+    --bg:#07080d; --bg2:#0a0c14; --surface:#11131d; --surface2:#171a27;
+    --border:#222639; --border2:#2c3147;
+    --text:#e9ebf4; --muted:#9aa1b6; --faint:#6b7186;
+    --cyan:#22d3ee; --violet:#8b5cf6; --indigo:#6366f1; --gold:#fbbf24; --emerald:#34d399; --rose:#fb7185;
+    --grad:linear-gradient(120deg,#22d3ee 0%,#6366f1 50%,#8b5cf6 100%);
+    --maxw:1240px; --pixel:"Press Start 2P", system-ui, monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); color:var(--text);
+    font-family:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.8; overflow-x:hidden}
+  body::before{content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+    background:radial-gradient(820px 480px at 82% -10%, rgba(139,92,246,.18), transparent 60%),
+      radial-gradient(680px 460px at 8% 2%, rgba(34,211,238,.12), transparent 55%)}
+  body::after{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+    background:repeating-linear-gradient(to bottom, rgba(255,255,255,.016) 0 1px, transparent 1px 3px)}
+  a{color:inherit; text-decoration:none}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 22px}
+  .grad-text{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .muted{color:var(--muted)}
+  html:not(.en) .en-only{display:none !important}
+  html.en .ko-only{display:none !important}
+
+  header{position:sticky; top:0; z-index:50; backdrop-filter:blur(14px);
+    background:rgba(8,9,15,.66); border-bottom:1px solid transparent; transition:.25s}
+  header.scrolled{border-bottom-color:var(--border); background:rgba(8,9,15,.86)}
+  .nav{display:flex; align-items:center; gap:16px; height:66px}
+  .brand{display:flex; align-items:center; gap:11px; font-weight:800}
+  .brand img{width:34px; height:34px; border-radius:9px; box-shadow:0 0 0 1px var(--border2)}
+  .brand .bt{font-size:15.5px}
+  .brand .bs{font-size:10.5px; color:var(--muted); font-weight:600}
+  .nav-links{display:flex; gap:6px; margin-left:18px}
+  .nav-links a{padding:8px 12px; border-radius:9px; font-size:14px; color:var(--muted); font-weight:600; transition:.18s}
+  /* 영어도 한국어처럼 한 줄로 — 'Game Archive' · 'HB Launcher' · 'HAE-BANG RETRO' 가 두 줄로 접혀 메뉴 모양이 달라지던 것 */
+  .nav-links a{white-space:nowrap}
+  @media (min-width:941px){ .brand .bt, .brand .bs{white-space:nowrap} }  /* 폰에서는 로고 글자가 접혀야 오른쪽 단추가 들어간다 */
+  /* 영어 글자가 한국어보다 넓어 같은 자리에 들어가도록 영어에서만 간격을 조금 줄인다 */
+  @media (min-width:1161px){
+    html[lang="en"] .nav-links{gap:2px}
+    html[lang="en"] .nav-links a{padding:8px 10px}
+  }
+  @media (max-width:1160px) and (min-width:941px){
+    html[lang="en"] .nav-links a{padding:8px 3px; font-size:12px}
+    html[lang="en"] .nav-right{gap:5px}
+    html[lang="en"] .nav-right > a.btn{padding:9px 12px; font-size:13px}
+  }
+  .nav-links a:hover,.nav-links a.active{color:var(--text); background:var(--surface)}
+  .nav-right{margin-left:auto; display:flex; align-items:center; gap:10px}
+  .langbtn{font-size:12.5px; font-weight:800; letter-spacing:.04em; padding:9px 13px; border-radius:10px;
+    border:1px solid var(--border2); background:var(--surface); color:var(--text); cursor:pointer; transition:.18s}
+  .langbtn:hover{border-color:var(--cyan); transform:translateY(-1px)}
+  .btn{display:inline-flex; align-items:center; gap:8px; font-weight:700; border-radius:11px; cursor:pointer;
+    padding:10px 16px; font-size:14px; border:1px solid transparent; transition:.2s}
+  .btn-primary{background:var(--grad); color:#05070d}
+  .btn-primary:hover{transform:translateY(-2px)}
+
+  /* hero */
+  .ghero{border-bottom:1px solid var(--border); text-align:center; padding:54px 22px 40px; position:relative; overflow:hidden}
+  .ghero::before{content:""; position:absolute; inset:0; z-index:0; opacity:.5;
+    background:linear-gradient(transparent 0 23px, rgba(99,102,241,.06) 23px 24px),
+      linear-gradient(90deg, transparent 0 23px, rgba(99,102,241,.06) 23px 24px);
+    background-size:24px 24px; mask:radial-gradient(120% 100% at 50% 0,#000,transparent 72%)}
+  .ghero-in{position:relative; z-index:1; max-width:820px; margin:0 auto}
+  .badge{display:inline-flex; align-items:center; gap:9px; font-family:var(--pixel); font-size:10px; letter-spacing:.04em;
+    color:var(--cyan); border:1px solid var(--border2); background:var(--surface); padding:9px 14px; border-radius:999px}
+  .badge .blink{width:8px; height:8px; background:var(--emerald); border-radius:1px; box-shadow:0 0 8px var(--emerald); animation:blink 1.2s steps(1) infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .ghero h1{font-size:clamp(26px,4.2vw,42px); line-height:1.2; letter-spacing:-.02em; font-weight:800; margin:20px 0 12px}
+  .ghero p{color:var(--muted); font-size:clamp(15px,1.7vw,17px); margin:0 auto; max-width:620px}
+
+  /* layout: TOC + content */
+  .doc{display:grid; grid-template-columns:250px minmax(0,1fr); gap:40px; align-items:start; padding:38px 0 60px}
+  .toc{position:sticky; top:86px; align-self:start; max-height:calc(100vh - 110px); overflow:auto;
+    border:1px solid var(--border); border-radius:14px; background:linear-gradient(180deg,var(--surface),rgba(13,15,23,.4)); padding:16px 14px}
+  .toc h5{margin:2px 0 10px; font-family:var(--pixel); font-size:9.5px; letter-spacing:.06em; color:var(--faint); padding-left:6px}
+  .toc a{display:block; padding:7px 10px; border-radius:8px; font-size:13.5px; color:var(--muted); font-weight:600; transition:.15s; line-height:1.4}
+  .toc a:hover{color:var(--text); background:var(--surface2)}
+  .toc a.active{color:#06070d; background:var(--grad)}
+  .toc .sub{padding-left:20px; font-size:12.5px; font-weight:500}
+
+  .content{max-width:840px; min-width:0}
+  .gsec{padding-top:14px; margin-bottom:16px; scroll-margin-top:84px}
+  .gsec h2{font-size:clamp(21px,2.6vw,27px); font-weight:800; letter-spacing:-.01em; margin:34px 0 14px; position:relative; padding-left:16px}
+  .gsec:first-child h2{margin-top:6px}
+  .gsec h2::before{content:""; position:absolute; left:0; top:.16em; bottom:.16em; width:5px; border-radius:3px; background:var(--grad)}
+  .gsec h3{font-size:17.5px; font-weight:800; margin:28px 0 10px; color:var(--gold)}
+  .gsec h3 .en-only, .gsec h3 .ko-only{color:var(--gold)}
+  .gsec p{margin:0 0 15px; color:#d6dae6; font-size:15.5px}
+  .gsec ul, .gsec ol{margin:0 0 16px; padding-left:4px; color:#d0d5e2; font-size:15px}
+  .gsec li{margin:6px 0; padding-left:24px; position:relative; list-style:none}
+  .gsec ul li::before{content:"▹"; position:absolute; left:4px; color:var(--cyan)}
+  .gsec ol{counter-reset:st}
+  .gsec ol li{counter-increment:st}
+  .gsec ol li::before{content:counter(st); position:absolute; left:0; top:1px; width:19px; height:19px; border-radius:6px;
+    background:var(--grad); color:#06070d; font-size:11px; font-weight:800; display:grid; place-items:center}
+  .gsec strong{color:#fff}
+  .hl{color:var(--cyan); font-weight:700}
+  .path{font-family:ui-monospace,Consolas,monospace; font-size:.92em; background:var(--bg2); border:1px solid var(--border2);
+    border-radius:6px; padding:1px 7px; color:#cfd4e4; white-space:nowrap}
+
+  .kicker{font-family:var(--pixel); font-size:9.5px; letter-spacing:.06em; color:var(--cyan); margin:0 0 6px}
+
+  /* callouts */
+  .note,.tip,.warn{margin:18px 0; padding:14px 18px; border:1px solid var(--border2); border-radius:12px; font-size:14.5px; color:#d6dae6;
+    background:radial-gradient(120% 130% at 0 0, rgba(99,102,241,.10), transparent 60%), var(--surface)}
+  .tip{background:radial-gradient(120% 130% at 0 0, rgba(52,211,153,.12), transparent 60%), var(--surface)}
+  .warn{background:radial-gradient(120% 130% at 0 0, rgba(251,113,133,.13), transparent 60%), var(--surface)}
+  .note b{color:var(--violet)} .tip b{color:var(--emerald)} .warn b{color:var(--rose)}
+
+  /* feature table */
+  .ftable{width:100%; border-collapse:collapse; margin:16px 0; font-size:14px; overflow:hidden; border-radius:12px; border:1px solid var(--border2)}
+  .ftable th,.ftable td{text-align:left; padding:10px 13px; border-bottom:1px solid var(--border); vertical-align:top}
+  .ftable th{background:var(--surface2); color:var(--muted); font-weight:700; font-size:12.5px; letter-spacing:.02em}
+  .ftable td:first-child{color:#fff; font-weight:700; white-space:nowrap}
+  .ftable tr:last-child td{border-bottom:0}
+  .ftable td .muted{font-size:13px}
+
+  /* tag chips */
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin:12px 0 18px}
+  .chip{font-size:12px; font-weight:700; color:#cfe9ff; border:1px solid var(--border2); background:var(--surface2); padding:4px 10px; border-radius:999px}
+
+  .divider{height:1px; margin:40px 0; background:linear-gradient(90deg,transparent,var(--border2),transparent)}
+
+  footer{border-top:1px solid var(--border); padding:36px 0 46px; margin-top:30px; color:var(--faint); font-size:13px}
+  .foot{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; align-items:center}
+
+  .totop{position:fixed; right:22px; bottom:22px; z-index:40; width:44px; height:44px; border-radius:12px; border:1px solid var(--border2);
+    background:var(--surface); color:var(--text); font-size:18px; cursor:pointer; opacity:0; pointer-events:none; transition:.25s}
+  .totop.show{opacity:1; pointer-events:auto}
+  .totop:hover{border-color:var(--cyan); transform:translateY(-2px)}
+
+  @media (max-width:900px){
+    .doc{grid-template-columns:1fr; gap:0}
+    .toc{position:static; max-height:none; margin-bottom:20px; overflow:visible}
+    .toc .sub{display:inline-block; padding-left:10px}
+  }
+  /* 모바일 메뉴 — 좁은 화면에서 상단 메뉴가 숨겨지므로 햄버거로 같은 항목을 낸다 */
+  .menu-btn{display:none; align-items:center; justify-content:center; padding:0;
+    width:38px; height:38px; border-radius:10px; border:1px solid var(--border2);
+    background:var(--surface); color:var(--text); font-size:17px; line-height:1;
+    cursor:pointer; font-family:inherit; transition:.18s}
+  .menu-btn:hover{border-color:var(--cyan)}
+  .mnav{display:none; position:absolute; top:100%; left:0; right:0;
+    background:rgba(8,9,15,.98); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border); max-height:0; overflow:hidden;
+    transition:max-height .28s ease}
+  .mnav.on{max-height:78vh; overflow:auto}
+  .mnav .in{padding:8px 22px 16px; display:flex; flex-direction:column; gap:2px}
+  .mnav a{display:block; padding:12px; border-radius:10px; font-size:15px;
+    font-weight:600; color:var(--muted)}
+  .mnav a:hover,.mnav a.on,.mnav a.active{color:var(--text); background:var(--surface)}
+  /* 상단 메뉴가 8개가 되어 접히는 지점을 1040px 로 올린다(모든 페이지 공통).
+     기존 미디어쿼리에는 다른 규칙이 섞여 있어 값을 바꾸지 않고 여기서 덧쓴다. */
+  @media (max-width:1160px) and (min-width:941px){
+    /* 태블릿 — 메뉴를 좁혀 상단에 그대로 둔다. 가로 태블릿은 전부 들어간다.
+       (실측: 이 값이면 항목이 가장 많은 홈이 838px 부터 들어간다) */
+    .nav-links{gap:1px; margin-left:8px}
+    .nav-links a{padding:8px 6px; font-size:12.5px}
+  }
+  /* 860px 이하 — 메뉴를 접고 햄버거로 바꾼다.
+     ⚠️ 숨김·버튼·메뉴판을 반드시 한 곳에서 함께 켠다. 예전엔 버튼만 1040px 에서
+     켜고 메뉴판은 더 좁은 폭에서 켜서, 그 사이 구간(태블릿)에서는 버튼이 보이는데
+     눌러도 아무것도 안 열렸다. */
+  @media (max-width:940px){
+    .nav-links{display:none}
+    .menu-btn{display:inline-flex}
+    .mnav{display:block}
+  }
+  /* 메뉴 8개(HB레트로아크 추가, 2026-10-20) — 오른쪽에 '다운로드' 단추까지 있는 페이지에서도 한 줄에 들어가게.
+     넓은 화면은 메뉴 사이만 조금 좁히고(영어가 더 넓다), 1020px 이하는 햄버거로 접는다. */
+  @media (min-width:1161px){
+    .nav-links{gap:4px}
+    html[lang="en"] .nav-links{gap:0}
+    html[lang="en"] .nav-links a{padding:8px 6px}
+  }
+  @media (max-width:1020px){
+    .nav-links{display:none}
+    .menu-btn{display:inline-flex}
+    .mnav{display:block}
+  }
+  /* 해방툴 섹션 서브메뉴 — 헤더 아래 고정(해방툴 페이지와 동일 패턴) */
+  .subbar{position:sticky; top:66px; z-index:49; backdrop-filter:blur(10px);
+    background:rgba(10,12,20,.62); border-bottom:1px solid var(--border)}
+  .subbar .wrap{display:flex; align-items:center; gap:4px; height:46px; overflow-x:auto}
+  .subbar a{padding:6px 12px; border-radius:8px; font-size:13.5px; font-weight:600;
+    color:var(--faint); transition:.18s; white-space:nowrap}
+  .subbar a:hover,.subbar a.on{color:var(--text); background:var(--surface)}
+  .subbar .sb-right{margin-left:auto}
+  /* 화면 캡처 */
+  .fig{margin:14px 0 20px; border:1px solid var(--border2); border-radius:12px; overflow:hidden; background:var(--bg2)}
+  .fig img{display:block; width:100%; height:auto}
+  .fig figcaption{font-size:12.5px; color:var(--muted); padding:8px 13px; border-top:1px solid var(--border)}
+  .steps-sum{counter-reset:none}
+  .btnrow{display:flex; gap:10px; flex-wrap:wrap; margin:18px 0 4px}
+  .btn-ghost{border:1px solid var(--border2); color:var(--text); background:var(--surface)}
+  .btn-ghost:hover{border-color:var(--cyan); transform:translateY(-2px)}
+  .ytbtn{display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:10px;
+    border:1px solid var(--border2); background:var(--surface); color:#ff4d4d; transition:.18s}
+  .ytbtn:hover{color:#fff; background:#e0261c; border-color:#e0261c; transform:translateY(-1px)}
+  /* ── 왕초보 강의(lecture.html) — 강의 카드 · 내 기기에 맞는 길 ── */
+  .ghero .btnrow{justify-content:center; margin-top:22px}
+  .btn-yt{background:#ff0033; color:#fff}
+  .btn-yt:hover{transform:translateY(-2px); filter:brightness(1.08)}
+  .lec-meta{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:16px}
+  .lec-meta span{font-size:12.5px; font-weight:700; color:var(--muted); border:1px solid var(--border2); background:var(--surface); border-radius:999px; padding:4px 12px}
+  .lec-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(232px,1fr)); gap:14px; margin:16px 0 8px}
+  .lec{display:flex; flex-direction:column; border:1px solid var(--border); border-radius:13px; overflow:hidden; background:var(--surface); transition:.18s}
+  .lec:hover{border-color:var(--cyan); transform:translateY(-3px)}
+  .lec .th{position:relative; display:block; aspect-ratio:16/9; background:#000}
+  .lec .th img{width:100%; height:100%; object-fit:cover; display:block}
+  .lec .th .len{position:absolute; right:7px; bottom:7px; font-size:11.5px; font-weight:700; color:#fff; background:rgba(0,0,0,.78); border-radius:5px; padding:1px 6px; line-height:1.5}
+  .lec .th::after{content:""; position:absolute; inset:0; background:radial-gradient(circle at 50% 50%, rgba(0,0,0,.0) 0 26px, transparent 27px); opacity:0; transition:.18s}
+  .lec .tx{display:block; padding:10px 13px 13px}
+  .lec .no{display:block; font-size:11.5px; font-weight:800; color:var(--cyan); letter-spacing:.02em; line-height:1.5}
+  .lec b{display:block; font-size:14.5px; font-weight:700; line-height:1.45; color:var(--text)}
+  .route{border:1px solid var(--border2); border-radius:14px; background:var(--surface); padding:6px 18px; margin:16px 0 6px}
+  .route-row{display:flex; gap:14px; align-items:baseline; padding:11px 0; border-bottom:1px dashed var(--border)}
+  .route-row:last-child{border-bottom:0}
+  .route-row .who{flex:0 0 250px; font-weight:800; font-size:14.5px; color:#fff}
+  .route-row .go{display:flex; flex-wrap:wrap; gap:6px}
+  .route-row .go a{font-size:13px; font-weight:700; color:var(--text); border:1px solid var(--border2); background:var(--surface2); border-radius:8px; padding:3px 10px; transition:.15s}
+  .route-row .go a:hover{border-color:var(--cyan); color:var(--cyan)}
+  @media (max-width:700px){ .route-row{flex-direction:column; gap:7px} .route-row .who{flex:none} .lec-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px} .lec b{font-size:13.5px} }
+</style>
+<link rel="stylesheet" href="assets/nav-dd.css" />
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <img src="assets/icon_v2.png" alt="HAE-BANG" />
+      <span><span class="bt">HAE-BANG RETRO</span><div class="bs"><span class="ko-only">해방툴 왕초보 강의</span><span class="en-only">Rom Tool · Lectures</span></div></span>
+    </a>
+    <nav class="nav-links">
+      <a href="news.html"><span class="ko-only">새로운 소식</span><span class="en-only">News</span></a>
+      <a href="index.html"><span class="ko-only">홈</span><span class="en-only">Home</span></a>
+      <a href="haebang.html"><span class="ko-only">해방툴</span><span class="en-only">Rom Tool</span></a>
+      <a href="launcher.html"><span class="ko-only">HB런처</span><span class="en-only">HB Launcher</span></a>
+      <div class="nav-dd">
+        <button type="button" class="nav-dd-btn" aria-haspopup="true" aria-expanded="false"><span class="ko-only">HB에뮬레이터</span><span class="en-only">HB Emulators</span></button>
+        <div class="nav-dd-menu"><div class="nav-dd-box">
+          <a data-grp="HB에뮬레이터" data-grp-en="HB Emulators" class="dd-item dd-first" href="hbretroarch.html"><span class="ko-only">HB레트로아크</span><span class="en-only">HB RetroArch</span></a>
+          <a class="dd-item" href="hbwinlator.html"><span class="ko-only">HB윈레이터</span><span class="en-only">HB Winlator</span></a>
+        </div></div>
+      </div>
+      <div class="nav-dd">
+        <button type="button" class="nav-dd-btn" aria-haspopup="true" aria-expanded="false"><span class="ko-only">게임 아카이브</span><span class="en-only">Game Archive</span></button>
+        <div class="nav-dd-menu"><div class="nav-dd-box">
+          <a data-grp="게임 아카이브" data-grp-en="Game Archive" class="dd-item dd-first" href="https://evegoodretro.com/games/"><span class="ko-only">게임박물관</span><span class="en-only">Game Museum</span></a>
+          <a class="dd-item" href="https://evegoodretro.com/patches/"><span class="ko-only">한글화 패치</span><span class="en-only">KR Patches</span></a>
+          <a class="dd-item" href="story.html"><span class="ko-only">읽을거리</span><span class="en-only">Read</span></a>
+        </div></div>
+      </div>
+    </nav>
+    <div class="nav-right">
+      <a class="ytbtn" href="https://www.youtube.com/@evegood_retro" target="_blank" rel="noopener" title="해방 레트로 유튜브 채널" aria-label="YouTube"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+      <button class="langbtn" id="langBtn">EN</button>
+      <a class="btn btn-primary" href="haebang.html#download"><span class="ko-only">다운로드</span><span class="en-only">Download</span></a>
+    </div>
+  
+      <button class="menu-btn" id="menuBtn" aria-label="메뉴" aria-expanded="false">☰</button>
+    </div>
+  <div class="mnav" id="mnav"><div class="in"></div></div>
+</header>
+
+<!-- 해방툴 섹션 서브메뉴 — 해방툴 페이지와 동일하게 유지 -->
+<div class="subbar">
+  <div class="wrap">
+    <a href="haebang.html#how"><span class="ko-only">작동 방식</span><span class="en-only">How it works</span></a>
+    <a href="haebang.html#targets"><span class="ko-only">지원 대상</span><span class="en-only">Supported</span></a>
+    <a href="lecture.html" class="on"><span class="ko-only">왕초보 강의</span><span class="en-only">Lectures</span></a>
+    <a href="start.html"><span class="ko-only">시작해보기</span><span class="en-only">Get started</span></a>
+    <a href="guide.html"><span class="ko-only">문서</span><span class="en-only">Docs</span></a>
+    <div class="sb-right"></div>
+  </div>
+</div>
+
+<section class="ghero">
+  <div class="ghero-in">
+    <span class="badge"><span class="blink"></span>LECTURES</span>
+    <h1>
+      <span class="ko-only"><span class="grad-text">왕초보 강의</span> — 0강부터 차례대로</span>
+      <span class="en-only"><span class="grad-text">Beginner lectures</span> — learn it step by step, on video</span>
+    </h1>
+    <p>
+      <span class="ko-only">해방툴을 처음 쓰는 분을 위한 강의입니다. 설치부터 롬 매칭, 게임기로 보내기, 게임이 안 켜질 때까지 — 한 강에 <strong>2~5분</strong>, 실제 화면을 따라가며 설명합니다.</span>
+      <span class="en-only">Lectures for first-time users of the Rom Tool: from installing to ROM matching, sending to a handheld and what to do when a game will not start — <strong>2 to 5 minutes</strong> each, following the real screen. (Narration in Korean.)</span>
+    </p>
+    <div class="btnrow">
+      <a class="btn btn-yt" href="https://www.youtube.com/watch?v=mGWi-9-BOTE&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg><span class="ko-only">0강부터 이어 보기</span><span class="en-only">Start from lecture 0</span></a>
+      <a class="btn btn-ghost" href="https://www.youtube.com/playlist?list=PLJy2abyJmEzQ" target="_blank" rel="noopener"><span class="ko-only">유튜브 재생목록 열기 →</span><span class="en-only">Open the YouTube playlist →</span></a>
+    </div>
+    <div class="lec-meta">
+      <span><span class="ko-only">34강 (0강 ~ 30강 + 부록)</span><span class="en-only">34 lectures</span></span><span><span class="ko-only">모두 합쳐 1시간 37분</span><span class="en-only">1 h 37 min in total</span></span><span><span class="ko-only">해방툴 v1.2 · HB런처 v0.9.3 기준</span><span class="en-only">Rom Tool v1.2 · HB Launcher v0.9.3</span></span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap doc">
+  <aside class="toc" id="toc">
+    <h5>LECTURES</h5>
+    <a href="#route"><span class="ko-only">내 게임기에 맞는 길</span><span class="en-only">The route for your device</span></a>
+    <a href="#p1"><span class="ko-only">1부. 먼저 알아 두기</span><span class="en-only">Part 1. Before you start</span></a>
+    <a href="#p2"><span class="ko-only">2부. 해방툴 시작하기</span><span class="en-only">Part 2. Starting the Rom Tool</span></a>
+    <a href="#p3"><span class="ko-only">3부. 라이브러리 만들기 — 핵심</span><span class="en-only">Part 3. Building the library — the core</span></a>
+    <a href="#p4"><span class="ko-only">4부. 게임기로 보내기</span><span class="en-only">Part 4. Sending it to the device</span></a>
+    <a href="#p5"><span class="ko-only">5부. 게임이 안 켜질 때</span><span class="en-only">Part 5. When a game won't start</span></a>
+    <a href="#p6"><span class="ko-only">6부. 꾸미기</span><span class="en-only">Part 6. Making it yours</span></a>
+    <a href="#p7"><span class="ko-only">7부. 한 걸음 더</span><span class="en-only">Part 7. Going further</span></a>
+    <a href="#more"><span class="ko-only">글로 보기 · 받기</span><span class="en-only">Read · download</span></a>
+  </aside>
+
+  <main class="content">
+    <section class="gsec" id="route">
+      <p class="kicker">WHERE TO START</p>
+      <h2><span class="ko-only">내 게임기에 맞는 길 — 어디부터 볼까요</span><span class="en-only">The route for your device — where to start</span></h2>
+      <p><span class="ko-only">0강부터 11강까지는 모두 같습니다. 그다음은 쓰는 게임기에 맞는 강만 보면 됩니다.</span><span class="en-only">Lectures 0 to 11 are the same for everyone. After that, watch only the ones for your device.</span></p>
+      <div class="route">
+        <div class="route-row"><span class="who"><span class="ko-only">모두 함께</span><span class="en-only">Everyone</span></span><span class="go"><a href="https://www.youtube.com/watch?v=mGWi-9-BOTE&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener"><span class="ko-only">0강부터 11강까지 차례대로 ▶</span><span class="en-only">Lectures 0 to 11, in order ▶</span></a></span></div>
+        <div class="route-row"><span class="who"><span class="ko-only">안드로이드 게임기 · 폰 — HB런처</span><span class="en-only">Android handheld or phone — HB Launcher</span></span><span class="go"><a href="https://www.youtube.com/watch?v=a96K6Y9a0iI&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener"><span class="ko-only">12강 · 안드로이드 기기 준비</span><span class="en-only">Lecture 12</span></a><a href="https://www.youtube.com/watch?v=Fh8BJIwokNA&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener"><span class="ko-only">14강 · 해방런처로 보내기</span><span class="en-only">Lecture 14</span></a><a href="https://www.youtube.com/watch?v=VIDSGa8KS_o&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener"><span class="ko-only">14-2강 · 해방런처 기기 연결</span><span class="en-only">Lecture 14-2</span></a></span></div>
+        <div class="route-row"><span class="who"><span class="ko-only">안드로이드 — ES-DE</span><span class="en-only">Android — ES-DE</span></span><span class="go"><a href="https://www.youtube.com/watch?v=a96K6Y9a0iI&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener"><span class="ko-only">12강 · 안드로이드 기기 준비</span><span class="en-only">Lecture 12</span></a><a href="https://www.youtube.com/watch?v=k8mVaAxafgg&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener"><span class="ko-only">13강 · ES-DE 로 보내고 게임기에서 확인</span><span class="en-only">Lecture 13</span></a></span></div>
+        <div class="route-row"><span class="who"><span class="ko-only">리눅스 게임기</span><span class="en-only">Linux handheld</span></span><span class="go"><a href="https://www.youtube.com/watch?v=bZqHGcfHJH4&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener"><span class="ko-only">15강 · 리눅스 게임기로 보내기</span><span class="en-only">Lecture 15</span></a></span></div>
+        <div class="route-row"><span class="who"><span class="ko-only">윈도우 PC</span><span class="en-only">Windows PC</span></span><span class="go"><a href="https://www.youtube.com/watch?v=49VLK8OJFnY&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener"><span class="ko-only">16강 · PC 에서 즐기기</span><span class="en-only">Lecture 16</span></a></span></div>
+        <div class="route-row"><span class="who"><span class="ko-only">게임이 안 켜지면</span><span class="en-only">A game won't start</span></span><span class="go"><a href="https://www.youtube.com/watch?v=EBJoON6CkVo&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener"><span class="ko-only">17강 · 게임이 안 켜질 때</span><span class="en-only">Lecture 17</span></a><a href="https://www.youtube.com/watch?v=we6R4wcLsMU&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener"><span class="ko-only">18강 · BIOS 관리</span><span class="en-only">Lecture 18</span></a></span></div>
+      </div>
+      <div class="note"><span class="ko-only"><b>처음이라면</b> 0강부터 순서대로 보는 것을 권합니다. 재생목록으로 열면 다음 강이 이어서 나옵니다. 강의는 한국어로 진행됩니다.</span><span class="en-only"><b>New here?</b> Start at lecture 0 and go in order — opened from the playlist, the next one follows automatically. Narration is in Korean.</span></div>
+    </section>
+
+    <section class="gsec" id="p1">
+      <p class="kicker">PART 1</p>
+      <h2><span class="ko-only">1부 — 먼저 알아 두기</span><span class="en-only">Part 1 — Before you start</span></h2>
+      <p><span class="ko-only">무엇을 만드는지, 꼭 알아야 할 말, 내 게임기에 맞는 길을 먼저 봅니다. <span class="muted">(0강 ~ 2강)</span></span><span class="en-only">What you are building, the words you need, and the route for your handheld.</span></p>
+      <div class="lec-grid">
+      <a class="lec" href="https://www.youtube.com/watch?v=mGWi-9-BOTE&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/mGWi-9-BOTE/mqdefault.jpg" alt="" /><span class="len">1:51</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">0강</span><span class="en-only">Lecture 0</span></span><b><span class="ko-only">해방툴로 무엇을 만들 수 있나요?</span><span class="en-only">What can you make with the Rom Tool?</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=4ie28DSYXlM&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/4ie28DSYXlM/mqdefault.jpg" alt="" /><span class="len">3:36</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">1강</span><span class="en-only">Lecture 1</span></span><b><span class="ko-only">게임기 세팅은 세 가지 — 꼭 알아야 할 말들</span><span class="en-only">A setup is three things — the words you need</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=rqODKkYoKjo&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/rqODKkYoKjo/mqdefault.jpg" alt="" /><span class="len">2:44</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">2강</span><span class="en-only">Lecture 2</span></span><b><span class="ko-only">내 게임기 OS 고르기 · 공개 버전과 PRO</span><span class="en-only">Which OS is your handheld? · Public and PRO versions</span></b></span>
+      </a>
+      </div>
+    </section>
+
+    <section class="gsec" id="p2">
+      <p class="kicker">PART 2</p>
+      <h2><span class="ko-only">2부 — 해방툴 시작하기</span><span class="en-only">Part 2 — Starting the Rom Tool</span></h2>
+      <p><span class="ko-only">설치하고, 화면을 익히고, 롬 폴더를 정리합니다. <span class="muted">(3강 ~ 5강)</span></span><span class="en-only">Install it, learn the screen, tidy your ROM folder.</span></p>
+      <div class="lec-grid">
+      <a class="lec" href="https://www.youtube.com/watch?v=QQrAQfsyTKM&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/QQrAQfsyTKM/mqdefault.jpg" alt="" /><span class="len">2:17</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">3강</span><span class="en-only">Lecture 3</span></span><b><span class="ko-only">설치하고 처음 켜기</span><span class="en-only">Install and first start</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=cj98RsPlKSE&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/cj98RsPlKSE/mqdefault.jpg" alt="" /><span class="len">2:40</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">4강</span><span class="en-only">Lecture 4</span></span><b><span class="ko-only">화면 둘러보기</span><span class="en-only">A tour of the screen</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=286cY6efZ_Y&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/286cY6efZ_Y/mqdefault.jpg" alt="" /><span class="len">2:17</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">5강</span><span class="en-only">Lecture 5</span></span><b><span class="ko-only">롬 폴더 정리하기 — 넣기 전에 5분</span><span class="en-only">Tidy your ROM folder — five minutes before you start</span></b></span>
+      </a>
+      </div>
+    </section>
+
+    <section class="gsec" id="p3">
+      <p class="kicker">PART 3</p>
+      <h2><span class="ko-only">3부 — 라이브러리 만들기 — 핵심</span><span class="en-only">Part 3 — Building the library — the core</span></h2>
+      <p><span class="ko-only">롬 폴더를 읽혀 게임 정보와 그림을 채우고, 틀린 것만 고칩니다. 여기까지가 해방툴의 중심입니다. <span class="muted">(6강 ~ 10강)</span></span><span class="en-only">Read the ROM folder, fill in game info and artwork, fix only what is wrong. This is the heart of the Rom Tool.</span></p>
+      <div class="lec-grid">
+      <a class="lec" href="https://www.youtube.com/watch?v=RM8qqNq9YlU&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/RM8qqNq9YlU/mqdefault.jpg" alt="" /><span class="len">5:29</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">6강</span><span class="en-only">Lecture 6</span></span><b><span class="ko-only">첫 시스템 추가 — 자동 매칭</span><span class="en-only">Add your first system — automatic matching</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=BDwa0b_iQkw&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/BDwa0b_iQkw/mqdefault.jpg" alt="" /><span class="len">2:34</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">6-2강</span><span class="en-only">Lecture 6-2</span></span><b><span class="ko-only">빈 시스템에 게임 직접 넣기</span><span class="en-only">Put games straight into an empty system</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=yIDEqrXKnXI&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/yIDEqrXKnXI/mqdefault.jpg" alt="" /><span class="len">2:28</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">7강</span><span class="en-only">Lecture 7</span></span><b><span class="ko-only">매칭 결과 읽는 법</span><span class="en-only">Reading the matching results</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=OEK5zkFIwgw&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/OEK5zkFIwgw/mqdefault.jpg" alt="" /><span class="len">2:07</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">8강</span><span class="en-only">Lecture 8</span></span><b><span class="ko-only">잘못 잡힌 게임 고치기 — 메타 편집기</span><span class="en-only">Fixing a wrongly matched game — the meta editor</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=ruGeCPySQd0&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/ruGeCPySQd0/mqdefault.jpg" alt="" /><span class="len">2:46</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">9강</span><span class="en-only">Lecture 9</span></span><b><span class="ko-only">게임 목록 · 시스템 정리</span><span class="en-only">Organising the game list and systems</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=_IaFaWjApuI&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/_IaFaWjApuI/mqdefault.jpg" alt="" /><span class="len">2:15</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">10강</span><span class="en-only">Lecture 10</span></span><b><span class="ko-only">재스캔 — 손본 것은 지키며 다시 돌리기</span><span class="en-only">Rescan — run again and keep your edits</span></b></span>
+      </a>
+      </div>
+    </section>
+
+    <section class="gsec" id="p4">
+      <p class="kicker">PART 4</p>
+      <h2><span class="ko-only">4부 — 게임기로 보내기</span><span class="en-only">Part 4 — Sending it to the device</span></h2>
+      <p><span class="ko-only">11강은 모두 보시고, 그다음은 내 게임기에 맞는 강만 골라 보세요. <span class="muted">(11강 ~ 16강)</span></span><span class="en-only">Everyone watches lecture 11; after that pick the ones for your device.</span></p>
+      <div class="lec-grid">
+      <a class="lec" href="https://www.youtube.com/watch?v=o7JsmJ16Qm8&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/o7JsmJ16Qm8/mqdefault.jpg" alt="" /><span class="len">5:43</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">11강</span><span class="en-only">Lecture 11</span></span><b><span class="ko-only">내보내기 창 읽는 법</span><span class="en-only">Reading the export window</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=a96K6Y9a0iI&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/a96K6Y9a0iI/mqdefault.jpg" alt="" /><span class="len">3:14</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">12강</span><span class="en-only">Lecture 12</span></span><b><span class="ko-only">안드로이드 기기 준비</span><span class="en-only">Getting an Android device ready</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=k8mVaAxafgg&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/k8mVaAxafgg/mqdefault.jpg" alt="" /><span class="len">4:16</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">13강</span><span class="en-only">Lecture 13</span></span><b><span class="ko-only">ES-DE 로 보내고 게임기에서 확인</span><span class="en-only">Export to ES-DE and check on the handheld</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=Fh8BJIwokNA&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/Fh8BJIwokNA/mqdefault.jpg" alt="" /><span class="len">2:58</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">14강</span><span class="en-only">Lecture 14</span></span><b><span class="ko-only">해방런처로 보내기</span><span class="en-only">Export to HB Launcher</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=VIDSGa8KS_o&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/VIDSGa8KS_o/mqdefault.jpg" alt="" /><span class="len">3:06</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">14-2강</span><span class="en-only">Lecture 14-2</span></span><b><span class="ko-only">해방런처 기기 연결 — 게임기에 바로</span><span class="en-only">Connect to HB Launcher on the device — edit it directly</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=bZqHGcfHJH4&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/bZqHGcfHJH4/mqdefault.jpg" alt="" /><span class="len">3:44</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">15강</span><span class="en-only">Lecture 15</span></span><b><span class="ko-only">리눅스 게임기로 보내기</span><span class="en-only">Export to a Linux handheld</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=49VLK8OJFnY&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/49VLK8OJFnY/mqdefault.jpg" alt="" /><span class="len">3:22</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">16강</span><span class="en-only">Lecture 16</span></span><b><span class="ko-only">PC 에서 즐기기 — 윈도우 해방런처</span><span class="en-only">Play on the PC — HB Launcher for Windows</span></b></span>
+      </a>
+      </div>
+    </section>
+
+    <section class="gsec" id="p5">
+      <p class="kicker">PART 5</p>
+      <h2><span class="ko-only">5부 — 게임이 안 켜질 때</span><span class="en-only">Part 5 — When a game won't start</span></h2>
+      <p><span class="ko-only">목록에는 뜨는데 게임이 안 켜질 때 보는 순서와 BIOS. <span class="muted">(17강 ~ 18강)</span></span><span class="en-only">What to check when a game is listed but will not start, and BIOS files.</span></p>
+      <div class="lec-grid">
+      <a class="lec" href="https://www.youtube.com/watch?v=EBJoON6CkVo&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/EBJoON6CkVo/mqdefault.jpg" alt="" /><span class="len">3:05</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">17강</span><span class="en-only">Lecture 17</span></span><b><span class="ko-only">게임이 안 켜질 때 — 점검 순서</span><span class="en-only">When a game won't start — what to check, in order</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=we6R4wcLsMU&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/we6R4wcLsMU/mqdefault.jpg" alt="" /><span class="len">2:27</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">18강</span><span class="en-only">Lecture 18</span></span><b><span class="ko-only">BIOS 관리 — 보관함 · 기기로 보내기 · 점검</span><span class="en-only">BIOS manager — library, send to device, check</span></b></span>
+      </a>
+      </div>
+    </section>
+
+    <section class="gsec" id="p6">
+      <p class="kicker">PART 6</p>
+      <h2><span class="ko-only">6부 — 꾸미기</span><span class="en-only">Part 6 — Making it yours</span></h2>
+      <p><span class="ko-only">필요한 강만 골라 보세요 — 그림 · 실행기 · 한글패치 · 키 설정. <span class="muted">(19강 ~ 24강)</span></span><span class="en-only">Pick what you need — artwork, emulators, Korean patches, controls.</span></p>
+      <div class="lec-grid">
+      <a class="lec" href="https://www.youtube.com/watch?v=9kqBqKRe5Ns&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/9kqBqKRe5Ns/mqdefault.jpg" alt="" /><span class="len">2:41</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">19강</span><span class="en-only">Lecture 19</span></span><b><span class="ko-only">리전 고르기 — 어느 나라 판 그림을 쓸까</span><span class="en-only">Picking a region — which country's artwork</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=WFNpWN5YVOs&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/WFNpWN5YVOs/mqdefault.jpg" alt="" /><span class="len">2:35</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">20강</span><span class="en-only">Lecture 20</span></span><b><span class="ko-only">믹스 이미지 꾸미기</span><span class="en-only">Styling the mix image</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=bU85kexKovk&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/bU85kexKovk/mqdefault.jpg" alt="" /><span class="len">2:37</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">21강</span><span class="en-only">Lecture 21</span></span><b><span class="ko-only">기종별 에뮬레이터 고르기</span><span class="en-only">Choosing an emulator per system</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=y6jOc6FuVp8&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/y6jOc6FuVp8/mqdefault.jpg" alt="" /><span class="len">2:49</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">22강</span><span class="en-only">Lecture 22</span></span><b><span class="ko-only">내 그림 넣기 — 앞표지 · 3D박스 · 카트리지</span><span class="en-only">Your own artwork — cover, 3D box, cartridge</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=PIfQAJILUH8&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/PIfQAJILUH8/mqdefault.jpg" alt="" /><span class="len">2:35</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">23강</span><span class="en-only">Lecture 23</span></span><b><span class="ko-only">한글패치 — 원본 해시 확인 후 패치</span><span class="en-only">Korean patches — check the original hash, then patch</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=rySmkYM2IsQ&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/rySmkYM2IsQ/mqdefault.jpg" alt="" /><span class="len">2:01</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">24강</span><span class="en-only">Lecture 24</span></span><b><span class="ko-only">컨트롤러 키 설정 — 시스템별 리맵</span><span class="en-only">Controller mapping — remaps per system</span></b></span>
+      </a>
+      </div>
+    </section>
+
+    <section class="gsec" id="p7">
+      <p class="kicker">PART 7</p>
+      <h2><span class="ko-only">7부 — 한 걸음 더</span><span class="en-only">Part 7 — Going further</span></h2>
+      <p><span class="ko-only">가져오기 · AI · 도구 · 전자상가 · 새 시스템, 그리고 다음 단계. <span class="muted">(25강 ~ 부록)</span></span><span class="en-only">Import, AI, tools, the Mall, new systems, and what comes next.</span></p>
+      <div class="lec-grid">
+      <a class="lec" href="https://www.youtube.com/watch?v=Smc7tHMM2qg&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/Smc7tHMM2qg/mqdefault.jpg" alt="" /><span class="len">2:10</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">25강</span><span class="en-only">Lecture 25</span></span><b><span class="ko-only">가져오기 — 세팅해 둔 목록을 그대로</span><span class="en-only">Import — bring in a library you already set up</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=pbu3nV-502w&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/pbu3nV-502w/mqdefault.jpg" alt="" /><span class="len">2:51</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">26강</span><span class="en-only">Lecture 26</span></span><b><span class="ko-only">AI 기능 — 키 넣기 · 매뉴얼 번역</span><span class="en-only">AI features — keys and manual translation</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=5Jo5CE8xTvo&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/5Jo5CE8xTvo/mqdefault.jpg" alt="" /><span class="len">2:36</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">27강</span><span class="en-only">Lecture 27</span></span><b><span class="ko-only">도구 모음 — 세이브 · RetroArch 설정 · 플레이 기록</span><span class="en-only">Tools — saves, RetroArch settings, play records</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=96PULrDSbDI&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/96PULrDSbDI/mqdefault.jpg" alt="" /><span class="len">2:18</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">28강</span><span class="en-only">Lecture 28</span></span><b><span class="ko-only">전자상가 — 해방런처 코드로 내 가게</span><span class="en-only">The Mall — your own shop with an HB Launcher code</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=PGFQAhuXa0E&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/PGFQAhuXa0E/mqdefault.jpg" alt="" /><span class="len">2:57</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">29강</span><span class="en-only">Lecture 29</span></span><b><span class="ko-only">새 시스템 — 네오지오 · CPS · PC 윈도우 · ScummVM</span><span class="en-only">New systems — Neo Geo, CPS, PC Windows, ScummVM</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=ZYS4ZnszPXA&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/ZYS4ZnszPXA/mqdefault.jpg" alt="" /><span class="len">2:44</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">30강</span><span class="en-only">Lecture 30</span></span><b><span class="ko-only">정리 도구 — 컬렉션 · CHD 롬 정리</span><span class="en-only">Tidy tools — collections and CHD</span></b></span>
+      </a>
+      <a class="lec" href="https://www.youtube.com/watch?v=xlG6jpyehNs&amp;list=PLJy2abyJmEzQ" target="_blank" rel="noopener">
+        <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/xlG6jpyehNs/mqdefault.jpg" alt="" /><span class="len">1:24</span></span>
+        <span class="tx"><span class="no"><span class="ko-only">부록</span><span class="en-only">Extra</span></span><b><span class="ko-only">다음 단계 — PRO · 온라인 오락실 · HB윈레이터</span><span class="en-only">Next steps — PRO, online arcade, HB Winlator</span></b></span>
+      </a>
+      </div>
+    </section>
+
+    <section class="gsec" id="more">
+      <p class="kicker">MORE</p>
+      <h2><span class="ko-only">글로 보기 · 받기</span><span class="en-only">Read · download</span></h2>
+      <ul>
+        <li><span class="ko-only"><a href="start.html"><strong>시작해보기</strong></a> — 같은 흐름을 글과 그림으로 따라 합니다(기기에 앱 깔기부터).</span><span class="en-only"><a href="start.html"><strong>Get started</strong></a> — the same flow as a written walk-through (from installing apps on the device).</span></li>
+        <li><span class="ko-only"><a href="guide.html"><strong>문서</strong></a> — 기능마다 자세한 설명이 필요할 때.</span><span class="en-only"><a href="guide.html"><strong>Docs</strong></a> — detailed reference for each feature.</span></li>
+        <li><span class="ko-only"><a href="haebang.html#download"><strong>해방툴 다운로드</strong></a> — Windows용, 무료.</span><span class="en-only"><a href="haebang.html#download"><strong>Download the Rom Tool</strong></a> — for Windows, free.</span></li>
+        <li><span class="ko-only"><a href="https://www.youtube.com/@evegood_retro?sub_confirmation=1" target="_blank" rel="noopener"><strong>유튜브 채널 구독</strong></a> — 새 강의와 업데이트 영상이 올라옵니다.</span><span class="en-only"><a href="https://www.youtube.com/@evegood_retro?sub_confirmation=1" target="_blank" rel="noopener"><strong>Subscribe on YouTube</strong></a> — new lectures and update videos.</span></li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="yr"></span> HAE-BANG Rom Setting Tools</span>
+    <span><a href="index.html"><span class="ko-only">← 홈으로</span><span class="en-only">← Back to home</span></a></span>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Top">↑</button>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var hdr = document.getElementById('hdr');
+  addEventListener('scroll', function(){ hdr.classList.toggle('scrolled', scrollY > 8); }, {passive:true});
+
+  // 언어 토글 (index/story 와 동일한 localStorage 키 'hb_lang')
+  var langBtn = document.getElementById('langBtn');
+  function applyLang(l){
+    document.documentElement.classList.toggle('en', l === 'en');
+    document.documentElement.lang = l;
+    langBtn.textContent = (l === 'ko') ? 'EN' : '한';
+    try { localStorage.setItem('hb_lang', l); } catch(e){}
+  }
+  langBtn.addEventListener('click', function(){
+    applyLang(document.documentElement.classList.contains('en') ? 'ko' : 'en');
+  });
+  try { var saved = localStorage.getItem('hb_lang'); if (saved === 'en') applyLang('en'); } catch(e){}
+
+  // TOC scrollspy + smooth scroll
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var map = {};
+  links.forEach(function(a){
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) map[id] = { link: a, el: el };
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null,'','#'+id);
+    });
+  });
+  var ids = Object.keys(map);
+  function spy(){
+    var cur = null;
+    ids.forEach(function(id){ if (map[id].el.getBoundingClientRect().top <= 120) cur = id; });
+    links.forEach(function(a){ a.classList.remove('active'); });
+    if (cur && map[cur]) map[cur].link.classList.add('active');
+  }
+  addEventListener('scroll', spy, {passive:true}); spy();
+
+  // to top
+  var tt = document.getElementById('totop');
+  addEventListener('scroll', function(){ tt.classList.toggle('show', scrollY > 500); }, {passive:true});
+  tt.addEventListener('click', function(){ scrollTo({top:0, behavior:'smooth'}); });
+</script>
+<script>
+/* 모바일 메뉴 — 상단 메뉴가 숨겨지는 폭에서 같은 항목을 펼쳐 보여준다.
+   항목을 따로 적지 않고 .nav-links 를 복제해 두 곳이 어긋날 일이 없게 한다. */
+(function () {
+  var btn = document.getElementById('menuBtn'), mn = document.getElementById('mnav');
+  if (!btn || !mn) return;
+  var box = mn.querySelector('.in');
+  document.querySelectorAll('.nav-links a').forEach(function (a) { box.appendChild(a.cloneNode(true)); });
+  document.querySelectorAll('.subbar .wrap > a').forEach(function (a) { box.appendChild(a.cloneNode(true)); });
+  function setOpen(on) {
+    mn.classList.toggle('on', on);
+    btn.textContent = on ? '✕' : '☰';
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function () { setOpen(!mn.classList.contains('on')); });
+  box.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1040) setOpen(false); });
+})();
+</script>
+<script src="assets/donate.js"></script>
+<script src="assets/qrlink.js"></script>
+<script src="assets/nav-dd.js" defer></script>
+</body>
+</html>
