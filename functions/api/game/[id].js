@@ -18,13 +18,13 @@ async function build({ params, request, env }) {
   const gameId = parseInt(params.id, 10);
   const slug = (new URL(request.url).searchParams.get('sys') || '').trim();
   if (!gameId) return json({ ok: false, error: 'bad id' }, 0, 400);
+  // sys 없이 game_id 만으로 찾으면 인덱스가 없어 표 전체(9만 줄)를 읽는다 — 하루 167번에 1,036만 줄로
+  // 계정의 D1 무료 읽기 한도(하루 500만)를 넘겨 전자상가 허브까지 멈췄다(2026-12-18). 사이트의 상세 화면은 늘 sys 를 붙인다.
+  if (!slug) return json({ ok: false, error: 'sys required' }, 0, 400);
 
   try {
-    const game = slug
-      ? await env.DB.prepare(
-          'SELECT * FROM web_games WHERE slug = ? AND game_id = ?').bind(slug, gameId).first()
-      : await env.DB.prepare(
-          'SELECT * FROM web_games WHERE game_id = ? LIMIT 1').bind(gameId).first();
+    const game = await env.DB.prepare(
+      'SELECT * FROM web_games WHERE slug = ? AND game_id = ?').bind(slug, gameId).first();
 
     if (!game) return json({ ok: false, error: 'not found' }, 0, 404);
 
