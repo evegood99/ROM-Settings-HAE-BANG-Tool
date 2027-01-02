@@ -477,6 +477,36 @@
 
       <div class="tl">
 
+        <!-- 2027.01.02 : HB레트로아크 1.22.2-hb19 — 포크 42bb63a80 · 태그 v1.22.2-hb19 · APK sha256 f359e814… (게임을 못 켜면 까닭을 알리고 끝냄 · Flycast 기본 설정 · 실패 기록 load_fail) (사용자 지시) -->
+        <article class="tl-item hl reveal" data-cat="etc" id="hbra-hb19">
+          <div class="tl-dot"><i></i></div>
+          <div class="tl-date">2027.01.02</div>
+          <h3 class="tl-title" data-ko="HB레트로아크 1.22.2-hb19 — 게임을 못 켜면 검은 화면 대신 까닭을 알려 줍니다 · 드림캐스트 기본 설정에서 실행" data-en="HB RetroArch 1.22.2-hb19 — tells you why a game could not start instead of a black screen · Dreamcast runs on default settings">HB레트로아크 1.22.2-hb19 — 게임을 못 켜면 검은 화면 대신 까닭을 알려 줍니다 · 드림캐스트 기본 설정에서 실행</h3>
+          <div class="tags">
+            <span class="tag fix" data-ko="수정" data-en="Fixed">수정</span>
+            <span class="tag imp" data-ko="개선" data-en="Improved">개선</span>
+          </div>
+          <div class="tl-body">
+            <p data-ko="런처에서 게임을 켰는데 검은 화면만 나오고, 버튼을 누르면 ‘HB RetroArch이(가) 응답하지 않음’이 뜨던 문제를 고친 버전입니다. 게임을 켜지 못하면 왜 못 켰는지 알려 주고 런처로 돌아갑니다." data-en="This version fixes games that ended on a black screen, with ‘HB RetroArch isn’t responding’ after a button press, when started from a launcher. When a game cannot start you are now told why, and you are back in the launcher.">런처에서 게임을 켰는데 검은 화면만 나오고, 버튼을 누르면 ‘HB RetroArch이(가) 응답하지 않음’이 뜨던 문제를 고친 버전입니다. 게임을 켜지 못하면 왜 못 켰는지 알려 주고 런처로 돌아갑니다.</p>
+            <p class="tl-grp" data-ko="수정" data-en="Fixed">수정</p>
+            <ul>
+              <li data-ko="&lt;b&gt;검은 화면 · 응답하지 않음&lt;/b&gt; — 바이오스 파일이 없거나 게임 · 코어 파일을 찾지 못해 게임을 켜지 못하면, 앱이 끝나지 않고 검은 화면으로 남았습니다. 이제 ‘게임을 시작하지 못했습니다’ 창에 까닭과 할 일(없는 바이오스 파일 이름 · 넣을 폴더)이 나오고, [확인](패드 A)을 누르면 런처로 돌아갑니다. [자세히]를 누르면 오류 기록이 펼쳐집니다." data-en="&lt;b&gt;Black screen · not responding&lt;/b&gt; — when a game could not start because a BIOS file was missing or the game or core file was not found, the app did not close and stayed on a black screen. Now a ‘The game could not be started’ notice shows the reason and what to do (the missing BIOS files and the folder they go in), and [OK] (pad A) takes you back to the launcher. [Details] unfolds the error log."><b>검은 화면 · 응답하지 않음</b> — 바이오스 파일이 없거나 게임 · 코어 파일을 찾지 못해 게임을 켜지 못하면, 앱이 끝나지 않고 검은 화면으로 남았습니다. 이제 ‘게임을 시작하지 못했습니다’ 창에 까닭과 할 일(없는 바이오스 파일 이름 · 넣을 폴더)이 나오고, [확인](패드 A)을 누르면 런처로 돌아갑니다. [자세히]를 누르면 오류 기록이 펼쳐집니다.</li>
+              <li data-ko="&lt;b&gt;기종을 바꾸면 첫 게임에서 ‘응답하지 않음’&lt;/b&gt; — 켜지 못한 게임이 검은 화면으로 남아 있다가, 다른 게임을 켤 때 그 화면이 앞으로 나오며 ‘응답하지 않음’이 떴습니다. 같은 수정으로 없어졌습니다." data-en="&lt;b&gt;‘Not responding’ on the first game after switching systems&lt;/b&gt; — a game that had failed stayed behind as a black screen, and starting another game brought it to the front with ‘not responding’. The same fix removes it."><b>기종을 바꾸면 첫 게임에서 ‘응답하지 않음’</b> — 켜지 못한 게임이 검은 화면으로 남아 있다가, 다른 게임을 켤 때 그 화면이 앞으로 나오며 ‘응답하지 않음’이 떴습니다. 같은 수정으로 없어졌습니다.</li>
+              <li data-ko="&lt;b&gt;드림캐스트(Flycast)가 기본 설정에서 안 켜지던 문제&lt;/b&gt; — 새로 깐 상태(비디오 드라이버 gl)에서는 드림캐스트 게임이 켜지지 않았습니다. 이제 설정을 바꾸지 않아도 켜집니다. 나오미 · 아토미스웨이브 게임은 바이오스 파일도 필요합니다." data-en="&lt;b&gt;Dreamcast (Flycast) not starting on default settings&lt;/b&gt; — on a fresh install (video driver gl) Dreamcast games did not start. They now start without changing any setting. Naomi and Atomiswave games also need their BIOS files."><b>드림캐스트(Flycast)가 기본 설정에서 안 켜지던 문제</b> — 새로 깐 상태(비디오 드라이버 gl)에서는 드림캐스트 게임이 켜지지 않았습니다. 이제 설정을 바꾸지 않아도 켜집니다. 나오미 · 아토미스웨이브 게임은 바이오스 파일도 필요합니다.</li>
+            </ul>
+            <p class="tl-grp" data-ko="개선" data-en="Improved">개선</p>
+            <ul>
+              <li data-ko="&lt;b&gt;런처가 까닭을 받아 볼 수 있게&lt;/b&gt; — 게임을 켜지 못한 까닭을 런처가 읽어 제 화면에 보여 줄 수 있는 길을 열었습니다. 지금은 HB레트로아크가 직접 알립니다." data-en="&lt;b&gt;Launchers can read the reason&lt;/b&gt; — a launcher can now read why a game could not start and show it on its own screen. For now HB RetroArch shows the notice itself."><b>런처가 까닭을 받아 볼 수 있게</b> — 게임을 켜지 못한 까닭을 런처가 읽어 제 화면에 보여 줄 수 있는 길을 열었습니다. 지금은 HB레트로아크가 직접 알립니다.</li>
+            </ul>
+            <p class="tl-note" data-ko="새턴 · PS1 · PS2 · MSX · 나오미 같은 기종은 바이오스 파일이 있어야 켜집니다(직접 준비해야 합니다). 알림 창에 나온 파일을 ‘넣을 폴더’에 넣어 주세요 — 해방툴의 도구 › BIOS 관리 › 기기로 보내기로 보낼 수 있습니다. 코어가 게임을 불러오다 스스로 꺼지는 경우에는 알림 창이 뜨지 않습니다(런처로는 돌아갑니다). 그때는 다른 코어를 골라 보세요." data-en="Systems such as Saturn, PS1, PS2, MSX and Naomi need BIOS files, which you have to provide yourself. Put the files named in the notice into the folder it shows — Tools › BIOS manager › Send to device in the Rom Tool can do it. When a core crashes while loading a game no notice appears (you still get back to the launcher); try another core.">새턴 · PS1 · PS2 · MSX · 나오미 같은 기종은 바이오스 파일이 있어야 켜집니다(직접 준비해야 합니다). 알림 창에 나온 파일을 ‘넣을 폴더’에 넣어 주세요 — 해방툴의 도구 › BIOS 관리 › 기기로 보내기로 보낼 수 있습니다. 코어가 게임을 불러오다 스스로 꺼지는 경우에는 알림 창이 뜨지 않습니다(런처로는 돌아갑니다). 그때는 다른 코어를 골라 보세요.</p>
+            <p class="tl-note" data-ko="쓰던 버전 위에 그대로 덮어 설치하면 됩니다(코어 · 설정 · 세이브 유지). 해방툴의 도구 › APK 관리에서 받아 설치할 수 있습니다. RG 476H(안드로이드 13)에서 확인했습니다." data-en="Install it over the version you have (cores, settings and saves stay). You can install it from Tools › APK manager in the Rom Tool. Checked on RG 476H (Android 13).">쓰던 버전 위에 그대로 덮어 설치하면 됩니다(코어 · 설정 · 세이브 유지). 해방툴의 도구 › APK 관리에서 받아 설치할 수 있습니다. RG 476H(안드로이드 13)에서 확인했습니다.</p>
+            <div class="tl-cta">
+              <a class="btn btn-primary" href="hbretroarch.html" data-ko="HB레트로아크 알아보기 →" data-en="About HB RetroArch →">HB레트로아크 알아보기 →</a>
+              <a class="btn btn-ghost" href="https://github.com/evegood99/HBRetroArch/releases" target="_blank" rel="noopener" data-ko="GitHub 에서 받기 ↗" data-en="Download on GitHub ↗">GitHub 에서 받기 ↗</a>
+            </div>
+          </div>
+        </article>
+
         <!-- 2026.12.26 : HB런처 v0.9.10 (윈도우 · 안드로이드) — APK versionCode 31 c1d4a9b0… · zip 0b57b95a…, 런처 커밋 b6f60fb (ES-DE 가져오기에서 다른 저장소의 시스템이 빠지던 것 · 다시 가져올 때 새 시스템 체크 · 해방툴 v1.2.7 에 가져온 수 알리기) (사용자 지시) -->
         <article class="tl-item hl reveal" data-cat="hbl" id="hbl-v0910">
           <div class="tl-dot"><i></i></div>
